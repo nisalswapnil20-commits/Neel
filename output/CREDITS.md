@@ -23,3 +23,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 - Background music, typewriter keys, whooshes, impacts and bell: all synthesized in code (`source/bhuvan_regret/audio.py`). No third-party audio.
 - Fonts: Courier Prime, Tiro Devanagari Hindi (Google Fonts, SIL Open Font License).
 - Typography, transitions, grain, light leaks and particles: generated in code (`source/bhuvan_regret/tw.html`).
+
+---
+
+## Bhuvan_Bam_Trying_Typewriter_9x16.mp4
+
+Same pipeline and licences as the regret video: voice and 7 photos supplied by the channel owner; music and SFX synthesized in code (`source/bhuvan_trying/audio.py`); Courier Prime and Tiro Devanagari Hindi fonts (SIL OFL).

@@ -1,0 +1,258 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Tiro;src:url(fonts/TiroDevanagariHindi-Regular.ttf)}
+@font-face{font-family:Courier Prime;font-weight:400;src:url(fonts/CourierPrime-Regular.ttf)}
+@font-face{font-family:Courier Prime;font-weight:700;src:url(fonts/CourierPrime-Bold.ttf)}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/Mukta-ExtraBold.ttf)}
+html,body{margin:0;background:#000}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d');
+const END=29.6;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lin=(t,a,b)=>cl((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function R(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const CREAM='#FFF3DC',GOLD='#FFC845',RED='#E8262C';
+const FONT=(s,b)=>`${b?700:400} ${s}px "Courier Prime", Tiro`;
+
+// ---------- photo segments ----------
+// mode cover: fill frame (fx,fy = focus); card: framed photo over blurred fill. src=[x,y,w,h]
+const S=[
+ {i:6,a:0.00,b:4.20,mode:'cover',fx:.55,fy:.40,z0:1.03,z1:1.16,px:-.02,py:0},
+ {i:0,a:4.20,b:8.56,mode:'cover',fx:.42,fy:.33,z0:1.16,z1:1.04,px:0,py:.02},
+ {i:1,a:8.56,b:12.62,mode:'card',src:[0,168,416,470],z0:1.0,z1:1.07},
+ {i:4,a:12.62,b:16.42,mode:'cover',src:[0,60,200,500],fx:.5,fy:.3,z0:1.02,z1:1.14,px:0,py:0},
+ {i:3,a:16.42,b:19.32,mode:'card',src:[95,0,520,345],z0:1.0,z1:1.08},
+ {i:5,a:19.32,b:23.56,mode:'card',src:[110,0,420,450],z0:1.08,z1:1.0},
+ {i:2,a:23.56,b:END,mode:'cover',fx:.5,fy:.42,z0:1.04,z1:1.22,px:.03,py:0},
+];
+const IM=[];
+function prep(s){
+  const im=IM[s.i];const src=s.src||[0,0,im.width,im.height];
+  // pre-render sharpened, graded version of the cropped source at frame res
+  const k=Math.max(W/src[2],H/src[3]);
+  const o=document.createElement('canvas');
+  if(s.mode==='cover'){o.width=Math.round(src[2]*k);o.height=Math.round(src[3]*k);}
+  else{o.width=W;o.height=Math.round(src[3]*W/src[2]);}
+  const g=o.getContext('2d');g.imageSmoothingQuality='high';
+  g.filter=(s.bw?'grayscale(1) contrast(1.25) brightness(.9)':'contrast(1.08) saturate(1.08)');
+  g.drawImage(im,...src,0,0,o.width,o.height);
+  s.cv=o;
+  if(s.mode==='card'){
+    const b=document.createElement('canvas');b.width=W;b.height=H;const bg=b.getContext('2d');
+    bg.filter='blur(38px) brightness(.42) saturate(1.2)';
+    const kk=Math.max(W/src[2],H/src[3])*1.15;
+    bg.drawImage(im,...src,(W-src[2]*kk)/2,(H-src[3]*kk)/2,src[2]*kk,src[3]*kk);
+    s.bg=b;
+  }
+}
+function drawSeg(s,t,alpha,punch){
+  const p=lin(t,s.a,s.b+0.4),z=(s.z0+(s.z1-s.z0)*eIO(p))*punch;
+  X.save();X.globalAlpha=alpha;
+  if(s.mode==='cover'){
+    const o=s.cv,w=o.width*z,h=o.height*z;
+    let x=W/2-(s.fx+s.px*p)*w,y=H*0.42-(s.fy+s.py*p)*h;
+    x=Math.min(0,Math.max(W-w,x));y=Math.min(0,Math.max(H-h,y));
+    X.drawImage(o,x,y,w,h);
+  }else{
+    X.drawImage(s.bg,0,0);
+    const f=Math.min(0.9,900/s.cv.height)*z,o=s.cv,w=o.width*f,h=o.height*f,x=(W-w)/2,y=750-h/2;
+    X.shadowColor='rgba(0,0,0,.7)';X.shadowBlur=60;X.shadowOffsetY=20;
+    X.fillStyle='#111';X.fillRect(x-10,y-10,w+20,h+20);
+    X.shadowColor='transparent';
+    X.drawImage(o,x,y,w,h);
+    X.strokeStyle='rgba(255,243,220,.85)';X.lineWidth=4;X.strokeRect(x-10,y-10,w+20,h+20);
+  }
+  X.restore();
+}
+
+// ---------- captions (word, start time) ----------
+const CAP=[
+ {a:0.00,b:0.92,w:[['ट्राय',0.0,1],['करना',0.42],['है,',0.76]]},
+ {a:0.94,b:2.55,w:[["it's",0.94],['only',1.64],['about',1.90],['trying,',2.16,1]]},
+ {a:2.60,b:4.12,w:[["it's",2.60],['only',2.74],['about',2.90],['that',3.14],['one',3.30],['little',3.48],['push,',3.70,1]]},
+ {a:4.20,b:5.28,w:[['there',4.20],['are',4.48],['so',4.64],['many...',4.80]]},
+ {a:5.30,b:6.28,w:[['हम',5.30],['अपने',5.50],['ही',5.68],['दुश्मन',5.80,1],['हैं,',6.06]]},
+ {a:6.28,b:7.86,w:[['we',6.28],['are',6.74],['our',7.10],['own...',7.64]]},
+ {a:7.88,b:8.50,big:1,w:[['WORST',7.88,1],['ENEMY',8.08,1]]},
+ {a:8.56,b:10.64,w:[['हम',8.56],['लोग',9.08],['खुद',9.34],['ही',9.60],['मन',9.74],['में',10.0],['सोच',10.12],['लेते',10.30],['हैं',10.58]]},
+ {a:10.66,b:11.50,w:[['कि',10.66],['"मेरे',10.78],['बस',10.92,1],['की',11.08,1],['नहीं"',11.22,1]]},
+ {a:11.52,b:12.60,w:[['मैं',11.52],['कुछ',11.84],['नहीं',12.04,1],['कर',12.18],['सकता,',12.22]]},
+ {a:12.62,b:14.18,w:[['और',12.62],['फिर',13.14],['उसमें',13.24],['फूँक',13.44,1],['डालने',13.68],['के',14.02],['लिए',14.10]]},
+ {a:14.20,b:14.98,w:[['आजू-बाजू',14.20,1],['वाले',14.52],['बोल',14.66],['देते',14.82],['हैं...',14.92]]},
+ {a:15.00,b:15.80,w:[['"नहीं,',15.00],['तेरे',15.18],['बस',15.38,1],['की',15.52,1],['नहीं',15.64,1],['है,',15.78]]},
+ {a:15.82,b:16.40,w:[['तू',15.82],['नहीं',15.92,1],['कर',16.06],['सकता"',16.16]]},
+ {a:16.42,b:17.86,w:[['BUT',16.42,1],['if',17.14],['you',17.32],['tell',17.36],['yourself',17.56]]},
+ {a:17.88,b:19.30,w:[['ना',17.88],['कि',18.16],['"try',18.28,1],['करके',18.52],['तो',18.86],['देखता',18.94],['हूँ"',19.20]]},
+ {a:19.32,b:21.62,w:[['that',19.32],['one',19.46],['step',19.76,1],['towards...',20.22]]},
+ {a:21.64,b:23.54,w:[['that',21.64],['GOAL',22.0,1],['or',22.54],['whatever',22.90],['it',23.22],['is,',23.42]]},
+ {a:23.56,b:24.84,w:[['that',23.56],['ONE',23.92,1],['STEP',24.14,1]]},
+ {a:24.86,b:26.80,big:1,w:[['MAKE',24.86,1],['IT',25.30,1],['or',25.60],['BREAK',25.72,1],['IT',25.96,1]]},
+];
+const seg=new Intl.Segmenter('hi',{granularity:'grapheme'});
+const KEYS=[];   // typewriter key times for SFX
+const CPS=0.045; // max seconds per grapheme
+for(const c of CAP){
+  c.w.forEach((w,k)=>{
+    const g=[...seg.segment(w[0])].map(x=>x.segment);
+    const nx=k+1<c.w.length?c.w[k+1][1]:Math.min(c.b,w[1]+0.5);
+    const dt=Math.min(CPS,Math.max(0.018,(nx-w[1])*0.8/g.length));
+    w.g=g;w.gt=g.map((_,j)=>w[1]+j*dt);w.em=w[2];
+    w.gt.forEach((tt,j)=>{if(g[j]!==' ')KEYS.push(+tt.toFixed(3))});
+  });
+}
+window.KEYS=KEYS;
+CAP.forEach((c,k)=>{if(k+1<CAP.length)c.nx=CAP[k+1].a});
+
+function layout(c){
+  let size=c.big?230:96;
+  const lines=[];
+  for(;;){
+    X.font=FONT(size,1);const sp=X.measureText(' ').width*0.9,max=930;
+    lines.length=0;let cur=[],cw=0;
+    for(const w of c.w){const ww=X.measureText(w[0]).width;
+      if(cur.length&&cw+sp+ww>max){lines.push({ws:cur,w:cw});cur=[];cw=0}
+      cur.push({w,ww});cw+=(cur.length>1?sp:0)+ww;}
+    if(cur.length)lines.push({ws:cur,w:cw});
+    const widest=Math.max(...lines.map(l=>l.w));
+    if(lines.length<=2&&widest<=max||size<60)return {size,lines,sp};
+    size-=6;
+  }
+}
+function drawCaption(c,t){
+  const nx=c.nx||99;if(t<c.a||t>c.b+0.35||t>=nx)return;
+  const out=lin(t,c.b,Math.min(c.b+0.3,nx)), L=c.L||(c.L=layout(c));
+  const lh=L.size*1.32, y0=1330-(L.lines.length-1)*lh/2 - (c.big?40:0);
+  X.save();X.globalAlpha=1-out;X.translate(0,-30*eOut(out));
+  X.textBaseline='middle';
+  let lastX=0,lastY=y0,typing=false;
+  L.lines.forEach((ln,li)=>{
+    let x=W/2-ln.w/2;const y=y0+li*lh;
+    ln.ws.forEach((o,k)=>{
+      const w=o.w;X.font=FONT(L.size,1);
+      let n=0;w.gt.forEach(tt=>{if(t>=tt)n++});
+      if(n>0){
+        const txt=w.g.slice(0,n).join(''),tw=X.measureText(txt).width;
+        if(w.em){ // highlighter box sweeps behind emphasised word
+          const hp=eOut(lin(t,w[1],w[1]+0.22));
+          X.fillStyle=c.big?'rgba(232,38,44,0)':RED;
+          if(!c.big){X.fillRect(x-10,y-L.size*0.52,(o.ww+20)*hp,L.size*1.04);}
+        }
+        // key-strike pop for the newest glyph
+        const lastT=w.gt[n-1],pop=1-lin(t,lastT,lastT+0.08);
+        X.shadowColor='rgba(0,0,0,.85)';X.shadowBlur=c.big?30:14;X.shadowOffsetY=4;
+        X.fillStyle=w.em?(c.big?GOLD:'#FFFFFF'):CREAM;
+        if(c.big){ // per-glyph slam
+          let gx=x;w.g.slice(0,n).forEach((g,j)=>{
+            const gw=X.measureText(g).width,s=1+0.6*Math.pow(1-lin(t,w.gt[j],w.gt[j]+0.12),2);
+            X.save();X.translate(gx+gw/2,y);X.scale(s,s);X.fillText(g,-gw/2,0);X.restore();gx+=gw;});
+          if(w.em){ // red underline bar
+            const up=eOut(lin(t,w[1]+0.15,w[1]+0.5));
+            X.shadowBlur=0;X.fillStyle=RED;X.fillRect(x,y+L.size*0.55,o.ww*up,14);
+          }
+        }else{
+          X.fillText(txt,x,y+ (pop>0?-3*pop:0));
+        }
+        X.shadowColor='transparent';
+        if(n<w.g.length||t<lastT+0.06)typing=true;
+        lastX=x+tw;lastY=y;
+      }
+      x+=o.ww+L.sp;
+    });
+  });
+  // cursor
+  const blink=typing||(Math.floor(t*2.4)%2===0);
+  if(blink&&out===0){X.fillStyle=GOLD;X.fillRect(lastX+8,lastY-L.size*0.45,c.big?18:10,L.size*0.9);}
+  X.restore();
+}
+
+// ---------- overlays ----------
+const NOISE=[];
+function mkNoise(){for(let k=0;k<6;k++){const n=document.createElement('canvas');n.width=540;n.height=960;
+  const g=n.getContext('2d'),d=g.createImageData(540,960);
+  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}
+  g.putImageData(d,0,0);NOISE.push(n);}}
+function overlays(t){
+  // grade gradients
+  let g=X.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.16,'rgba(0,0,0,0)');
+  g.addColorStop(.55,'rgba(0,0,0,0)');g.addColorStop(.78,'rgba(0,0,0,.72)');g.addColorStop(1,'rgba(0,0,0,.92)');
+  X.fillStyle=g;X.fillRect(0,0,W,H);
+  // warm light leak drifting
+  X.save();X.globalCompositeOperation='screen';
+  const lx=W*(0.15+0.7*(0.5+0.5*Math.sin(t*0.35))),ly=H*(0.12+0.1*Math.sin(t*0.5));
+  g=X.createRadialGradient(lx,ly,0,lx,ly,700);
+  g.addColorStop(0,'rgba(255,140,60,.20)');g.addColorStop(1,'rgba(255,90,30,0)');
+  X.fillStyle=g;X.fillRect(0,0,W,H);
+  // floating dust
+  for(let i=0;i<40;i++){const sp=0.3+R(i)*0.8;
+    const x=(R(i+9)*W+Math.sin(t*sp+i)*40),y=((R(i+3)*H)-t*30*sp)%H;const yy=y<0?y+H:y;
+    X.fillStyle=`rgba(255,235,200,${0.08+0.25*R(i+7)})`;X.beginPath();X.arc(x,yy,1+R(i+1)*2.5,0,7);X.fill();}
+  X.restore();
+  // vignette
+  g=X.createRadialGradient(W/2,H*0.45,H*0.3,W/2,H*0.45,H*0.78);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.65)');
+  X.fillStyle=g;X.fillRect(0,0,W,H);
+  // grain
+  X.save();X.globalAlpha=0.07;X.globalCompositeOperation='overlay';
+  X.drawImage(NOISE[Math.floor(t*24)%NOISE.length],0,0,W,H);X.restore();
+}
+function header(t){
+  // top-left typed name tag
+  const name='BHUVAN BAM',sub='on TRYING',p=lin(t,0.2,0.9),q=lin(t,0.9,1.4);
+  const fade=1-lin(t,END-1.6,END-1.1);
+  X.save();X.globalAlpha=fade;X.textBaseline='middle';
+  X.fillStyle=RED;X.fillRect(70,150,10*eOut(lin(t,0,0.25)),88);
+  X.font=FONT(54,1);X.fillStyle='#fff';X.shadowColor='rgba(0,0,0,.7)';X.shadowBlur=12;
+  X.fillText(name.slice(0,Math.round(name.length*p)),100,176);
+  X.font=FONT(34,0);X.fillStyle=GOLD;
+  X.fillText(sub.slice(0,Math.round(sub.length*q)),102,222);
+  X.restore();
+  // progress bar
+  X.fillStyle='rgba(255,255,255,.18)';X.fillRect(70,1800,W-140,6);
+  X.fillStyle=RED;X.fillRect(70,1800,(W-140)*cl(t/END),6);
+}
+function endCard(t){
+  const p=lin(t,END-1.85,END-1.1);if(p<=0)return;
+  X.save();X.fillStyle=`rgba(0,0,0,${0.78*p})`;X.fillRect(0,0,W,H);
+  X.textAlign='center';X.textBaseline='middle';
+  const l1="it's only about trying.",g=[...seg.segment(l1)].map(x=>x.segment);
+  const n=Math.floor(cl((t-(END-1.65))/0.045,0,g.length));
+  X.font=FONT(66,1);X.fillStyle=CREAM;X.shadowColor='rgba(0,0,0,.9)';X.shadowBlur=20;
+  X.fillText(g.slice(0,n).join(''),W/2,880);
+  const q=eOut(lin(t,END-0.8,END-0.4));
+  X.globalAlpha=q;X.font=FONT(46,0);X.fillStyle=GOLD;X.fillText('— BHUVAN BAM',W/2,1010+20*(1-q));
+  X.fillStyle=RED;X.fillRect(W/2-90*q,1065,180*q,6);
+  X.restore();
+}
+
+// ---------- render ----------
+window.render=function(t){
+  X.setTransform(1,0,0,1,0,0);X.fillStyle='#000';X.fillRect(0,0,W,H);
+  // camera shake on big slams
+  let sh=0;for(const tt of [7.88,24.86])sh+=Math.max(0,1-(t-tt)/0.35)*(t>=tt?1:0);
+  X.translate((R(Math.floor(t*60))-.5)*24*sh,(R(Math.floor(t*60)+5)-.5)*24*sh);
+  let k=S.findIndex(s=>t>=s.a&&t<s.b);if(k<0)k=S.length-1;
+  const s=S[k],TR=0.28,since=t-s.a;
+  if(k>0&&since<TR){
+    const p=since/TR;
+    drawSeg(S[k-1],t,1,1+0.06*p);
+    drawSeg(s,t,eOut(p),1+0.10*(1-eOut(p)));
+  }else drawSeg(s,t,1,1);
+  overlays(t);
+  // flash on cuts
+  if(k>0&&since<0.22){X.fillStyle=`rgba(255,245,230,${0.55*(1-since/0.22)})`;X.fillRect(-50,-50,W+100,H+100);}
+  if(t<0.35){X.fillStyle=`rgba(0,0,0,${1-t/0.35})`;X.fillRect(0,0,W,H);}
+  header(t);
+  for(const c of CAP)drawCaption(c,t);
+  endCard(t);
+};
+window.ready=(async()=>{
+  await document.fonts.load('700 96px "Courier Prime"');await document.fonts.load('400 96px "Courier Prime"');
+  await document.fonts.load('400 96px Tiro','अभी');
+  await Promise.all(S.map(s=>new Promise(r=>{if(IM[s.i])return r();const im=new Image();im.onload=()=>{IM[s.i]=im;r()};im.src=`img/p${s.i}.jpg`})));
+  S.forEach(prep);mkNoise();return true;
+})();
+</script></body></html>
