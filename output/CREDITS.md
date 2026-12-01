@@ -29,3 +29,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 ## Bhuvan_Bam_Trying_Typewriter_9x16.mp4
 
 Same pipeline and licences as the regret video: voice and 7 photos supplied by the channel owner; music and SFX synthesized in code (`source/bhuvan_trying/audio.py`); Courier Prime and Tiro Devanagari Hindi fonts (SIL OFL).
+
+---
+
+## Bhuvan_Bam_Alcohol_Typewriter_9x16.mp4
+
+Same pipeline and licences as the earlier videos: voice and 9 photos supplied by the channel owner. Photos are cropped to remove overlaid titles, watermarks (Pinkvilla title, @EDITINGWITHANUJ), event logos, black bars and borders. Music and SFX synthesized in code (`source/bhuvan_alcohol/audio.py`); Courier Prime and Tiro Devanagari Hindi fonts (SIL OFL).
