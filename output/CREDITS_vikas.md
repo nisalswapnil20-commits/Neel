@@ -1,0 +1,8 @@
+# Credits — Vikas Divyakirti typewriter short
+
+- Voice: the audio file the user supplied (Dr. Vikas Divyakirti). Rights belong to the original publisher.
+- Photos: the user-supplied photos of Dr. Vikas Divyakirti, with the burned-in captions, title banner, watermark and podcast logo removed by cropping and inpainting (`source/vikas/clean.py`).
+- B-roll (Mixkit Free License, commercial use and YouTube monetization allowed): 4661, 4664, 46365, 47016, 8739, 46702.
+- Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
+- Fonts: Martel, Rozha One, Mukta, Special Elite (Google Fonts, SIL OFL).
+- Typewriter text, cards, effects and keyboard/whoosh sounds are all generated in code.
