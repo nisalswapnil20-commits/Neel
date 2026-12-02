@@ -6,3 +6,8 @@
 - Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
 - Fonts: Martel, Rozha One, Mukta, Special Elite (Google Fonts, SIL OFL).
 - Typewriter text, cards, effects and keyboard/whoosh sounds are all generated in code.
+
+## Second short — "सफलता और रिश्ते" (VDK_25)
+- Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
+- B-roll (Mixkit Free License): 46513, 35587, 22961, 23000, 23046, 45730.
+- Music: Mixkit "Silent Descent" (#614), Mixkit Free License.
