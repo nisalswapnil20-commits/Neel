@@ -11,3 +11,8 @@
 - Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
 - B-roll (Mixkit Free License): 46513, 35587, 22961, 23000, 23046, 45730.
 - Music: Mixkit "Silent Descent" (#614), Mixkit Free License.
+
+## Third short — "सफलता का असली राज़" (VD_33)
+- Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
+- B-roll (Mixkit Free License): 608, 41045, 52079, 4761, 45676, 722, 6734.
+- Music: Mixkit "Dreaming Big" (#31), Mixkit Free License.
