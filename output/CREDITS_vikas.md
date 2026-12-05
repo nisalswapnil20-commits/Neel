@@ -16,3 +16,8 @@
 - Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
 - B-roll (Mixkit Free License): 608, 41045, 52079, 4761, 45676, 722, 6734.
 - Music: Mixkit "Dreaming Big" (#31), Mixkit Free License.
+
+## Fourth short — "ज़िंदगी का एक सूत्र" (VD43)
+- Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
+- B-roll (Mixkit Free License): 8739, 4915, 12892, 4132, 26532.
+- Music: Mixkit "Miss You" (#592), Mixkit Free License.
