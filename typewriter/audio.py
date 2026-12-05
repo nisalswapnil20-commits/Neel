@@ -1,7 +1,8 @@
 # Synthesises an original cinematic score + typewriter foley, entirely in code
 # (no third-party music => no Content ID claims), then writes music.wav and sfx.wav.
 import numpy as np, json, sys, wave
-SR=48000; DUR=20.6; N=int(SR*DUR); t=np.arange(N)/SR
+cfg=json.load(open(sys.argv[3]))['audio'] if len(sys.argv)>3 else {'dur':20.33,'lift':9.55,'booms':[0,9.55,18.16],'risers':[[7.55,2.0],[16.55,1.6]],'ding':19.98}
+SR=48000; DUR=cfg['dur']+0.3; N=int(SR*DUR); t=np.arange(N)/SR
 rng=np.random.default_rng(7)
 keys=json.load(open(sys.argv[1])); out=sys.argv[2]
 
@@ -51,18 +52,22 @@ def pad(ms,dur):
     return s/(len(ms)*3)*0.11
 
 # chord progression (A minor, emotional): Am - F - C - G ; then lift F - G - Am - C
-prog=[(0.0,[57,60,64],45),(2.55,[53,57,60],41),(5.1,[55,60,64],48),(7.65,[55,59,62],43),
-      (9.6,[53,57,60],41),(12.0,[55,59,62],43),(14.4,[57,60,64],45),(16.8,[53,57,60],41),(18.8,[48+12,52+12,55+12],36)]
+AM,F,CC,G=([57,60,64],45),([53,57,60],41),([55,60,64],48),([55,59,62],43)
+LIFT=cfg['lift']; prog=[]; st=0.0; k=0
+while st<LIFT-0.5: prog.append((st,)+[AM,F,CC,G][k%4]); st+=2.55; k+=1
+st=LIFT; k=0
+while st<DUR-2.0: prog.append((st,)+[F,G,AM,CC][k%4]); st+=2.4; k+=1
+prog.append((st,[60,64,67],36))
 for i,(st,ch,bass) in enumerate(prog):
     nxt=prog[i+1][0] if i+1<len(prog) else DUR
-    add(pad(ch,nxt-st+1.0),st,0,1.0 if st<9.6 else 1.35)
+    add(pad(ch,nxt-st+1.0),st,0,1.0 if st<LIFT else 1.35)
     add(piano(bass-12+12,4,0.8),st,-0.2,0.9)
     # arpeggio
     arp=[ch[0]+12,ch[1]+12,ch[2]+12,ch[1]+12]
-    step=(nxt-st)/4 if st<9.6 else (nxt-st)/6
+    step=(nxt-st)/4 if st<LIFT else (nxt-st)/6
     k=0; tt0=st
     while tt0<nxt-0.05:
-        add(piano(arp[k%4]+(12 if (st>=9.6 and k%6==5) else 0),2.5,0.55+0.1*(k%2)),tt0,0.35*((-1)**k),1.0)
+        add(piano(arp[k%4]+(12 if (st>=LIFT and k%6==5) else 0),2.5,0.55+0.1*(k%2)),tt0,0.35*((-1)**k),1.0)
         tt0+=step; k+=1
 
 # sub boom + riser on key moments
@@ -77,9 +82,9 @@ def whoosh(dur=0.5):
     n=int(dur*SR); tt=np.arange(n)/SR; x=rng.standard_normal(n)
     x=lp_fast(x,2500,1); e=np.sin(np.pi*np.minimum(1,tt/dur))**2
     return x*e*0.35
-for bt in (0.0,9.55,18.16): add(boom(),bt,0,1.0)
-add(riser(2.0),7.55,0,1.0); add(riser(1.6),16.55,0,0.9)
-for ct in [1.90,3.20,5.05,7.80,9.55,12.82,15.02,16.47]: add(whoosh(0.45),ct-0.25,0,0.55)
+for bt in cfg['booms']: add(boom(),bt,0,1.0)
+for rs,rd in cfg['risers']: add(riser(rd),rs,0,0.95)
+for ct in json.load(open(sys.argv[3]))['cuts'] if len(sys.argv)>3 else []: add(whoosh(0.45),ct-0.25,0,0.55)
 
 # gentle reverb (multi-tap feedback delay)
 def reverb(x):
@@ -106,7 +111,7 @@ def ding():
 for lt in keys['lines']:
     i=int(lt*SR); n=int(0.06*SR); x=rng.standard_normal(n)*np.exp(-np.arange(n)/SR*60)*0.12
     sfx[i:i+n]+=x[:,None]
-i=int(19.98*SR); d=ding()[:N-i]; sfx[i:i+len(d)]+=d[:,None]
+i=int(cfg['ding']*SR); d=ding()[:N-i]; sfx[i:i+len(d)]+=d[:,None]
 
 def wr(fn,x):
     x=np.clip(x,-1,1); w=wave.open(fn,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)

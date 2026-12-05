@@ -1,0 +1,23 @@
+# Credits & licences — typewriter videos
+
+## Stock footage — Mixkit (https://mixkit.co)
+Mixkit Free License: commercial use and YouTube monetization are allowed, and no attribution is required.
+
+**AK38 (Anupam Kher, "Trust yourself")**: 48047, 4695, 32809, 43301, 37018, 48509, 34041
+**AK44 (Akshay Kumar, education)**: 44049, 2948, 13192, 1724, 22855, 4953, 4616, 45403, 34314, 35954, 25185, 28321, 6378, 49705
+
+The clip-to-line mapping is in `configs/<name>.json` (`scenes`).
+
+## Photos (AK38)
+`photos/kher_1..3.jpg` were supplied by the channel owner. They are *not* covered by any licence here;
+the rights belong to their photographers or publishers (kher_3 is a Times of India image).
+They were upscaled 4x with Real-ESRGAN (`enhance.py`) and reframed to 9:16.
+
+## Music & sound
+The score and typewriter foley are generated in code (`audio.py`). No samples are used, so there is no Content ID risk.
+
+## Fonts (Google Fonts, OFL/Apache)
+Courier Prime, Special Elite, Playfair Display, Martel, Tiro Devanagari Hindi.
+
+## Voice
+AK_38.mp3 and AK_44.mp3 were supplied by the channel owner. The rights belong to the original source.
