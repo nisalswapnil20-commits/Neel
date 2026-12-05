@@ -1,0 +1,109 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:CP;font-weight:700;src:url(fonts/cp700.ttf)}
+@font-face{font-family:CP;font-weight:400;src:url(fonts/cp400.ttf)}
+@font-face{font-family:SE;src:url(fonts/se.ttf)}
+@font-face{font-family:PF;font-style:italic;font-weight:700;src:url(fonts/pf.ttf)}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d');
+const CREAM='#FFF4E2',GOLD='#F6C35C';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lin=(t,a,b)=>cl((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3);
+function R(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const END=20.33;
+// phrases: lines of [word, start, end]; '*' prefix = highlight word
+const P=[
+ {a:0.00,b:1.90,L:[[['Trust',0.0,0.38],['in',0.38,0.58],['*yourself.',0.58,1.1]]]},
+ {a:1.96,b:4.98,L:[[['Deep',1.96,2.08],['*inside,',2.08,2.6]],[['there',3.28,3.36],['is',3.36,3.56],['a',3.56,3.72],['*God',3.72,3.9]],[['watching',3.9,4.22],['you.',4.22,4.6]]]},
+ {a:5.10,b:7.84,L:[[['It',5.1,5.18],['is',5.18,5.46],['them,',5.46,5.9]],[['whomever',6.4,6.74],['you',6.74,6.86]],[['will',6.86,7.1],['*believe,',7.1,7.44]]]},
+ {a:7.96,b:9.54,L:[[['will',7.96,8.22],['give',8.22,8.44],['you',8.44,8.68]],[['a',8.68,8.8],['*push.',8.8,9.1]]]},
+ {a:9.66,b:12.80,L:[[['And',9.66,9.88],['one',9.88,10.08],['*day',10.08,10.28]],[['it',10.28,10.62],['will',10.62,10.86],['happen,',10.86,11.32]],[['that',11.68,11.8],['you',11.8,11.96],['will',11.96,12.5]]]},
+ {a:12.86,b:15.00,L:[[['*succeed',12.86,13.42]],[['and',13.42,13.76],['you',13.76,13.86],['will',13.86,14.06]],[['reach',14.06,14.3],['to',14.3,14.52],['a',14.52,14.62],['point.',14.62,14.88]]]},
+ {a:15.06,b:16.46,L:[[['Right.',15.06,15.3]],[['And',15.4,15.54],['they',15.54,15.64],['will',15.64,15.88]],[['all',15.88,16.08],['*look.',16.08,16.3]]]},
+ {a:16.52,b:18.12,L:[[['But',16.52,16.82],['the',16.82,17.2],['only',17.2,17.4]],[['thing',17.4,17.66],['is,',17.66,18.0]]]},
+ {a:18.16,b:END,L:[[['*trust',18.16,18.38],['*yourself',18.38,18.78]],[['and',18.78,19.24],['*trust',19.24,19.46]],[['your',19.46,19.72],['*GOD.',19.72,19.98]]]},
+];
+// build per-char schedule
+const FS=84; let CW;
+const chars=[]; // {p, line, col, ch, t, hl}
+P.forEach((p,pi)=>{p.L.forEach((ln,li)=>{let col=0;ln.forEach(([w,s,e],wi)=>{
+  const hl=w[0]=='*'; if(hl)w=w.slice(1); const tw=w+(wi<ln.length-1?' ':'');
+  const d=Math.max(e-s,0.05*w.length), n=w.length;
+  for(let k=0;k<tw.length;k++){const t=s+Math.min(k,n-1)/n*d*0.85; chars.push({p:pi,li,col:col+k,ch:tw[k],t,hl:hl&&k<n,sp:tw[k]==' '});}
+  col+=tw.length;});p.L[li].len=col;});});
+window.charTimes=chars.filter(c=>!c.sp).map(c=>+c.t.toFixed(3));
+window.lineTimes=[]; // carriage returns (new line starts)
+P.forEach((p,pi)=>p.L.forEach((ln,li)=>{ if(li>0) window.lineTimes.push(ln[0][1]-0.03)}));
+
+const ready=document.fonts.load('700 84px CP').then(()=>document.fonts.load('40px SE')).then(()=>document.fonts.load('italic 700 60px PF')).then(()=>{X.font='700 '+FS+'px CP';CW=X.measureText('M').width;});
+window.ready=ready;
+
+function grainBox(x,y,w,h,a){X.save();X.globalAlpha=a;X.fillStyle='#000';X.fillRect(x,y,w,h);X.restore();}
+
+function render(t){
+  X.clearRect(0,0,W,H);
+  // ---- soft dark band behind text for readability
+  const g=X.createLinearGradient(0,980,0,1700);
+  g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.35,'rgba(0,0,0,0.42)');g.addColorStop(0.7,'rgba(0,0,0,0.42)');g.addColorStop(1,'rgba(0,0,0,0)');
+  X.fillStyle=g;X.fillRect(0,980,W,720);
+  // ---- header: speaker tag
+  const ha=lin(t,0.2,0.8)*(1-lin(t,END-0.5,END));
+  if(ha>0){X.save();X.globalAlpha=ha*0.95;X.textAlign='center';X.textBaseline='middle';
+    X.font='34px SE';X.fillStyle=GOLD;
+    const tag='A K S H A Y   K U M A R';X.fillText(tag,540,262);
+    const lw=eOut(lin(t,0.3,1.2))*150;X.strokeStyle='rgba(246,195,92,0.8)';X.lineWidth=2;
+    X.beginPath();X.moveTo(540-250-lw,262);X.lineTo(540-250,262);X.moveTo(540+250,262);X.lineTo(540+250+lw,262);X.stroke();
+    X.font='italic 700 30px PF';X.fillStyle='rgba(255,244,226,0.75)';X.fillText('on self-belief',540,312);
+    X.restore();}
+  // ---- phrase
+  const pi=P.findIndex(p=>t>=p.a-0.02&&t<p.b);
+  if(pi>=0){
+    const p=P[pi]; const nL=p.L.length, LH=FS*1.32;
+    const maxLen=Math.max(...p.L.map(l=>l.len)); const bx=540-maxLen*CW/2;
+    const y0=1330-(nL-1)*LH/2;
+    const out=lin(t,p.b-0.14,p.b); // exit
+    X.save(); X.globalAlpha=1-out; X.translate(0,-out*24);
+    X.font='700 '+FS+'px CP';X.textBaseline='alphabetic';X.textAlign='left';
+    let last=null;
+    for(const c of chars){ if(c.p!==pi) continue; if(t<c.t) continue; last=c; if(c.sp) continue;
+      const k=t-c.t; const x=bx+c.col*CW, y=y0+c.li*LH;
+      // typewriter strike: tiny drop + ink flash
+      const dy=(1-eOut(lin(k,0,0.08)))*-6 + (R(c.t*91)-0.5)*3; const rot=(R(c.t*37)-0.5)*0.035;
+      X.save();X.translate(x+CW/2,y+dy);X.rotate(rot);
+      X.shadowColor='rgba(0,0,0,0.85)';X.shadowBlur=14;X.shadowOffsetY=3;
+      X.fillStyle=c.hl?GOLD:CREAM; X.globalAlpha*= (0.82+0.18*R(c.t*13)) * (0.6+0.4*lin(k,0,0.05));
+      X.fillText(c.ch,-CW/2,0);
+      if(c.hl){X.shadowColor='rgba(246,195,92,0.9)';X.shadowBlur=26*(1-lin(k,0,0.6))+8;X.fillText(c.ch,-CW/2,0);}
+      X.restore();
+    }
+    // highlight underline sweeps
+    for(let li=0;li<nL;li++){let col=0;p.L[li].forEach(([w,s,e],wi)=>{const hl=w[0]=='*';const ww=hl?w.slice(1):w;
+      if(hl){const u=eOut(lin(t,e-0.02,e+0.35)); if(u>0){const x=bx+col*CW,y=y0+li*LH+16;X.save();X.fillStyle=GOLD;X.shadowColor='rgba(246,195,92,0.7)';X.shadowBlur=12;X.fillRect(x,y,(ww.replace(/[.,]/g,'').length*CW)*u,5);X.restore();}}
+      col+=ww.length+1;});}
+    // cursor
+    let cx,cy; if(last){cx=bx+(last.col+1)*CW;cy=y0+last.li*LH;} else {cx=bx;cy=y0;}
+    const blink=(t-(last?last.t:p.a))<0.25?1:(Math.floor(t*2.6)%2?0:1);
+    if(blink){X.save();X.fillStyle=GOLD;X.shadowColor=GOLD;X.shadowBlur=18;X.fillRect(cx+4,cy-FS*0.74,CW*0.52,FS*0.9);X.restore();}
+    X.restore();
+  }
+  // ---- cut flashes (scene changes)
+  for(const ct of CUTS){const k=t-ct; if(k>=-0.03&&k<0.22){const a=k<0?(k+0.03)/0.03*0.5:0.5*(1-k/0.22);X.fillStyle=`rgba(255,236,205,${a})`;X.fillRect(0,0,W,H);}}
+  // ---- light leak drifting
+  const lx=540+Math.sin(t*0.35)*420, ly=500+Math.cos(t*0.27)*260;
+  const lg=X.createRadialGradient(lx,ly,0,lx,ly,720);lg.addColorStop(0,'rgba(255,170,80,0.13)');lg.addColorStop(1,'rgba(255,170,80,0)');
+  X.save();X.globalCompositeOperation='lighter';X.fillStyle=lg;X.fillRect(0,0,W,H);X.restore();
+  // ---- dust specks
+  X.save();X.globalCompositeOperation='lighter';
+  for(let i=0;i<40;i++){const x=(R(i)*W+t*(R(i+5)-0.5)*40+W)%W,y=((R(i+9)*H-t*(8+R(i+3)*25))%H+H)%H;const a=0.15+0.2*Math.sin(t*2+i);
+    X.fillStyle=`rgba(255,235,200,${a})`;X.beginPath();X.arc(x,y,1+R(i+2)*2.2,0,7);X.fill();}
+  X.restore();
+  // ---- end fade
+  const ef=lin(t,END-0.35,END); if(ef>0){X.fillStyle=`rgba(0,0,0,${ef})`;X.fillRect(0,0,W,H);}
+}
+const CUTS=[1.90,3.20,5.05,7.80,9.55,12.82,15.02,16.47];
+window.render=render;
+</script></body></html>
