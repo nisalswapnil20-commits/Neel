@@ -67,3 +67,14 @@ All typography, particles, ripples, and light effects are generated in code (`so
 - Photos: photos supplied by the channel owner (no extra web images used).
 - Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_lion_mentality_reel/music.py`).
 - Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
+
+## Raj_Shamani_Ronaldo_Belief_Reel_9x16.mp4
+- Voice: audio supplied by the channel owner (Raj Shamani podcast clip).
+- Raj Shamani photos: supplied by the channel owner.
+- Cristiano Ronaldo photos (Wikimedia Commons, credited on screen while shown):
+  - "Argentine - Portugal - Cristiano Ronaldo.jpg" by Ludovic Péron, CC BY-SA 3.0 — https://commons.wikimedia.org/wiki/File:Argentine_-_Portugal_-_Cristiano_Ronaldo.jpg
+  - "Cristiano Ronaldo 2275 (cropped).jpg" by YantsImages, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_2275_(cropped).jpg
+  - "Cristiano Ronaldo Croatia v Portugal 2 July 2026-075 (cropped).jpg" by Bryan Berlin, CC BY-SA 4.0 — https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg
+  - Changes: cropped, zoomed, colour-graded, overlaid with text.
+- Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_ronaldo_belief_reel/music.py`).
+- Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
