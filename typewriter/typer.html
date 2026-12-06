@@ -59,11 +59,16 @@ function render(t){
   const tg=X.createLinearGradient(0,0,0,460);tg.addColorStop(0,'rgba(0,0,0,0.45)');tg.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=tg;X.fillRect(0,0,W,460);
   // header
   const ha=lin(t,0.2,0.8)*(1-lin(t,END-0.5,END));
-  if(ha>0){X.save();X.globalAlpha=ha*0.95;X.textAlign='center';X.textBaseline='middle';
-    X.font='36px SE';X.fillStyle=GOLD;const tag=CFG.tag.split('').join(' ');X.fillText(tag,540,262);
+  // speaker tag can switch over time: CFG.tags=[[t,'NAME','sub'],...]
+  let tagTxt=CFG.tag,subTxt=CFG.sub,sw=1;
+  if(CFG.tags){const cur=[...CFG.tags].reverse().find(([tt])=>t>=tt)||CFG.tags[0];[,tagTxt,subTxt]=cur;
+    if(cur[0]>0) sw=lin(t,cur[0],cur[0]+0.3);
+    const nx=CFG.tags.find(([tt])=>tt>t); if(nx) sw=Math.min(sw,1-lin(t,nx[0]-0.3,nx[0]));}
+  if(ha>0){X.save();X.globalAlpha=ha*0.95*sw;X.textAlign='center';X.textBaseline='middle';
+    X.font='36px SE';X.fillStyle=GOLD;const tag=tagTxt.split('').join(' ');X.fillText(tag,540,262);
     const tw=X.measureText(tag).width/2+40,lw=eOut(lin(t,0.3,1.2))*130;X.strokeStyle='rgba(246,195,92,0.8)';X.lineWidth=2;
     X.beginPath();X.moveTo(540-tw-lw,262);X.lineTo(540-tw,262);X.moveTo(540+tw,262);X.lineTo(540+tw+lw,262);X.stroke();
-    X.font=CFG.subFont;X.fillStyle='rgba(255,244,226,0.8)';X.fillText(CFG.sub,540,316);X.restore();}
+    X.font=CFG.subFont;X.fillStyle='rgba(255,244,226,0.8)';X.fillText(subTxt,540,316);X.restore();}
   // active phrase
   const pi=P.findIndex(p=>t>=p.a-0.02&&t<p.b);
   if(pi>=0){
