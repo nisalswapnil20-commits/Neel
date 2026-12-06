@@ -3,27 +3,40 @@ SR=48000; D=24.98; n=int(SR*D); t=np.arange(n)/SR
 rng=np.random.default_rng(3)
 def note(f): return 440*2**((f-69)/12)
 mus=np.zeros((n,2))
-# chord pad: Am - F - C - G, 2 bars each @ 90bpm (bar=2.667s)
-bar=60/90*4; chords=[[57,60,64,69],[53,57,60,65],[48,55,60,64],[55,59,62,67]]
+# NEW: soft piano-style arpeggios, Dm9 - Bbmaj7 - Fmaj7 - Cadd9 @ 76bpm
+bpm=76; beat=60/bpm; bar=beat*4
+chords=[[50,53,57,60,64],[46,50,53,57,62],[41,48,53,57,60],[48,52,55,62,67]]
+def pluck(f,L,amp):
+    tt=np.arange(L)/SR
+    w=sum(np.sin(2*np.pi*f*h*tt)*np.exp(-tt*(2.2+1.6*h))/h**1.3 for h in range(1,6))
+    return w*np.minimum(1,tt/0.004)*amp
 for k in range(int(D/bar)+1):
-    c=chords[k%4]; s=int(k*bar*SR); e=min(n,int((k+1)*bar*SR)+SR//2)
-    if s>=n: break
-    tt=np.arange(e-s)/SR; env=np.minimum(1,tt/0.8)*np.exp(-np.maximum(0,tt-bar)*4)
-    for i,m in enumerate(c):
-        for det,pan in ((-0.08,0.3),(0.08,0.7)):
-            w=np.sin(2*np.pi*note(m+det)*tt+ i)*0.5+0.18*np.sin(2*np.pi*2*note(m+det)*tt)
-            mus[s:e,0]+=w*env*(1-pan)*0.05; mus[s:e,1]+=w*env*pan*0.05
-    # bass
-    tt2=np.arange(e-s)/SR; mus[s:e]+= (np.sin(2*np.pi*note(c[0]-12)*tt2)*np.minimum(1,tt2/0.05)*np.exp(-np.maximum(0,tt2-bar)*4)*0.12)[:,None]
-# soft beat: kick on 1,3; hat on 8ths
-beat=60/90
+    c=chords[k%4]; s0=k*bar
+    if s0>=D: break
+    # warm low pad (sine, slow swell)
+    s=int(s0*SR); e=min(n,int((s0+bar)*SR)+SR//2); tt=np.arange(e-s)/SR
+    env=np.minimum(1,tt/1.2)*np.exp(-np.maximum(0,tt-bar)*3)
+    for m in c[:3]:
+        w=np.sin(2*np.pi*note(m)*tt)*env*0.035
+        mus[s:e,0]+=w; mus[s:e,1]+=w
+    mus[s:e]+=(np.sin(2*np.pi*note(c[0]-12)*tt)*env*0.10)[:,None]
+    # arpeggio in 8ths, up-down pattern, alternating pan
+    pat=[0,2,4,3,1,3,4,2]
+    for j,pi in enumerate(pat):
+        st=s0+j*beat/2
+        if st>=D: break
+        p=int(st*SR); L=min(int(1.6*SR),n-p)
+        x=pluck(note(c[pi]+12),L,0.09*(1.0 if j%4==0 else 0.75))
+        pan=0.35 if j%2 else 0.65
+        mus[p:p+L,0]+=x*(1-pan); mus[p:p+L,1]+=x*pan
+# gentle heartbeat-style kick on beat 1 and soft shaker on offbeats
 for b in np.arange(0,D,beat):
-    s=int(b*SR); L=min(int(0.35*SR),n-s); tt=np.arange(L)/SR
-    if round(b/beat)%2==0:
-        k=np.sin(2*np.pi*(50+90*np.exp(-tt*30))*tt)*np.exp(-tt*9)*0.32; mus[s:s+L]+=k[:,None]
-    for h in (0,beat/2):
-        s2=int((b+h)*SR); L2=min(int(0.05*SR),n-s2)
-        if L2>0: mus[s2:s2+L2]+=(np.diff(rng.normal(0,1,L2+1))*np.exp(-np.arange(L2)/SR*80)*0.025)[:,None]
+    i=round(b/beat)
+    if i%4 in (0,):
+        s=int(b*SR); L=min(int(0.3*SR),n-s); tt=np.arange(L)/SR
+        mus[s:s+L]+=(np.sin(2*np.pi*(45+60*np.exp(-tt*25))*tt)*np.exp(-tt*10)*0.26)[:,None]
+    s2=int((b+beat/2)*SR); L2=min(int(0.07*SR),n-s2)
+    if L2>0: mus[s2:s2+L2]+=(rng.normal(0,1,L2)*np.exp(-np.arange(L2)/SR*60)*0.012)[:,None]
 # riser + impact on stat moments
 spec=importlib.util.spec_from_file_location("r","render.py")
 # fade in/out
