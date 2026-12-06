@@ -9,4 +9,4 @@ ffmpeg -v error -y -i $B/bg.mp4 -framerate 30 -i $OV/%04d.png -i "$VOICE" -i $B/
 [mu][sc]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=350[mud];
 [4:a]volume=0.22[fx];
 [vo][mud][fx]amix=inputs=3:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]" \
- -map "[v]" -map "[a]" -t $DUR -c:v libx264 -preset slow -crf 20 -maxrate 24M -bufsize 48M -profile:v high -pix_fmt yuv420p -r 30 -movflags +faststart -c:a aac -b:a 256k -ar 48000 "$OUT"
+ -map "[v]" -map "[a]" -t $DUR -c:v libx264 -preset slow -crf 21 -maxrate 16M -bufsize 32M -profile:v high -pix_fmt yuv420p -r 30 -movflags +faststart -c:a aac -b:a 256k -ar 48000 "$OUT"
