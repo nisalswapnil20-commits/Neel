@@ -1,6 +1,6 @@
-# Credits: MS_Dhoni_Relationship_Advice_9x16.mp4
+# Credits: MS_Dhoni_Relationship_Advice_9x16.mp4 and MS_Dhoni_On_Critics_9x16.mp4
 
-Voice: audio clip supplied by the channel owner (MS Dhoni interview excerpt).
+Voice: audio clip supplied by the channel owner (MS Dhoni interview excerpts).
 
 Photos:
 - 6 photos supplied by the channel owner. The caption bar, fan-page logo and watermarks were removed.
