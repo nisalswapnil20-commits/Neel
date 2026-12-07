@@ -1,0 +1,212 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Martel;font-weight:400;src:url(fonts/martel400.ttf)}
+@font-face{font-family:Martel;font-weight:800;src:url(fonts/martel800.ttf)}
+@font-face{font-family:Mukta;font-weight:500;src:url(fonts/mukta500.ttf)}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/mukta800.ttf)}
+@font-face{font-family:Rozha;src:url(fonts/rozha.ttf)}
+@font-face{font-family:Elite;src:url(fonts/elite.ttf)}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d');
+const GOLD='#F4C56A',CREAM='#FFF4E2';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lin=(t,a,b)=>cl((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eOut5=x=>1-Math.pow(1-x,5);
+function R(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const END=21.6;
+
+// ---------- scenes (shared with bg.py) ----------
+// [start,end,type,src,fx,fy,zoomFrom,zoomTo]
+const SC=[
+ [0,3.88,'p','p2',0.55,0.32,1.00,1.12],[3.88,6.74,'v'],[6.74,9.53,'v'],
+ [9.53,13.27,'p','p7',0.52,0.33,1.12,1.00],[13.27,15.88,'v'],
+ [15.88,18.02,'p','p3',0.55,0.40,1.00,1.10],[18.02,19.92,'v'],
+ [19.92,END,'p','p6',0.42,0.28,1.00,1.08]];
+const IMG={};
+const CARD={x:60,y:300,w:960,h:920,r:34};
+
+// ---------- captions ----------
+const KEY=new Set(['पेरेंट्स','ख़ुशी','ज़िंदगी','तबाह','जनरेशनल','शादियाँ','शादी','इंडिविजुअल','इमोशनल','ब्लैकमेल','सिर्फ़','पेरेंट']);
+const RAW=[
+ 'बहुत@0.00 सारे@0.36 बच्चे@0.60 अपने@1.00 पेरेंट्स@1.42 की@1.90 ख़ुशी@2.00 के@2.26 लिए@2.46',
+ 'अपनी@2.54 ज़िंदगी@2.72 तबाह@3.02 करते@3.28 हैं।@3.54',
+ 'और@3.88 ये@5.10 जनरेशनल@5.26 तरीके@5.80 से@6.10 चलता@6.20 है।@6.50',
+ 'तो@6.74 बहुत@7.75 सारी@8.03 शादियाँ@8.21 ऐसी@8.75 भी@9.13 हैं@9.39',
+ 'जहाँ@9.53 बच्चे@9.77 नहीं@10.03 चाहते@10.29 शादी@10.57 करना।@10.81',
+ 'मतलब@11.25 उस@12.13 इंडिविजुअल@12.31 के@12.73 साथ@12.89 नहीं,@13.05',
+ 'उससे@13.27 चाहते@13.49 ही@13.73 नहीं।@13.85',
+ 'सिर्फ़@14.00 इसलिए@15.24 कि@15.56 भाई,@15.72 अब@15.88 पेरेंट@16.54 ने@16.98 ऐसी@17.10 बात@17.28 बोल@17.48 दी@17.72 है,@17.86',
+ 'ऐसा@18.02 इमोशनल@18.66 ब्लैकमेल@19.16 मिल@19.40 गया@19.62 है@19.80',
+ 'कि@19.92 अब@20.02 क्या@20.14 करें?@20.28'];
+const seg=new Intl.Segmenter('hi',{granularity:'grapheme'});
+const LINES=RAW.map(s=>{let pend='';return s.split(' ').reduce((a,tok)=>{const i=tok.lastIndexOf('@');
+  if(i<0){pend+=tok+' ';return a} a.push({w:pend+tok.slice(0,i),t:+tok.slice(i+1)});pend='';return a},[])});
+// per word grapheme typing times
+const CLICKS=[];
+LINES.forEach((L,li)=>{L.forEach((w,i)=>{
+  const nx=i+1<L.length?L[i+1].t:(LINES[li+1]?LINES[li+1][0].t:w.t+0.6);
+  w.g=[...seg.segment(w.w)].map(s=>s.segment);
+  const dur=Math.min(nx-w.t,0.06*w.g.length+0.08,0.45);
+  w.gt=w.g.map((_,k)=>w.t+dur*k/w.g.length);
+  w.gt.forEach((tt,k)=>{if(w.g[k].trim()&&k%1===0)CLICKS.push(+tt.toFixed(3))});
+  w.key=KEY.has(w.w)||KEY.has(w.w.replace(/[,।—…]/g,''));
+})});
+const LS=LINES.map((L,i)=>({a:L[0].t,b:LINES[i+1]?LINES[i+1][0].t:END}));
+
+// layout lines into rows (wrap at maxW)
+const PANEL={x:60,y:1300,w:960,h:400};
+const FS=70, FONT=`800 ${FS}px Martel`, LH=FS*1.55, MAXW=PANEL.w-120;
+function layout(L){
+  X.font=FONT; const sp=X.measureText(' ').width; let rows=[[]],rw=[0];
+  for(const w of L){w.wd=X.measureText(w.w).width;
+    const r=rows.length-1; if(rw[r]>0&&rw[r]+sp+w.wd>MAXW){rows.push([]);rw.push(0)}
+    const rr=rows.length-1; w.x=rw[rr]?rw[rr]+sp:0; rw[rr]=w.x+w.wd; rows[rr].push(w); w.row=rr;}
+  L.rows=rows; L.rw=rw;
+}
+
+// ---------- helpers ----------
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
+const dust=[...Array(55)].map((_,i)=>({x:R(i)*W,y:R(i+99)*H,r:0.8+R(i+7)*2.4,vx:(R(i+3)-0.5)*12,vy:-5-R(i+5)*18,ph:R(i+11)*6}));
+function drawDust(t){X.save();X.globalCompositeOperation='lighter';
+  for(const d of dust){const x=((d.x+d.vx*t)%W+W)%W,y=((d.y+d.vy*t)%H+H)%H,a=0.14+0.14*Math.sin(t*2+d.ph);
+    const g=X.createRadialGradient(x,y,0,x,y,d.r*4);g.addColorStop(0,`rgba(255,228,185,${a})`);g.addColorStop(1,'rgba(255,228,185,0)');
+    X.fillStyle=g;X.beginPath();X.arc(x,y,d.r*4,0,7);X.fill()}X.restore()}
+
+function drawCard(s,t){
+  const [a,b,,src,fx,fy,z0,z1]=s, im=IMG[src], k=t-a;
+  const pin=eOut5(lin(k,0,0.55)), pout=lin(t,b-0.12,b);
+  const sc=(1.08-0.08*pin)*(1-0.03*pout), al=lin(k,0,0.18);
+  const {x,y,w,h,r}=CARD; const cx=x+w/2, cy=y+h/2;
+  X.save(); X.globalAlpha=al; X.translate(cx,cy+(1-pin)*40); X.scale(sc,sc); X.translate(-cx,-cy);
+  // shadow + glow
+  X.save();X.shadowColor='rgba(0,0,0,0.75)';X.shadowBlur=60;X.shadowOffsetY=24;rr(x,y,w,h,r);X.fillStyle='#000';X.fill();X.restore();
+  X.save(); rr(x,y,w,h,r); X.clip();
+  const z=z0+(z1-z0)*lin(t,a,b);
+  const base=Math.max(w/im.width,h/im.height)*z, iw=im.width*base, ih=im.height*base;
+  let ix=cx-iw*fx, iy=cy-ih*fy; ix=Math.min(x,Math.max(x+w-iw,ix)); iy=Math.min(y,Math.max(y+h-ih,iy));
+  X.imageSmoothingQuality='high'; X.drawImage(im,ix,iy,iw,ih);
+  // inner grade: bottom fade + warm top
+  let g=X.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0.25)');g.addColorStop(0.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.55)');
+  X.fillStyle=g;X.fillRect(x,y,w,h);
+  // sheen sweep on entry
+  const sp=lin(k,0.1,0.9); if(sp>0&&sp<1){X.globalCompositeOperation='lighter';const sx=x-300+(w+600)*eOut(sp);
+    const sg=X.createLinearGradient(sx-160,y,sx+160,y+h*0.25);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(0.5,'rgba(255,240,210,0.22)');sg.addColorStop(1,'rgba(255,255,255,0)');
+    X.fillStyle=sg;X.fillRect(x,y,w,h);X.globalCompositeOperation='source-over'}
+  X.restore();
+  // gold hairline border + corner ticks
+  rr(x,y,w,h,r);X.strokeStyle='rgba(244,197,106,0.75)';X.lineWidth=3;X.stroke();
+  X.restore();
+}
+
+function frameCorners(t,a){ // viewfinder corners for video scenes
+  const k=eOut5(lin(t-a,0,0.5)), m=60+(1-k)*30, L=70;
+  X.save();X.strokeStyle=`rgba(255,244,226,${0.7*k})`;X.lineWidth=4;X.lineCap='round';
+  const y0=300,y1=1220,x0=m,x1=W-m;
+  X.beginPath();
+  X.moveTo(x0,y0+L);X.lineTo(x0,y0);X.lineTo(x0+L,y0);
+  X.moveTo(x1-L,y0);X.lineTo(x1,y0);X.lineTo(x1,y0+L);
+  X.moveTo(x0,y1-L);X.lineTo(x0,y1);X.lineTo(x0+L,y1);
+  X.moveTo(x1-L,y1);X.lineTo(x1,y1);X.lineTo(x1,y1-L);X.stroke();
+  // REC dot
+  if(Math.floor(t*1.6)%2===0){X.fillStyle='rgba(235,64,52,0.95)';X.beginPath();X.arc(x0+40,y0+48,11,0,7);X.fill()}
+  X.font='34px Elite';X.fillStyle='rgba(255,244,226,0.85)';X.textBaseline='middle';X.fillText('REC',x0+62,y0+50);
+  X.restore();
+}
+
+function header(t){
+  const k=eOut5(lin(t,0.1,0.9));
+  X.save();X.globalAlpha=k;X.textAlign='center';X.textBaseline='alphabetic';
+  X.shadowColor='rgba(0,0,0,0.8)';X.shadowBlur=20;
+  X.font='86px Rozha';X.fillStyle='#FFFFFF';X.fillText('पेरेंट्स की ख़ुशी के लिए',540,175+(1-k)*-30);
+  X.font='800 50px Mukta';X.fillStyle=GOLD;X.fillText('क्या अपनी ज़िंदगी तबाह करना सही है?',540,250);
+  X.shadowBlur=0;
+  const L=170*k;X.strokeStyle='rgba(244,197,106,0.8)';X.lineWidth=2;
+  X.font='800 50px Mukta';const hw=X.measureText('क्या अपनी ज़िंदगी तबाह करना सही है?').width/2+18;const L2=Math.min(L,520-hw);X.beginPath();X.moveTo(540-hw-L2,232);X.lineTo(540-hw,232);X.moveTo(540+hw,232);X.lineTo(540+hw+L2,232);X.stroke();
+  X.restore();
+}
+
+function nameTag(t){ // typed lower-third over first card + reprise
+  for(const [a,b] of [[0.5,3.6],[20.0,21.2]]){
+    if(t<a||t>b+0.3) continue;
+    const s1='Dr. Vikas Divyakirti', s2='Educator · Drishti IAS';
+    const n1=Math.floor(cl((t-a)/0.9)*s1.length), n2=Math.floor(cl((t-a-0.9)/0.8)*s2.length);
+    const o=1-lin(t,b,b+0.3), bx=CARD.x+40, by=CARD.y+CARD.h-170;
+    X.save();X.globalAlpha=o;
+    const pw=eOut5(lin(t,a,a+0.4))*560;
+    X.fillStyle='rgba(12,10,8,0.78)';rr(bx,by,pw,124,16);X.fill();
+    X.fillStyle=GOLD;X.fillRect(bx,by,8,124*eOut5(lin(t,a,a+0.4)));
+    X.textBaseline='middle';X.font='46px Elite';X.fillStyle=CREAM;X.fillText(s1.slice(0,n1),bx+30,by+44);
+    X.font='30px Elite';X.fillStyle=GOLD;X.fillText(s2.slice(0,n2),bx+30,by+94);
+    if(Math.floor(t*3)%2===0){X.font='46px Elite';const cw=X.measureText(s1.slice(0,n1)).width;X.fillStyle=GOLD;X.fillRect(bx+34+cw,by+24,4,40)}
+    X.restore();
+  }
+}
+
+function caption(t){
+  const li=LS.findIndex(l=>t>=l.a-0.001&&t<l.b); if(li<0) return;
+  const L=LINES[li], {a,b}=LS[li]; if(!L.rows) layout(L);
+  const nrows=L.rows.length, boxH=nrows*LH+110;
+  const P={x:PANEL.x,y:PANEL.y,w:PANEL.w,h:boxH};
+  // panel
+  const pin=eOut5(lin(t,a,a+0.18));
+  X.save();
+  X.shadowColor='rgba(0,0,0,0.6)';X.shadowBlur=40;
+  X.fillStyle='rgba(14,12,10,0.80)';rr(P.x,P.y,P.w,P.h,26);X.fill();X.shadowBlur=0;
+  X.strokeStyle='rgba(244,197,106,0.35)';X.lineWidth=2;rr(P.x,P.y,P.w,P.h,26);X.stroke();
+  // paper-tape label
+  X.font='28px Elite';X.fillStyle=GOLD;X.textBaseline='middle';
+  X.fillText('— DR. VIKAS DIVYAKIRTI',P.x+44,P.y+40);
+  X.fillStyle='rgba(255,244,226,0.35)';X.textAlign='right';X.fillText(String(li+1).padStart(2,'0')+' / '+LINES.length,P.x+P.w-44,P.y+40);X.textAlign='left';
+  // text
+  X.font=FONT;X.textBaseline='alphabetic';
+  let cur=null;
+  for(const w of L){
+    const n=w.gt.filter(g=>t>=g).length; if(n===0) continue;
+    const rw=L.rw[w.row], ox=P.x+(P.w-rw)/2, oy=P.y+80+LH*(w.row+0.72);
+    const txt=w.g.slice(0,n).join('');
+    const tw=X.measureText(txt).width;
+    if(w.key){
+      X.save();X.shadowColor='rgba(244,170,60,0.75)';X.shadowBlur=26;X.fillStyle=GOLD;X.fillText(txt,ox+w.x,oy);X.restore();
+      const uk=eOut(lin(t,w.gt[w.gt.length-1],w.gt[w.gt.length-1]+0.3));
+      X.fillStyle='rgba(244,197,106,0.85)';X.fillRect(ox+w.x,oy+18,w.wd*uk,4);
+    } else {X.fillStyle=CREAM;X.fillText(txt,ox+w.x,oy);}
+    // strike-on ink pop for newest grapheme
+    cur={x:ox+w.x+tw,y:oy};
+  }
+  if(cur && (Math.floor(t*3.2)%2===0 || t-a<0.6)){X.fillStyle=GOLD;X.fillRect(cur.x+8,cur.y-FS*0.85,6,FS*1.0)}
+  X.restore();
+}
+
+function render(t){
+  X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);X.globalAlpha=1;X.filter='none';
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];
+  // global legibility gradient
+  let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,0.78)');g.addColorStop(0.17,'rgba(0,0,0,0.12)');
+  g.addColorStop(0.6,'rgba(0,0,0,0.05)');g.addColorStop(0.7,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0.9)');
+  X.fillStyle=g;X.fillRect(0,0,W,H);
+  drawDust(t);
+  if(s[2]==='p') drawCard(s,t); else frameCorners(t,s[0]);
+  header(t); nameTag(t); caption(t);
+  // cut flash
+  for(const c of SC){const k=t-c[0]; if(c[0]===0||k<0||k>0.2) continue;
+    X.save();X.globalCompositeOperation='lighter';X.fillStyle=`rgba(255,236,205,${0.42*(1-k/0.2)})`;X.fillRect(0,0,W,H);X.restore()}
+  // light leak
+  {const p=(t*0.11)%1;X.save();X.globalCompositeOperation='lighter';const lx=-400+p*1900,lg=X.createRadialGradient(lx,420,0,lx,420,760);
+   lg.addColorStop(0,'rgba(255,140,60,0.10)');lg.addColorStop(1,'rgba(255,140,60,0)');X.fillStyle=lg;X.fillRect(0,0,W,H);X.restore()}
+  // subscribe pill
+  if(t>END-3.2){const k=eOut5(lin(t,END-3.2,END-2.7)),o=1-lin(t,END-0.5,END);
+    X.save();X.globalAlpha=k*o;X.translate(540,1795);X.scale(0.6+0.4*k,0.6+0.4*k);
+    X.fillStyle='#E0322C';rr(-200,-44,400,88,44);X.fill();X.fillStyle='#fff';X.font='800 44px Mukta';X.textAlign='center';X.textBaseline='middle';X.fillText('▶  SUBSCRIBE',0,4);X.restore()}
+  // progress bar
+  X.fillStyle='rgba(255,255,255,0.18)';X.fillRect(0,H-10,W,10);X.fillStyle=GOLD;X.fillRect(0,H-10,W*cl(t/21.0),10);
+  // fades
+  if(t<0.3){X.fillStyle=`rgba(0,0,0,${1-t/0.3})`;X.fillRect(0,0,W,H)}
+  if(t>END-0.5){X.fillStyle=`rgba(0,0,0,${lin(t,END-0.5,END)})`;X.fillRect(0,0,W,H)}
+}
+window.render=render; window.CLICKS=CLICKS; window.SC=SC; window.LINES=LINES.map(L=>L.map(w=>w.w).join(' '));
+window.ready=Promise.all([...new Set(SC.filter(s=>s[2]==='p').map(s=>s[3]))].map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.src=n+'_hi.jpg'})))
+ .then(()=>Promise.all(['800 70px Martel','86px Rozha','800 50px Mukta','46px Elite'].map(f=>document.fonts.load(f,'अ a')))).then(()=>true);
+</script></body></html>

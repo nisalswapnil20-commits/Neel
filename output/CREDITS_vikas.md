@@ -21,3 +21,8 @@
 - Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
 - B-roll (Mixkit Free License): 8739, 4915, 12892, 4132, 26532.
 - Music: Mixkit "Miss You" (#592), Mixkit Free License.
+
+## Fifth short — "पेरेंट्स की ख़ुशी के लिए" (VD_53)
+- Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
+- B-roll (Mixkit Free License): 23046, 40601, 8739, 46513.
+- Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
