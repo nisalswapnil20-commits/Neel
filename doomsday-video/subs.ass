@@ -1,0 +1,167 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Noto Sans,80,&H00FFFFFF,&H00FFFFFF,&H00000000,&HA0000000,1,0,0,0,100,100,1,0,1,7,3,2,60,60,780,1
+Style: T1,Noto Sans,72,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,2,8,50,50,215,1
+Style: T2,Noto Sans,64,&H004C4CFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,1,0,1,5,2,8,50,50,305,1
+Style: Tag,Noto Sans,34,&H00FFFFFF,&H00FFFFFF,&H000000E6,&H00000000,1,0,0,0,100,100,3,0,3,10,0,8,0,0,140,1
+Style: Btn,Noto Sans,56,&H00FFFFFF,&H00FFFFFF,&H000000FF,&H00000000,1,0,0,0,100,100,1,0,3,22,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+
+Dialogue: 1,0:00:00.00,0:00:46.20,Tag,,0,0,0,,{\fad(400,400)} MARVEL UPDATE 
+Dialogue: 1,0:00:00.10,0:00:46.20,T1,,0,0,0,,{\fad(400,400)\fscx90\fscy90\t(0,250,\fscx100\fscy100)}AVENGERS DOOMSDAY LEAKS
+Dialogue: 1,0:00:00.40,0:00:46.20,T2,,0,0,0,,{\fad(400,400)\fscx90\fscy90\t(0,250,\fscx100\fscy100)}BUCKY KA HAATH UKHAADEGA DOOM?
+Dialogue: 3,0:00:43.00,0:00:46.20,Btn,,0,0,0,,{\an5\pos(540,1640)\fad(200,300)\fscx40\fscy40\t(0,220,\fscx108\fscy108)\t(220,380,\fscx100\fscy100)}  LIKE  
+Dialogue: 3,0:00:43.60,0:00:46.20,Btn,,0,0,0,,{\an5\pos(540,1765)\fad(200,300)\fscx40\fscy40\t(0,220,\fscx108\fscy108)\t(220,380,\fscx100\fscy100)}  SUBSCRIBE  
+Dialogue: 2,0:00:00.00,0:00:00.16,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}KYA{\r} AAPKO PATA
+Dialogue: 2,0:00:00.16,0:00:00.36,Cap,,0,0,0,,KYA {\c&H00E5FF&\fscx108\fscy108}AAPKO{\r} PATA
+Dialogue: 2,0:00:00.36,0:00:00.58,Cap,,0,0,0,,KYA AAPKO {\c&H00E5FF&\fscx108\fscy108}PATA{\r}
+Dialogue: 2,0:00:00.58,0:00:00.94,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}HAI,{\r}
+Dialogue: 2,0:00:00.94,0:00:01.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}DOCTOR{\r} {\c&H4C4CFF&}DOOM{\r} {\c&H4C4CFF&}BUCKY{\r}
+Dialogue: 2,0:00:01.22,0:00:01.82,Cap,,0,0,0,,DOCTOR {\c&H00E5FF&\fscx108\fscy108}DOOM{\r} {\c&H4C4CFF&}BUCKY{\r}
+Dialogue: 2,0:00:01.82,0:00:02.14,Cap,,0,0,0,,DOCTOR {\c&H4C4CFF&}DOOM{\r} {\c&H00E5FF&\fscx108\fscy108}BUCKY{\r}
+Dialogue: 2,0:00:02.14,0:00:02.32,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}KA{\r} AAKHRI ASLI
+Dialogue: 2,0:00:02.32,0:00:02.88,Cap,,0,0,0,,KA {\c&H00E5FF&\fscx108\fscy108}AAKHRI{\r} ASLI
+Dialogue: 2,0:00:02.88,0:00:03.26,Cap,,0,0,0,,KA AAKHRI {\c&H00E5FF&\fscx108\fscy108}ASLI{\r}
+Dialogue: 2,0:00:03.26,0:00:03.48,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}HAATH{\r} ZINDA HI
+Dialogue: 2,0:00:03.48,0:00:03.90,Cap,,0,0,0,,{\c&H4C4CFF&}HAATH{\r} {\c&H00E5FF&\fscx108\fscy108}ZINDA{\r} HI
+Dialogue: 2,0:00:03.90,0:00:04.00,Cap,,0,0,0,,{\c&H4C4CFF&}HAATH{\r} ZINDA {\c&H00E5FF&\fscx108\fscy108}HI{\r}
+Dialogue: 2,0:00:04.00,0:00:04.34,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}UKHAAD{\r} DEGA
+Dialogue: 2,0:00:04.34,0:00:04.72,Cap,,0,0,0,,UKHAAD {\c&H00E5FF&\fscx108\fscy108}DEGA{\r}
+Dialogue: 2,0:00:04.70,0:00:04.92,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}JI{\r} HAAN,
+Dialogue: 2,0:00:04.92,0:00:05.26,Cap,,0,0,0,,JI {\c&H00E5FF&\fscx108\fscy108}HAAN,{\r}
+Dialogue: 2,0:00:05.26,0:00:05.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}METAL{\r} WALA NAHI!
+Dialogue: 2,0:00:05.62,0:00:05.80,Cap,,0,0,0,,METAL {\c&H00E5FF&\fscx108\fscy108}WALA{\r} NAHI!
+Dialogue: 2,0:00:05.80,0:00:06.22,Cap,,0,0,0,,METAL WALA {\c&H00E5FF&\fscx108\fscy108}NAHI!{\r}
+Dialogue: 2,0:00:06.20,0:00:06.62,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AVENGERS{\r} {\c&H4C4CFF&}DOOMSDAY{\r}
+Dialogue: 2,0:00:06.62,0:00:07.22,Cap,,0,0,0,,{\c&H4C4CFF&}AVENGERS{\r} {\c&H00E5FF&\fscx108\fscy108}DOOMSDAY{\r}
+Dialogue: 2,0:00:07.22,0:00:07.40,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}KE{\r} RESHOOT POORE
+Dialogue: 2,0:00:07.40,0:00:07.80,Cap,,0,0,0,,KE {\c&H00E5FF&\fscx108\fscy108}RESHOOT{\r} POORE
+Dialogue: 2,0:00:07.80,0:00:08.08,Cap,,0,0,0,,KE RESHOOT {\c&H00E5FF&\fscx108\fscy108}POORE{\r}
+Dialogue: 2,0:00:08.08,0:00:08.20,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}HO{\r} CHUKE HAIN
+Dialogue: 2,0:00:08.20,0:00:08.42,Cap,,0,0,0,,HO {\c&H00E5FF&\fscx108\fscy108}CHUKE{\r} HAIN
+Dialogue: 2,0:00:08.42,0:00:08.72,Cap,,0,0,0,,HO CHUKE {\c&H00E5FF&\fscx108\fscy108}HAIN{\r}
+Dialogue: 2,0:00:08.70,0:00:08.90,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}CAPTAIN{\r} {\c&H4C4CFF&}MARVEL,{\r}
+Dialogue: 2,0:00:08.90,0:00:09.66,Cap,,0,0,0,,{\c&H4C4CFF&}CAPTAIN{\r} {\c&H00E5FF&\fscx108\fscy108}MARVEL,{\r}
+Dialogue: 2,0:00:09.66,0:00:10.18,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}INVISIBLE{\r} {\c&H4C4CFF&}WOMAN,{\r}
+Dialogue: 2,0:00:10.18,0:00:10.98,Cap,,0,0,0,,{\c&H4C4CFF&}INVISIBLE{\r} {\c&H00E5FF&\fscx108\fscy108}WOMAN,{\r}
+Dialogue: 2,0:00:10.98,0:00:11.30,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}PUNISHER{\r} AUR {\c&H4C4CFF&}WANDA{\r}
+Dialogue: 2,0:00:11.30,0:00:11.54,Cap,,0,0,0,,{\c&H4C4CFF&}PUNISHER{\r} {\c&H00E5FF&\fscx108\fscy108}AUR{\r} {\c&H4C4CFF&}WANDA{\r}
+Dialogue: 2,0:00:11.54,0:00:11.88,Cap,,0,0,0,,{\c&H4C4CFF&}PUNISHER{\r} AUR {\c&H00E5FF&\fscx108\fscy108}WANDA{\r}
+Dialogue: 2,0:00:11.88,0:00:12.10,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}KI{\r} ENTRY CONFIRM
+Dialogue: 2,0:00:12.10,0:00:12.38,Cap,,0,0,0,,KI {\c&H00E5FF&\fscx108\fscy108}ENTRY{\r} CONFIRM
+Dialogue: 2,0:00:12.38,0:00:12.92,Cap,,0,0,0,,KI ENTRY {\c&H00E5FF&\fscx108\fscy108}CONFIRM{\r}
+Dialogue: 2,0:00:12.90,0:00:13.74,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}DOCTOR{\r} {\c&H4C4CFF&}STRANGE{\r} IS
+Dialogue: 2,0:00:13.74,0:00:14.12,Cap,,0,0,0,,DOCTOR {\c&H00E5FF&\fscx108\fscy108}STRANGE{\r} IS
+Dialogue: 2,0:00:14.12,0:00:14.28,Cap,,0,0,0,,DOCTOR {\c&H4C4CFF&}STRANGE{\r} {\c&H00E5FF&\fscx108\fscy108}IS{\r}
+Dialogue: 2,0:00:14.28,0:00:14.46,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}BAAR{\r} {\c&H4C4CFF&}DOOM{\r} KA
+Dialogue: 2,0:00:14.46,0:00:14.68,Cap,,0,0,0,,BAAR {\c&H00E5FF&\fscx108\fscy108}DOOM{\r} KA
+Dialogue: 2,0:00:14.68,0:00:14.86,Cap,,0,0,0,,BAAR {\c&H4C4CFF&}DOOM{\r} {\c&H00E5FF&\fscx108\fscy108}KA{\r}
+Dialogue: 2,0:00:14.86,0:00:15.06,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}SAATH{\r} DENGE
+Dialogue: 2,0:00:15.06,0:00:15.52,Cap,,0,0,0,,SAATH {\c&H00E5FF&\fscx108\fscy108}DENGE{\r}
+Dialogue: 2,0:00:15.50,0:00:15.68,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AUR{\r} KHUD {\c&H4C4CFF&}CAP{\r}
+Dialogue: 2,0:00:15.68,0:00:15.96,Cap,,0,0,0,,AUR {\c&H00E5FF&\fscx108\fscy108}KHUD{\r} {\c&H4C4CFF&}CAP{\r}
+Dialogue: 2,0:00:15.96,0:00:16.18,Cap,,0,0,0,,AUR KHUD {\c&H00E5FF&\fscx108\fscy108}CAP{\r}
+Dialogue: 2,0:00:16.18,0:00:16.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}KO{\r} BATAAYENGE KI
+Dialogue: 2,0:00:16.36,0:00:16.80,Cap,,0,0,0,,KO {\c&H00E5FF&\fscx108\fscy108}BATAAYENGE{\r} KI
+Dialogue: 2,0:00:16.80,0:00:16.96,Cap,,0,0,0,,KO BATAAYENGE {\c&H00E5FF&\fscx108\fscy108}KI{\r}
+Dialogue: 2,0:00:16.96,0:00:17.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}MULTIVERSE{\r} KYUN TOOTA
+Dialogue: 2,0:00:17.36,0:00:17.70,Cap,,0,0,0,,{\c&H4C4CFF&}MULTIVERSE{\r} {\c&H00E5FF&\fscx108\fscy108}KYUN{\r} TOOTA
+Dialogue: 2,0:00:17.70,0:00:18.12,Cap,,0,0,0,,{\c&H4C4CFF&}MULTIVERSE{\r} KYUN {\c&H00E5FF&\fscx108\fscy108}TOOTA{\r}
+Dialogue: 2,0:00:18.10,0:00:18.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}CAP{\r} AUR {\c&H4C4CFF&}BUCKY{\r}
+Dialogue: 2,0:00:18.36,0:00:18.56,Cap,,0,0,0,,{\c&H4C4CFF&}CAP{\r} {\c&H00E5FF&\fscx108\fscy108}AUR{\r} {\c&H4C4CFF&}BUCKY{\r}
+Dialogue: 2,0:00:18.56,0:00:18.76,Cap,,0,0,0,,{\c&H4C4CFF&}CAP{\r} AUR {\c&H00E5FF&\fscx108\fscy108}BUCKY{\r}
+Dialogue: 2,0:00:18.76,0:00:19.14,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}MILKAR{\r} {\c&H4C4CFF&}DOOM{\r} SE
+Dialogue: 2,0:00:19.14,0:00:19.26,Cap,,0,0,0,,MILKAR {\c&H00E5FF&\fscx108\fscy108}DOOM{\r} SE
+Dialogue: 2,0:00:19.26,0:00:19.48,Cap,,0,0,0,,MILKAR {\c&H4C4CFF&}DOOM{\r} {\c&H00E5FF&\fscx108\fscy108}SE{\r}
+Dialogue: 2,0:00:19.48,0:00:20.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}LADENGE{\r}
+Dialogue: 2,0:00:20.10,0:00:20.38,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}LEKIN{\r} LEAKS KEHTE
+Dialogue: 2,0:00:20.38,0:00:20.66,Cap,,0,0,0,,LEKIN {\c&H00E5FF&\fscx108\fscy108}LEAKS{\r} KEHTE
+Dialogue: 2,0:00:20.66,0:00:21.00,Cap,,0,0,0,,LEKIN LEAKS {\c&H00E5FF&\fscx108\fscy108}KEHTE{\r}
+Dialogue: 2,0:00:21.00,0:00:21.32,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}HAIN{\r} {\c&H4C4CFF&}TONY{\r} KI
+Dialogue: 2,0:00:21.32,0:00:21.50,Cap,,0,0,0,,HAIN {\c&H00E5FF&\fscx108\fscy108}TONY{\r} KI
+Dialogue: 2,0:00:21.50,0:00:21.80,Cap,,0,0,0,,HAIN {\c&H4C4CFF&}TONY{\r} {\c&H00E5FF&\fscx108\fscy108}KI{\r}
+Dialogue: 2,0:00:21.80,0:00:22.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}BETI{\r} KE LIYE
+Dialogue: 2,0:00:22.08,0:00:22.24,Cap,,0,0,0,,BETI {\c&H00E5FF&\fscx108\fscy108}KE{\r} LIYE
+Dialogue: 2,0:00:22.24,0:00:22.34,Cap,,0,0,0,,BETI KE {\c&H00E5FF&\fscx108\fscy108}LIYE{\r}
+Dialogue: 2,0:00:22.34,0:00:22.60,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}BUCKY{\r} APNI {\c&H4C4CFF&}JAAN{\r}
+Dialogue: 2,0:00:22.60,0:00:22.86,Cap,,0,0,0,,{\c&H4C4CFF&}BUCKY{\r} {\c&H00E5FF&\fscx108\fscy108}APNI{\r} {\c&H4C4CFF&}JAAN{\r}
+Dialogue: 2,0:00:22.86,0:00:23.10,Cap,,0,0,0,,{\c&H4C4CFF&}BUCKY{\r} APNI {\c&H00E5FF&\fscx108\fscy108}JAAN{\r}
+Dialogue: 2,0:00:23.10,0:00:23.24,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}DE{\r} DEGA
+Dialogue: 2,0:00:23.24,0:00:23.72,Cap,,0,0,0,,DE {\c&H00E5FF&\fscx108\fscy108}DEGA{\r}
+Dialogue: 2,0:00:23.70,0:00:23.84,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AUR{\r} SABSE DARAAVNA
+Dialogue: 2,0:00:23.84,0:00:24.32,Cap,,0,0,0,,AUR {\c&H00E5FF&\fscx108\fscy108}SABSE{\r} DARAAVNA
+Dialogue: 2,0:00:24.32,0:00:24.76,Cap,,0,0,0,,AUR SABSE {\c&H00E5FF&\fscx108\fscy108}DARAAVNA{\r}
+Dialogue: 2,0:00:24.76,0:00:25.12,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}NIYAM{\r}
+Dialogue: 2,0:00:25.10,0:00:25.40,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}JINHE{\r} {\c&H4C4CFF&}DOOM{\r} KHUD
+Dialogue: 2,0:00:25.40,0:00:25.54,Cap,,0,0,0,,JINHE {\c&H00E5FF&\fscx108\fscy108}DOOM{\r} KHUD
+Dialogue: 2,0:00:25.54,0:00:25.94,Cap,,0,0,0,,JINHE {\c&H4C4CFF&}DOOM{\r} {\c&H00E5FF&\fscx108\fscy108}KHUD{\r}
+Dialogue: 2,0:00:25.94,0:00:26.56,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}MAAREGA,{\r}
+Dialogue: 2,0:00:26.56,0:00:26.70,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}WOH{\r} KABHI WAAPAS
+Dialogue: 2,0:00:26.70,0:00:27.06,Cap,,0,0,0,,WOH {\c&H00E5FF&\fscx108\fscy108}KABHI{\r} WAAPAS
+Dialogue: 2,0:00:27.06,0:00:27.36,Cap,,0,0,0,,WOH KABHI {\c&H00E5FF&\fscx108\fscy108}WAAPAS{\r}
+Dialogue: 2,0:00:27.36,0:00:27.50,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}NAHI{\r} AAYENGE
+Dialogue: 2,0:00:27.50,0:00:28.22,Cap,,0,0,0,,NAHI {\c&H00E5FF&\fscx108\fscy108}AAYENGE{\r}
+Dialogue: 2,0:00:28.20,0:00:28.44,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}SECRET{\r} {\c&H4C4CFF&}WARS{\r} MEIN
+Dialogue: 2,0:00:28.44,0:00:28.80,Cap,,0,0,0,,{\c&H4C4CFF&}SECRET{\r} {\c&H00E5FF&\fscx108\fscy108}WARS{\r} MEIN
+Dialogue: 2,0:00:28.80,0:00:29.08,Cap,,0,0,0,,{\c&H4C4CFF&}SECRET{\r} {\c&H4C4CFF&}WARS{\r} {\c&H00E5FF&\fscx108\fscy108}MEIN{\r}
+Dialogue: 2,0:00:29.08,0:00:29.70,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}DOOM{\r} SABKI YAADEIN
+Dialogue: 2,0:00:29.70,0:00:29.88,Cap,,0,0,0,,{\c&H4C4CFF&}DOOM{\r} {\c&H00E5FF&\fscx108\fscy108}SABKI{\r} YAADEIN
+Dialogue: 2,0:00:29.88,0:00:30.12,Cap,,0,0,0,,{\c&H4C4CFF&}DOOM{\r} SABKI {\c&H00E5FF&\fscx108\fscy108}YAADEIN{\r}
+Dialogue: 2,0:00:30.12,0:00:30.36,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}MITA{\r} DEGA
+Dialogue: 2,0:00:30.36,0:00:30.62,Cap,,0,0,0,,MITA {\c&H00E5FF&\fscx108\fscy108}DEGA{\r}
+Dialogue: 2,0:00:30.50,0:00:30.58,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}YELENA{\r} KI BHI,
+Dialogue: 2,0:00:30.58,0:00:31.30,Cap,,0,0,0,,{\c&H4C4CFF&}YELENA{\r} {\c&H00E5FF&\fscx108\fscy108}KI{\r} BHI,
+Dialogue: 2,0:00:31.30,0:00:31.42,Cap,,0,0,0,,{\c&H4C4CFF&}YELENA{\r} KI {\c&H00E5FF&\fscx108\fscy108}BHI,{\r}
+Dialogue: 2,0:00:31.42,0:00:31.98,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AUR{\r} {\c&H4C4CFF&}SENTRY{\r} USE
+Dialogue: 2,0:00:31.98,0:00:32.50,Cap,,0,0,0,,AUR {\c&H00E5FF&\fscx108\fscy108}SENTRY{\r} USE
+Dialogue: 2,0:00:32.50,0:00:32.82,Cap,,0,0,0,,AUR {\c&H4C4CFF&}SENTRY{\r} {\c&H00E5FF&\fscx108\fscy108}USE{\r}
+Dialogue: 2,0:00:32.82,0:00:33.18,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}WAAPAS{\r} JAGAAYEGA
+Dialogue: 2,0:00:33.18,0:00:33.72,Cap,,0,0,0,,WAAPAS {\c&H00E5FF&\fscx108\fscy108}JAGAAYEGA{\r}
+Dialogue: 2,0:00:33.70,0:00:34.22,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}YAANI{\r} NAYE {\c&H4C4CFF&}HULK{\r}
+Dialogue: 2,0:00:34.22,0:00:34.54,Cap,,0,0,0,,YAANI {\c&H00E5FF&\fscx108\fscy108}NAYE{\r} {\c&H4C4CFF&}HULK{\r}
+Dialogue: 2,0:00:34.54,0:00:35.10,Cap,,0,0,0,,YAANI NAYE {\c&H00E5FF&\fscx108\fscy108}HULK{\r}
+Dialogue: 2,0:00:35.10,0:00:35.38,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AUR{\r} {\c&H4C4CFF&}BLACK{\r} {\c&H4C4CFF&}WIDOW{\r}
+Dialogue: 2,0:00:35.38,0:00:35.68,Cap,,0,0,0,,AUR {\c&H00E5FF&\fscx108\fscy108}BLACK{\r} {\c&H4C4CFF&}WIDOW{\r}
+Dialogue: 2,0:00:35.68,0:00:36.42,Cap,,0,0,0,,AUR {\c&H4C4CFF&}BLACK{\r} {\c&H00E5FF&\fscx108\fscy108}WIDOW{\r}
+Dialogue: 2,0:00:36.50,0:00:36.84,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}TEENO{\r} {\c&H4C4CFF&}SPIDER-MAN{\r} LAUT
+Dialogue: 2,0:00:36.84,0:00:37.02,Cap,,0,0,0,,TEENO {\c&H00E5FF&\fscx108\fscy108}SPIDER-MAN{\r} LAUT
+Dialogue: 2,0:00:37.02,0:00:37.26,Cap,,0,0,0,,TEENO {\c&H4C4CFF&}SPIDER-MAN{\r} {\c&H00E5FF&\fscx108\fscy108}LAUT{\r}
+Dialogue: 2,0:00:37.26,0:00:37.58,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}SAKTE{\r} HAIN
+Dialogue: 2,0:00:37.58,0:00:37.82,Cap,,0,0,0,,SAKTE {\c&H00E5FF&\fscx108\fscy108}HAIN{\r}
+Dialogue: 2,0:00:37.80,0:00:37.88,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AUR{\r} EK SPIDEY
+Dialogue: 2,0:00:37.88,0:00:38.12,Cap,,0,0,0,,AUR {\c&H00E5FF&\fscx108\fscy108}EK{\r} SPIDEY
+Dialogue: 2,0:00:38.12,0:00:38.74,Cap,,0,0,0,,AUR EK {\c&H00E5FF&\fscx108\fscy108}SPIDEY{\r}
+Dialogue: 2,0:00:38.74,0:00:38.96,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}VENOM{\r} SUIT PEHNEGA
+Dialogue: 2,0:00:38.96,0:00:39.22,Cap,,0,0,0,,{\c&H4C4CFF&}VENOM{\r} {\c&H00E5FF&\fscx108\fscy108}SUIT{\r} PEHNEGA
+Dialogue: 2,0:00:39.22,0:00:39.72,Cap,,0,0,0,,{\c&H4C4CFF&}VENOM{\r} SUIT {\c&H00E5FF&\fscx108\fscy108}PEHNEGA{\r}
+Dialogue: 2,0:00:39.70,0:00:40.26,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AAPKO{\r} KISKI WAAPSI
+Dialogue: 2,0:00:40.26,0:00:40.60,Cap,,0,0,0,,AAPKO {\c&H00E5FF&\fscx108\fscy108}KISKI{\r} WAAPSI
+Dialogue: 2,0:00:40.60,0:00:40.92,Cap,,0,0,0,,AAPKO KISKI {\c&H00E5FF&\fscx108\fscy108}WAAPSI{\r}
+Dialogue: 2,0:00:40.92,0:00:41.06,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}KA{\r} SABSE ZYADA
+Dialogue: 2,0:00:41.06,0:00:41.42,Cap,,0,0,0,,KA {\c&H00E5FF&\fscx108\fscy108}SABSE{\r} ZYADA
+Dialogue: 2,0:00:41.42,0:00:41.68,Cap,,0,0,0,,KA SABSE {\c&H00E5FF&\fscx108\fscy108}ZYADA{\r}
+Dialogue: 2,0:00:41.68,0:00:42.08,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}INTEZAAR{\r} HAI?
+Dialogue: 2,0:00:42.08,0:00:42.16,Cap,,0,0,0,,INTEZAAR {\c&H00E5FF&\fscx108\fscy108}HAI?{\r}
+Dialogue: 2,0:00:42.16,0:00:42.58,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}COMMENT{\r} MEIN BATAIYE
+Dialogue: 2,0:00:42.58,0:00:42.72,Cap,,0,0,0,,{\c&H4C4CFF&}COMMENT{\r} {\c&H00E5FF&\fscx108\fscy108}MEIN{\r} BATAIYE
+Dialogue: 2,0:00:42.72,0:00:43.02,Cap,,0,0,0,,{\c&H4C4CFF&}COMMENT{\r} MEIN {\c&H00E5FF&\fscx108\fscy108}BATAIYE{\r}
+Dialogue: 2,0:00:43.10,0:00:43.50,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}AUR{\r} AISI HI
+Dialogue: 2,0:00:43.50,0:00:43.74,Cap,,0,0,0,,AUR {\c&H00E5FF&\fscx108\fscy108}AISI{\r} HI
+Dialogue: 2,0:00:43.74,0:00:43.84,Cap,,0,0,0,,AUR AISI {\c&H00E5FF&\fscx108\fscy108}HI{\r}
+Dialogue: 2,0:00:43.84,0:00:44.16,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}MARVEL{\r} UPDATES KE
+Dialogue: 2,0:00:44.16,0:00:44.44,Cap,,0,0,0,,{\c&H4C4CFF&}MARVEL{\r} {\c&H00E5FF&\fscx108\fscy108}UPDATES{\r} KE
+Dialogue: 2,0:00:44.44,0:00:44.64,Cap,,0,0,0,,{\c&H4C4CFF&}MARVEL{\r} UPDATES {\c&H00E5FF&\fscx108\fscy108}KE{\r}
+Dialogue: 2,0:00:44.64,0:00:44.74,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}LIYE{\r} CHANNEL KO
+Dialogue: 2,0:00:44.74,0:00:45.02,Cap,,0,0,0,,LIYE {\c&H00E5FF&\fscx108\fscy108}CHANNEL{\r} KO
+Dialogue: 2,0:00:45.02,0:00:45.14,Cap,,0,0,0,,LIYE CHANNEL {\c&H00E5FF&\fscx108\fscy108}KO{\r}
+Dialogue: 2,0:00:45.14,0:00:45.58,Cap,,0,0,0,,{\fscx118\fscy118\t(0,100,\fscx100\fscy100)}{\c&H00E5FF&\fscx108\fscy108}SUBSCRIBE{\r} KIJIYE
+Dialogue: 2,0:00:45.58,0:00:46.02,Cap,,0,0,0,,{\c&H4C4CFF&}SUBSCRIBE{\r} {\c&H00E5FF&\fscx108\fscy108}KIJIYE{\r}
