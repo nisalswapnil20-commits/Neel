@@ -26,3 +26,8 @@
 - Voice: the audio file the user supplied. Photos: the same cleaned user-supplied photos.
 - B-roll (Mixkit Free License): 23046, 40601, 8739, 46513.
 - Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
+
+## Sixth short — "रिजेक्शन को कैसे लें?" (VD_57)
+- Voice: the audio file the user supplied. Photos: 6 new photos supplied by the user for this video.
+- B-roll (Mixkit Free License): 45730, 46702, 4664.
+- Music: Mixkit "Silent Descent" (#614), Mixkit Free License.
