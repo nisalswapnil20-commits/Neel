@@ -47,3 +47,9 @@ Same pipeline and licences as the earlier videos: voice and solo photos supplied
 ## Bhuvan_Bam_Focus_Typewriter_9x16.mp4
 
 Voice: audio supplied by the channel owner. Its original background song was removed with Demucs (htdemucs_ft vocal separation); only the separated voice is used. Music (motivational piano + drums) and SFX are synthesized in code (`source/bhuvan_focus/audio.py`), no third-party audio. Photos supplied by the channel owner, cropped to remove titles, watermarks and logos. Fonts: Courier Prime, Tiro Devanagari Hindi (SIL OFL).
+
+---
+
+## Bhuvan_Bam_KarkeDekhtaHoon_Typewriter_9x16.mp4
+
+Voice: audio supplied by the channel owner, background removed with Demucs (htdemucs_ft) and loudness-normalised; only the separated voice is used. Music and SFX synthesized in code (`source/bhuvan_try_it/audio.py`). Photos supplied by the channel owner, cropped to remove titles, watermarks and logos. Fonts: Courier Prime, Tiro Devanagari Hindi (SIL OFL).
