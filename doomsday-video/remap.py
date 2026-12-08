@@ -11,6 +11,7 @@ def load(r0,dur):
     return np.frombuffer(raw,np.uint8).reshape(-1,H,W,3)
 Y0,Y1=630,785
 kern=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(7,7))
+kern5=cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(5,5))
 cache={}
 def clean(fr,k):
     if k in cache: return cache[k]
@@ -25,14 +26,14 @@ def clean(fr,k):
     # only rows that look like a subtitle line (many small blobs side by side)
     rows=keep.sum(1)/255
     if rows.max()<25: cache.clear(); cache[k]=img; return img
-    keep=cv2.dilate(keep,kern,iterations=3)
-    inp=cv2.inpaint(band,keep,7,cv2.INPAINT_TELEA)
-    soft=cv2.GaussianBlur(inp,(0,0),6)
-    alpha=cv2.GaussianBlur((cv2.dilate(keep,kern,iterations=4)>0).astype(np.float32),(0,0),5)[...,None]
+    keep=cv2.dilate(keep,kern5,iterations=2)
+    inp=cv2.inpaint(band,keep,5,cv2.INPAINT_TELEA)
+    soft=cv2.GaussianBlur(inp,(0,0),2.2)
+    alpha=cv2.GaussianBlur((keep>0).astype(np.float32),(0,0),1.5)[...,None]
     band[:]=(inp*(1-alpha)+soft*alpha).astype(np.uint8)
     cache.clear(); cache[k]=img; return img
 nout=int(total*FPS)
-p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','fast','-crf','12','-pix_fmt','yuv444p',OUT],stdin=subprocess.PIPE)
+p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','fast','-crf','6','-pix_fmt','yuv444p',OUT],stdin=subprocess.PIPE)
 want=None if not PREVIEW else {int(t*FPS) for t in (2,10,14,22,27,32,37)}
 cur=None
 for i in range(nout):
@@ -53,6 +54,6 @@ for i in range(nout):
         if 0<=d<1.2: z=max(z,1+(pz-1)*min(1,d/0.12)*(1-max(0,(d-0.4)/0.8)))
     if z>1.001:
         cw,ch=int(W/z),int(H/z); x0=(W-cw)//2; y0=(H-ch)//2
-        img=cv2.resize(img[y0:y0+ch,x0:x0+cw],(W,H),interpolation=cv2.INTER_LINEAR)
+        img=cv2.resize(img[y0:y0+ch,x0:x0+cw],(W,H),interpolation=cv2.INTER_LANCZOS4)
     p.stdin.write(np.ascontiguousarray(img).tobytes())
 p.stdin.close(); p.wait()

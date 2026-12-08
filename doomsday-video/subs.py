@@ -50,9 +50,6 @@ Style: Btn,Noto Sans,56,&H00FFFFFF,&H00FFFFFF,&H000000FF,&H00000000,1,0,0,0,100,
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 out=[hdr,
- f"Dialogue: 1,{ts(0)},{ts(46.2)},Tag,,0,0,0,,{{\\fad(400,400)}} MARVEL UPDATE ",
- f"Dialogue: 1,{ts(0.1)},{ts(46.2)},T1,,0,0,0,,{{\\fad(400,400)\\fscx90\\fscy90\\t(0,250,\\fscx100\\fscy100)}}AVENGERS DOOMSDAY LEAKS",
- f"Dialogue: 1,{ts(0.4)},{ts(46.2)},T2,,0,0,0,,{{\\fad(400,400)\\fscx90\\fscy90\\t(0,250,\\fscx100\\fscy100)}}BUCKY KA HAATH UKHAADEGA DOOM?",
  f"Dialogue: 3,{ts(43.0)},{ts(46.2)},Btn,,0,0,0,,{{\\an5\\pos(540,1640)\\fad(200,300)\\fscx40\\fscy40\\t(0,220,\\fscx108\\fscy108)\\t(220,380,\\fscx100\\fscy100)}}  LIKE  ",
  f"Dialogue: 3,{ts(43.6)},{ts(46.2)},Btn,,0,0,0,,{{\\an5\\pos(540,1765)\\fad(200,300)\\fscx40\\fscy40\\t(0,220,\\fscx108\\fscy108)\\t(220,380,\\fscx100\\fscy100)}}  SUBSCRIBE  ",
 ]+ev
