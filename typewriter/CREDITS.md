@@ -4,6 +4,7 @@
 Mixkit Free License: commercial use and YouTube monetization are allowed, and no attribution is required.
 
 **AK38 (Akshay Kumar, "Trust yourself")**: 35426, 48047, 4695, 609, 32809, 43301, 37018, 48509, 34041
+**AK60 (Akshay Kumar, live your life)**: 4701, 43247, 23582, 52284, 18155, 32991, 48636, 15734, 32841, 41222, 23111, 48907
 **AK52 (Akshay Kumar, sunrise)**: 31607, 21168, 42897, 20816, 7761, 4433, 11183
 **AK44 (Akshay Kumar, education)**: 44049, 2948, 13192, 1724, 22855, 4953, 4616, 45403, 34314, 35954, 25185, 28321, 6378, 49705
 
@@ -23,6 +24,6 @@ Courier Prime, Special Elite, Playfair Display, Martel, Tiro Devanagari Hindi.
 ## Voice
 AK_38.mp3 and AK_44.mp3 were supplied by the channel owner. The rights belong to the original source.
 
-## AK52 song removal
-The supplied AK_52.mp3 had a song under the voice. The voice was separated with Demucs (htdemucs_ft, two-stem),
+## Song removal (AK52, AK60)
+AK_52.mp3 and AK_60.mp3 had music under the voice. The voice was separated with Demucs (htdemucs_ft, two-stem),
 and only the voice track is used. The song is replaced by the code-generated score.
