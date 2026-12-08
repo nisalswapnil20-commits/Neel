@@ -1,5 +1,5 @@
 import numpy as np, wave, unicodedata, importlib.util
-SR=48000; D=32.76; n=int(SR*D); t=np.arange(n)/SR
+SR=48000; D=30.01; n=int(SR*D); t=np.arange(n)/SR
 rng=np.random.default_rng(3)
 def note(f): return 440*2**((f-69)/12)
 mus=np.zeros((n,2))
