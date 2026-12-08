@@ -31,3 +31,8 @@
 - Voice: the audio file the user supplied. Photos: 6 new photos supplied by the user for this video.
 - B-roll (Mixkit Free License): 45730, 46702, 4664.
 - Music: Mixkit "Silent Descent" (#614), Mixkit Free License.
+
+## Seventh short — "एक बच्ची की सच्ची कहानी" (VD_61)
+- Voice: the audio file the user supplied. Photos: the 6 photos the user supplied (same set as VD_57).
+- B-roll (Mixkit Free License): 47442, 46702, 17221, 23046, 47491, 25586, 8739, 30251, 42237.
+- Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
