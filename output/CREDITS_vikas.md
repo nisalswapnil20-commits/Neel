@@ -36,3 +36,8 @@
 - Voice: the audio file the user supplied. Photos: the 6 photos the user supplied (same set as VD_57).
 - B-roll (Mixkit Free License): 47442, 46702, 17221, 23046, 47491, 25586, 8739, 30251, 42237.
 - Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
+
+## Eighth short — "अकेलेपन का सच" (VD_66)
+- Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q5).
+- B-roll (Mixkit Free License): 30251, 25586, 46513, 45977, 47442, 4643, 18312.
+- Music: Mixkit "Miss You" (#592), Mixkit Free License.
