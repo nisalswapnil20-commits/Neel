@@ -27,3 +27,7 @@ AK_38.mp3 and AK_44.mp3 were supplied by the channel owner. The rights belong to
 ## Song removal (AK52, AK60)
 AK_52.mp3 and AK_60.mp3 had music under the voice. The voice was separated with Demucs (htdemucs_ft, two-stem),
 and only the voice track is used. The song is replaced by the code-generated score.
+
+## AK69 — Akshay Kumar "काम करते रहिए"
+Mixkit (Mixkit Free License): 47755, 46753, 13116, 50695, 5902, 23533, 41537, 21792, 45912.
+Photos: user-supplied akshay_1..4.jpg. Background song in the source audio removed with Demucs; music is original (generated in code).
