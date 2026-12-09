@@ -53,3 +53,9 @@ Voice: audio supplied by the channel owner. Its original background song was rem
 ## Bhuvan_Bam_KarkeDekhtaHoon_Typewriter_9x16.mp4
 
 Voice: audio supplied by the channel owner, background removed with Demucs (htdemucs_ft) and loudness-normalised; only the separated voice is used. Music and SFX synthesized in code (`source/bhuvan_try_it/audio.py`). Photos supplied by the channel owner, cropped to remove titles, watermarks and logos. Fonts: Courier Prime, Tiro Devanagari Hindi (SIL OFL).
+
+---
+
+## Bhuvan_Bam_Focus2_Typewriter_9x16.mp4
+
+Voice: audio supplied by the channel owner, background removed with Demucs (htdemucs_ft) and loudness-normalised. Music and SFX synthesized in code (`source/bhuvan_focus2/audio.py`). Photos supplied by the channel owner. Fonts: Courier Prime, Tiro Devanagari Hindi (SIL OFL).
