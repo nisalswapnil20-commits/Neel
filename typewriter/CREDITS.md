@@ -31,3 +31,7 @@ and only the voice track is used. The song is replaced by the code-generated sco
 ## AK69 — Akshay Kumar "काम करते रहिए"
 Mixkit (Mixkit Free License): 47755, 46753, 13116, 50695, 5902, 23533, 41537, 21792, 45912.
 Photos: user-supplied akshay_1..4.jpg. Background song in the source audio removed with Demucs; music is original (generated in code).
+
+## AK72 — Akshay Kumar "काम को काम खींचता है"
+Mixkit (Mixkit Free License): 17978, 46762, 47017, 15875, 29385, 45874, 608, 52452, 46353, 15780.
+Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
