@@ -41,3 +41,8 @@
 - Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q5).
 - B-roll (Mixkit Free License): 30251, 25586, 46513, 45977, 47442, 4643, 18312.
 - Music: Mixkit "Miss You" (#592), Mixkit Free License.
+
+## Ninth short — "जब लगे सब ख़त्म हो गया" (VD_71)
+- Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q4).
+- B-roll (Mixkit Free License): 608, 8739, 46365, 4761, 4915, 25586, 41045, 35587.
+- Music: Mixkit "Silent Descent" (#614), Mixkit Free License.
