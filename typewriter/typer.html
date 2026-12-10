@@ -82,7 +82,9 @@ function render(t){
       w.gs.forEach((gph,k)=>{const ct=w.gt[k];if(t<ct)return;cur={x:ln.x0+w.x+(k+1<w.gs.length?w.offs[k+1]:w.wd),y:ln.y,t:ct};
         if(!gph.trim())return;const kk=t-ct;
         const dy=(1-eOut(lin(kk,0,0.08)))*-6+(R(ct*91)-0.5)*3,rot=(R(ct*37)-0.5)*0.03;
-        X.save();X.translate(ln.x0+w.x+w.offs[k],ln.y+dy);X.rotate(rot);
+        X.save();
+        if(CFG.pop){const pb=Math.sin(Math.PI*lin(t,w.s,Math.max(w.e,w.s+0.25)))*CFG.pop;if(pb>0){const cx=ln.x0+w.x+w.wd/2,cy=ln.y-p.fs*0.35;X.translate(cx,cy);X.scale(1+pb,1+pb);X.translate(-cx,-cy);}}
+        X.translate(ln.x0+w.x+w.offs[k],ln.y+dy);X.rotate(rot);
         X.shadowColor='rgba(0,0,0,0.85)';X.shadowBlur=14;X.shadowOffsetY=3;
         X.fillStyle=w.hl?GOLD:(p.q?QCOL:CREAM);X.globalAlpha*=(0.84+0.16*R(ct*13))*(0.6+0.4*lin(kk,0,0.05));
         X.fillText(gph,0,0);
@@ -96,8 +98,14 @@ function render(t){
     if(blink){X.save();X.fillStyle=GOLD;X.shadowColor=GOLD;X.shadowBlur=18;X.fillRect(cur.x+6,cur.y-p.fs*0.74,p.fs*0.32,p.fs*0.9);X.restore();}
     X.restore();
   }
+  // signature line after the last phrase: CFG.sign=[t,'— AKSHAY KUMAR']
+  if(CFG.sign){const sa=lin(t,CFG.sign[0],CFG.sign[0]+0.5)*(1-lin(t,END-0.4,END));if(sa>0){const lp=P[P.length-1],ly=lp.lines[lp.lines.length-1].y+lp.fs*1.15;
+    X.save();X.globalAlpha=sa;X.textAlign='center';X.textBaseline='middle';X.font='34px SE';X.fillStyle=GOLD;X.shadowColor='rgba(0,0,0,0.8)';X.shadowBlur=10;
+    const tx=CFG.sign[1].split('').join(' ');X.fillText(tx,540,ly+(1-eOut(sa))*14);X.restore();}}
+  // progress bar
+  if(CFG.progress){X.save();X.fillStyle='rgba(255,244,226,0.18)';X.fillRect(0,0,W,7);X.fillStyle=GOLD;X.shadowColor=GOLD;X.shadowBlur=12;X.fillRect(0,0,W*cl(t/END),7);X.restore();}
   // cut flashes
-  for(const ct of CFG.cuts){const k=t-ct;if(k>=-0.03&&k<0.22){const a=k<0?(k+0.03)/0.03*0.5:0.5*(1-k/0.22);X.fillStyle=`rgba(255,236,205,${a})`;X.fillRect(0,0,W,H);}}
+  for(const ct of CFG.cuts){const k=t-ct;if(k>=-0.03&&k<0.22){const fa=CFG.softCut?0.28:0.5;const a=k<0?(k+0.03)/0.03*fa:fa*(1-k/0.22);X.fillStyle=`rgba(255,236,205,${a})`;X.fillRect(0,0,W,H);}}
   // light leak
   const lx=540+Math.sin(t*0.35)*420,ly=500+Math.cos(t*0.27)*260,lg=X.createRadialGradient(lx,ly,0,lx,ly,720);
   lg.addColorStop(0,'rgba(255,170,80,0.13)');lg.addColorStop(1,'rgba(255,170,80,0)');
