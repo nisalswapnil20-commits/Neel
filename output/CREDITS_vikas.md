@@ -46,3 +46,8 @@
 - Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q4).
 - B-roll (Mixkit Free License): 608, 8739, 46365, 4761, 4915, 25586, 41045, 35587.
 - Music: Mixkit "Silent Descent" (#614), Mixkit Free License.
+
+## Tenth short — "ये वक़्त भी गुज़र जाएगा" (VD_77)
+- Voice: the audio file the user supplied. Photos: the user-supplied photos (q1, q2, q3, q6).
+- B-roll (Mixkit Free License): 41045, 4643, 18312, 35587.
+- Music: Mixkit "Dreaming Big" (#31), Mixkit Free License.
