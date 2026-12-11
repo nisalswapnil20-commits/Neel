@@ -35,3 +35,7 @@ Photos: user-supplied akshay_1..4.jpg. Background song in the source audio remov
 ## AK72 — Akshay Kumar "काम को काम खींचता है"
 Mixkit (Mixkit Free License): 17978, 46762, 47017, 15875, 29385, 45874, 608, 52452, 46353, 15780.
 Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
+
+## AK78 — Akshay Kumar "किस्मत और मेहनत"
+Mixkit (Mixkit Free License): 49326, 50641, 483, 18307, 47755, 5238, 28897, 15753, 46755, 52452, 32991.
+Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
