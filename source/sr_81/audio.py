@@ -39,8 +39,8 @@ def pad(ms,dur):
     return lp_fft(s*e,1400)*0.022
 
 mus=np.zeros((N,2))
-BEAT=60/78; BAR=4*BEAT
-prog=[(48,[55,60,64]),(55,[55,59,62]),(57,[57,60,64]),(53,[53,57,60])]  # C G Am F (warm, hopeful)
+BEAT=60/70; BAR=4*BEAT
+prog=[(57,[57,60,64]),(53,[53,57,60]),(48,[55,60,64]),(55,[55,59,62])]  # Am F C G
 arp=[0,2,1,2, 0,2,1,2]
 bar=0; tb=0.0
 while tb<DUR:
@@ -102,7 +102,7 @@ for e in ev:
     if e['t']<0: e['t']=0
     if e['k']=='key': add(sfx,key(),e['t'],0.30,pan=(rng.random()-0.5)*0.4)
     elif e['k']=='ding': add(sfx,ding(),e['t'],1.0,pan=0.2)
-for c in [1.34, 3.46, 6.98, 8.58, 10.74, 11.98, 14.24, 15.48]: add(sfx,whoosh(),c-0.25,0.20)
+for c in [1.34, 3.46, 5.24, 6.98, 8.58, 10.74, 11.98, 14.24, 15.48]: add(sfx,whoosh(),c-0.25,0.20)
 for c in [2.62,9.98,14.56]: add(sfx,boom(),c,0.8)
 add(sfx,boom(),15.48,0.5)
 
