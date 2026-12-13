@@ -39,3 +39,7 @@ Photos: user-supplied akshay_1..4.jpg. Background music in the source audio remo
 ## AK78 — Akshay Kumar "किस्मत और मेहनत"
 Mixkit (Mixkit Free License): 49326, 50641, 483, 18307, 47755, 5238, 28897, 15753, 46755, 52452, 32991.
 Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
+
+## AK88 — Akshay Kumar "Early to bed, early to rise"
+Mixkit (Mixkit Free License): 48025, 33784, 6213, 28893, 13168, 28897, 31414, 4701, 6734.
+Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
