@@ -65,3 +65,9 @@ Voice: audio supplied by the channel owner, background removed with Demucs (htde
 ## Bhuvan_Bam_Struggle_Typewriter_9x16.mp4
 
 Voice: audio supplied by the channel owner, background music removed with Demucs (htdemucs_ft), then cleaned (high-pass, compression, loudness normalisation). Music and SFX synthesized in code (`source/bhuvan_struggle/audio.py`). Photos supplied by the channel owner. Fonts: Courier Prime, Tiro Devanagari Hindi (SIL OFL). Template upgraded: frosted caption panel, spoken-word highlight, blur transitions, teal-orange grade, top progress bar.
+
+---
+
+## Bhuvan_Bam_Luck_Typewriter_9x16.mp4
+
+Voice: audio supplied by the channel owner, background removed with Demucs (htdemucs_ft) and cleaned. Music and SFX synthesized in code (`source/bhuvan_luck/audio.py`). Photos supplied by the channel owner. Fonts: Courier Prime, Tiro Devanagari Hindi (SIL OFL).
