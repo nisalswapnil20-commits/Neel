@@ -56,3 +56,8 @@
 - Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q6).
 - B-roll (Mixkit Free License): 25586, 8739, 46513, 36523, 4643, 45977, 42237, 4761, 23046, 46702, 47442.
 - Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
+
+## Twelfth short — "जो मिला है, उसकी क़द्र करो" (VD_86)
+- Voice: the audio file the user supplied. Photos: the user-supplied photos (q1, q2, q3, q5).
+- B-roll (Mixkit Free License): 25586, 722, 46513, 45977, 4915.
+- Music: Mixkit "Miss You" (#592), Mixkit Free License.
