@@ -43,3 +43,7 @@ Photos: user-supplied akshay_1..4.jpg. Background music in the source audio remo
 ## AK88 — Akshay Kumar "Early to bed, early to rise"
 Mixkit (Mixkit Free License): 48025, 33784, 6213, 28893, 13168, 28897, 31414, 4701, 6734.
 Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
+
+## AK94 — Akshay Kumar "मेहनत के 3 Pillars"
+Mixkit (Mixkit Free License): 52080, 39834, 52079, 23533, 26716, 48725, 28886, 28901, 28823, 45874, 38501, 46091.
+Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
