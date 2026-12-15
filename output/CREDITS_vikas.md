@@ -66,3 +66,8 @@
 - Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q6).
 - B-roll (Mixkit Free License): 46702, 47442, 50109, 4761, 22961, 46513, 8739, 18312, 23046, 35587, 4915, 40601, 4661, 25586, 30251, 41045, 26532, 21791, 42237.
 - Music: Mixkit "Silent Descent" (#614), Mixkit Free License.
+
+## Fourteenth short — "रोज़ बस इतना कीजिए" (VD_99)
+- Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q5).
+- B-roll (Mixkit Free License): 45977, 36523, 21791, 42237.
+- Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
