@@ -144,3 +144,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 - Photos: photos supplied by the channel owner (no extra web images used).
 - Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_chaos_power_reel/music.py`).
 - Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
+
+## Raj_Shamani_Change_The_Room_Reel_9x16.mp4
+- Voice: audio supplied by the channel owner (Raj Shamani podcast clip).
+- Photos: 8 new photos supplied by the channel owner (no extra web images used).
+- Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_change_the_room_reel/music.py`).
+- Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
