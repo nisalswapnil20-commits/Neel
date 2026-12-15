@@ -65,7 +65,7 @@ for k,kt in enumerate(keys):
     click=rng.standard_normal(n)*np.exp(-tt*260)
     click=np.convolve(click,[1,-0.9],'same')       # brighten
     thock=np.sin(2*np.pi*(180+40*rng.random())*tt)*np.exp(-tt*120)
-    add(sfx,(0.16*click+0.14*thock)*(0.7+0.5*rng.random()),kt+0.004*rng.random())
+    add(sfx,(0.05*click+0.045*thock)*(0.7+0.5*rng.random()),kt+0.004*rng.random())
 # whooshes on cuts
 for ct in [3.80,7.50,10.50]:
     n=int(0.5*SR); tt=np.arange(n)/SR; x=rng.standard_normal(n)
