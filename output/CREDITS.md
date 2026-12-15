@@ -71,3 +71,9 @@ Voice: audio supplied by the channel owner, background music removed with Demucs
 ## Bhuvan_Bam_Luck_Typewriter_9x16.mp4
 
 Voice: audio supplied by the channel owner, background removed with Demucs (htdemucs_ft) and cleaned. Music and SFX synthesized in code (`source/bhuvan_luck/audio.py`). Photos supplied by the channel owner. Fonts: Courier Prime, Tiro Devanagari Hindi (SIL OFL).
+
+## Bhuvan_Bam_Imperfect_Typewriter_9x16.mp4
+- Voice: user-supplied audio (BB_97.mp3), background removed with Demucs; only the separated voice is used.
+- Photos: the user's 4 enhanced photos of Bhuvan Bam.
+- Music and sound effects: synthesised in code (source/bhuvan_imperfect/audio.py), no third-party audio.
+- New split layout: square photo on top, typewriter "paper" box below, side labels "BHUVAN BAM" / "MOTIVATION".
