@@ -82,3 +82,8 @@ Voice: audio supplied by the channel owner, background removed with Demucs (htde
 - Voice: user-supplied audio (BB_102.mp3), background removed with Demucs; only the separated voice is used.
 - Photos: the user's 4 enhanced photos of Bhuvan Bam.
 - Music and sound effects: synthesised in code (source/bhuvan_aukaat/audio.py), no third-party audio.
+
+## Bhuvan_Bam_Trying2_Typewriter_9x16.mp4
+- Voice: user-supplied audio (BB_108.mp3), background removed with Demucs; only the separated voice is used.
+- Photos: the user's 4 enhanced photos of Bhuvan Bam.
+- Music and sound effects: synthesised in code (source/bhuvan_trying2/audio.py), no third-party audio.
