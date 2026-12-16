@@ -71,3 +71,8 @@
 - Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q5).
 - B-roll (Mixkit Free License): 45977, 36523, 21791, 42237.
 - Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
+
+## Fifteenth short — "सफल लोगों का एक राज़" (VD_107)
+- Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q4, q6).
+- B-roll (Mixkit Free License): 32833, 608, 41045, 4761, 35954, 722, 35587.
+- Music: Mixkit "Dreaming Big" (#31), Mixkit Free License.
