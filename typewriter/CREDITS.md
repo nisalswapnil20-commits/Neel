@@ -51,3 +51,7 @@ Photos: user-supplied akshay_1..4.jpg. Background music in the source audio remo
 ## AK100 — Akshay Kumar "70% luck, 30% hard work"
 Mixkit (Mixkit Free License): 21792, 46621, 45912, 46762, 5238, 47755, 15734, 46353, 21830, 43400, 18307, 15780.
 Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
+
+## AK106 — Akshay Kumar "एक किसान का घर"
+Mixkit (Mixkit Free License): 25096, 38410, 9267, 32466, 36631, 7746, 6213, 36555, 33784, 25377.
+Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
