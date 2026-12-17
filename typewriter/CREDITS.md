@@ -55,3 +55,7 @@ Photos: user-supplied akshay_1..4.jpg. Background music in the source audio remo
 ## AK106 — Akshay Kumar "एक किसान का घर"
 Mixkit (Mixkit Free License): 25096, 38410, 9267, 32466, 36631, 7746, 6213, 36555, 33784, 25377.
 Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
+
+## AK112 — Akshay Kumar "पैसा is important"
+Mixkit (Mixkit Free License): 18296, 18263, 47005.
+Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
