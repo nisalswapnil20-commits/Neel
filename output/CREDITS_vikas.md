@@ -81,3 +81,8 @@
 - Voice: the audio file the user supplied. Photos: the user-supplied photos (q1, q2, q6).
 - B-roll (Mixkit Free License): 30251, 722, 23450.
 - Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
+
+## Seventeenth short — "एक से सबको मत आंकिए" (VD_115)
+- Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q6).
+- B-roll (Mixkit Free License): 21791, 14956, 4661, 4664, 46513, 47442, 25586, 36523, 4132, 12892, 32833, 23046, 8739, 35587.
+- Music: Mixkit "Miss You" (#592), Mixkit Free License.
