@@ -59,3 +59,6 @@ Photos: user-supplied akshay_1..4.jpg. Background music in the source audio remo
 ## AK112 — Akshay Kumar "पैसा is important"
 Mixkit (Mixkit Free License): 18296, 18263, 47005.
 Photos: user-supplied akshay_1..4.jpg. Background music in the source audio removed with Demucs; music is original (generated in code).
+
+## AK120 (Don't Take Stress)
+Mixkit (Mixkit Free License): 5601, 18296, 45555, 23046, 6734, 46321, 26108, 29351. Music synthesized. Photos supplied by user.
