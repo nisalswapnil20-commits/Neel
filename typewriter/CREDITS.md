@@ -62,3 +62,6 @@ Photos: user-supplied akshay_1..4.jpg. Background music in the source audio remo
 
 ## AK120 (Don't Take Stress)
 Mixkit (Mixkit Free License): 5601, 18296, 45555, 23046, 6734, 46321, 26108, 29351. Music synthesized. Photos supplied by user.
+
+## AK126 (Basics & Routine)
+Mixkit (Mixkit Free License): 33550, 45585, 50753, 48733, 31607, 48169, 40881. Music synthesized. Photos supplied by user.
