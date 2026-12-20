@@ -1,0 +1,103 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Tiro;src:url(fonts/TiroDevanagariHindi-Regular.ttf)}
+@font-face{font-family:Elite;src:url(fonts/SpecialElite-Regular.ttf)}
+@font-face{font-family:Rozha;src:url(fonts/RozhaOne-Regular.ttf)}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/Mukta-ExtraBold.ttf)}
+html,body{margin:0;background:transparent}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d'),END=65.1;
+const GOLD='#F5C66B',WHITE='#FFF8EC';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),eOut=x=>1-Math.pow(1-x,3);
+const seg=new Intl.Segmenter('hi',{granularity:'grapheme'});
+// cards: [start,end,style,[[text,lineStart,lineEnd],...]]
+const CARDS=[
+[0.75,4.55,'n',[['*स्ट्रेस*, *एंग्ज़ायटी*',0.9,1.9],['हर चीज़ होती रहेगी',1.9,2.6],['लाइफ़ के अंदर,',2.6,3.1],['और वो कभी *कम नहीं* होगी।',3.12,4.5]]],
+[4.58,7.72,'n',[['आप ये मत समझना कि',4.6,5.8],['*स्कूल* में है,',5.8,6.44],['तो *कॉलेज* में कम होगी।',6.44,7.7]]],
+[7.76,11.42,'n',[['कॉलेज में है,',7.76,8.48],['तो *नौकरी* में कम होगी।',8.48,9.74],['नौकरी में है,',9.74,10.44],['तो *शादी* में कम होगी।',10.44,11.4]]],
+[11.46,14.62,'n',[['*बच्चों* में है...',11.46,12.66],['पर बच्चों में भी',13.32,14.0],['*कम नहीं* होगी।',14.0,14.62]]],
+[14.66,17.82,'n',[['ऐसा हर ज़िंदगी में,',14.66,15.9],['हर कुछ जगह पे',15.9,16.8],['*स्ट्रेस* आएगा।',16.8,17.8]]],
+[17.86,21.9,'n',[['लेकिन एक छोटी सी बात बताऊँगा,',17.9,19.3],['जो मेरे *दिल* के क़रीब है...',19.3,20.32],['*फ़िल्म का डायलॉग नहीं* है।',20.32,21.5]]],
+[22.40,25.28,'n',[['सच कहूँ तो...',22.46,23.3],['मैं आज *53 साल* का',23.3,24.4],['हो गया हूँ।',24.4,25.28]]],
+[25.32,29.9,'n',[['तक़रीबन *आधी ज़िंदगी*',25.32,26.6],['मेरी ख़त्म हो चुकी है।',26.6,27.96],['और ये मेरी लाइफ़ का',27.96,29.0],['*फ़लसफ़ा* है...',29.0,29.9]]],
+[29.96,33.86,'n',[['जिस जॉब में हूँ,',29.98,30.9],['जहाँ पे हमेशा हर *फ़्राइडे*',30.9,32.1],['ज़िंदगी *बदलती* है,',32.1,32.9],['*बनती* है, *टूटती* है।',32.9,33.86]]],
+[33.9,38.8,'n',[['मेरी ख़ुद की फ़िल्में',33.9,34.9],['बहुत *अच्छी* बनी हैं,',34.9,35.88],['बहुत *ख़राब* बनी हैं,',35.88,36.66],['बहुत *दुख* हुआ है,',36.66,37.3],['बहुत *हँसी* आई है,',37.3,37.94],['बहुत *चोटें* लगी हैं।',37.94,38.8]]],
+[38.84,41.18,'n',[['कुछ चीज़ें *सही* हुई हैं,',38.84,40.02],['बहुत सारी *ग़लत* हुई हैं।',40.02,41.18]]],
+[41.22,45.96,'n',[['आज भी शायद',41.22,41.9],['*70* फ़िल्मों में से',41.9,43.0],['शायद *30* फ़िल्में मेरी चली हैं।',43.0,44.58],['ऐसा नहीं कि बहुत *सक्सेस रेट* है।',44.58,45.96]]],
+[46.0,49.86,'n',[['हर बात पे *दुख* होता है,',46.0,47.4],['हर बात पे *ख़ुशी* होती है,',47.4,48.82],['लेकिन वो *फ़िल्म की लाइन* है —',48.82,49.86]]],
+[49.9,51.56,'h',[['अंत में सब',49.9,50.6],['*ठीक* हो जाता है।',50.6,51.5]]],
+[51.6,54.88,'n',[['और मैं इसे',51.6,52.8],['*सच में* मानता हूँ।',52.8,54.88]]],
+[54.92,58.56,'n',[['और ये *सच्ची* बात है,',54.92,56.0],['*दिल में रखना* —',56.0,57.0],['कि अंत में सब *ठीक* हो जाता है।',57.0,58.56]]],
+[58.6,61.96,'n',[['और अगर *ठीक ना* हो,',58.8,60.58],['तो वो अभी *अंत नहीं* है।',60.58,61.96]]],
+[62.0,63.9,'h',[['*पिक्चर अभी*',62.0,62.45],['*बाक़ी है।*',62.45,62.95]]],
+[63.95,END,'s',[['और ये सच्ची बात बता रहा हूँ।',63.95,64.75]]],
+];
+// parse runs
+function parse(s){const out=[];let hl=false;for(const p of s.split('*')){if(p)out.push({t:p,hl});hl=!hl}return out}
+function graphs(s){return [...seg.segment(s)].map(x=>x.segment)}
+const lines=[];
+CARDS.forEach((c,ci)=>c[3].forEach(([tx,a,b],li)=>{
+  const runs=parse(tx),n=graphs(runs.map(r=>r.t).join('')).length;
+  const dur=Math.min((b-a)*0.82,Math.max(0.3,n*0.075));
+  lines.push({ci,li,runs,n,a,b:a+dur});
+}));
+// typing schedule (for SFX)
+window.schedule=()=>{const ts=[];lines.forEach(L=>{const g=graphs(L.runs.map(r=>r.t).join(''));
+  g.forEach((ch,i)=>{if(ch.trim())ts.push(+(L.a+(L.b-L.a)*i/L.n).toFixed(3))})});return ts};
+function fontFor(st,px){return st==='h'?`${px}px Rozha`:`${px}px Tiro`}
+function draw(L,t,st,px,y,alpha){
+  const g=graphs(L.runs.map(r=>r.t).join(''));const k=Math.floor(cl((t-L.a)/(L.b-L.a))*L.n+1e-6)+(t>=L.b?L.n:0);
+  const shown=Math.min(L.n,t<L.a?0:Math.max(1,k));if(!shown)return null;
+  X.font=fontFor(st,px);X.textBaseline='alphabetic';
+  const full=L.runs.map(r=>r.t).join(''),tw=X.measureText(full).width;let x=W/2-tw/2;
+  let left=shown;let lastX=x;
+  for(const r of L.runs){if(left<=0)break;const rg=graphs(r.t);const part=rg.slice(0,left).join('');left-=rg.length;
+    X.save();X.globalAlpha=alpha;X.shadowColor='rgba(0,0,0,0.85)';X.shadowBlur=18;X.shadowOffsetY=4;
+    X.fillStyle=r.hl?GOLD:WHITE;
+    if(r.hl&&st!=='n'){X.shadowColor='rgba(245,198,107,0.55)';X.shadowBlur=40;X.shadowOffsetY=0}
+    X.fillText(part,x,y);X.restore();
+    x+=X.measureText(r.t).width;lastX=x-X.measureText(r.t).width+X.measureText(part).width;}
+  return {x:lastX,done:shown>=L.n};
+}
+function render(t){
+  X.clearRect(0,0,W,H);
+  // gradients
+  let g=X.createLinearGradient(0,H*0.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.45,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0.88)');
+  X.fillStyle=g;X.fillRect(0,H*0.45,W,H*0.55);
+  g=X.createLinearGradient(0,0,0,360);g.addColorStop(0,'rgba(0,0,0,0.6)');g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(0,0,W,360);
+  // header (typed)
+  const hdr='SHAH RUKH KHAN',sub='ON STRESS, FAILURE & LIFE';
+  X.save();X.font='46px Elite';X.textAlign='center';X.fillStyle=GOLD;X.shadowColor='rgba(0,0,0,.8)';X.shadowBlur=10;
+  X.letterSpacing='10px';
+  const hn=Math.floor(cl(lin(t,0.15,0.9))*hdr.length);X.fillText(hdr.slice(0,hn),W/2+5,175);
+  X.font='28px Elite';X.fillStyle='rgba(255,248,236,0.8)';X.letterSpacing='6px';
+  const sn=Math.floor(cl(lin(t,0.9,1.7))*sub.length);X.fillText(sub.slice(0,sn),W/2+3,228);
+  X.restore();
+  const lw=420*eOut(lin(t,0.2,1.2));X.fillStyle=GOLD;X.globalAlpha=0.8;X.fillRect(W/2-lw/2,255,lw,2);X.globalAlpha=1;
+  // progress bar
+  X.fillStyle='rgba(255,255,255,0.18)';X.fillRect(0,H-10,W,10);X.fillStyle=GOLD;X.fillRect(0,H-10,W*cl(t/END),10);
+  // active card
+  const ci=CARDS.findIndex(c=>t>=c[0]&&t<c[1]+0.25);if(ci<0)return;
+  const c=CARDS[ci],st=c[2];const out=lin(t,c[1],c[1]+0.22);const alpha=1-out;
+  const cl_=lines.filter(L=>L.ci===ci);
+  let px=st==='h'?(ci===CARDS.length-2?150:120):(st==='s'?62:76);
+  X.font=fontFor(st,px);const mw=Math.max(...cl_.map(L=>X.measureText(L.runs.map(r=>r.t).join('')).width));
+  if(mw>940)px=Math.floor(px*940/mw);
+  const lh=px*1.42,blockH=lh*(cl_.length-1);
+  let y0=(st==='h'?980:1420)-blockH/2-out*30;
+  // hero flash & bar
+  if(st==='h'){const f=1-lin(t,c[0],c[0]+0.35);X.fillStyle=`rgba(255,240,210,${0.35*f})`;X.fillRect(0,0,W,H);
+    X.fillStyle=`rgba(0,0,0,${0.55*(1-out)})`;X.fillRect(0,0,W,H);}
+  // left accent bar for normal cards
+  if(st==='n'){const a=eOut(lin(t,c[0],c[0]+0.3))*(1-out);X.fillStyle=GOLD;X.globalAlpha=a*0.9;
+    X.fillRect(W/2-40,y0-px*1.25,80*a,4);X.globalAlpha=1;}
+  let cur=null;
+  cl_.forEach((L,i)=>{const r=draw(L,t,st,px,y0+i*lh,alpha);if(r&&t>=L.a)cur={x:r.x,y:y0+i*lh,done:r.done,L}});
+  if(cur&&alpha>0.5){const blink=(!cur.done||t<cur.L.b+0.05)?1:(Math.floor(t*2.4)%2?0:1);
+    if(blink){X.fillStyle=GOLD;X.globalAlpha=alpha;X.fillRect(cur.x+8,cur.y-px*0.72,Math.max(4,px*0.07),px*0.86);X.globalAlpha=1}}
+  // signature at the end
+  if(t>64.3){const a=eOut(lin(t,64.3,64.8));X.save();X.globalAlpha=a;X.font='40px Elite';X.textAlign='center';X.fillStyle=GOLD;X.letterSpacing='6px';
+    X.fillText('— SHAH RUKH KHAN',W/2,1640);X.restore();}
+}
+window.ready=document.fonts.load('76px Tiro').then(()=>document.fonts.load('40px Elite')).then(()=>document.fonts.load('120px Rozha')).then(()=>document.fonts.ready);
+</script></body></html>
