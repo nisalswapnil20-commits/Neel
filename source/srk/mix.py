@@ -2,7 +2,7 @@ import subprocess,json,numpy as np,random
 SR=48000
 def load(f):
     return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","2","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32).reshape(-1,2).copy()
-voice=load("/root/.claude/uploads/6e2d13bf-11b7-5518-b0cd-be79b971e764/fa6c9c66-SRK_130.mp3")
+voice=load("voice_n.wav")
 L=int(65.1*SR); out=np.zeros((L,2),np.float32)
 clicks=[]
 for i in ["1119","1381","1380","1371"]:
@@ -11,15 +11,15 @@ for i in ["1119","1381","1380","1371"]:
 random.seed(3); last=-1
 for t in json.load(open("sched.json")):
     if t-last<0.055: continue
-    last=t; c=random.choice(clicks)*random.uniform(0.10,0.15); i=int(t*SR); n=min(len(c),L-i)
+    last=t; c=random.choice(clicks)*random.uniform(0.025,0.04); i=int(t*SR); n=min(len(c),L-i)
     if n>0: out[i:i+n]+=c[:n]
 sfx=out.copy()
 mus=load("mus/682.mp3")[:L]
 env=np.ones(len(mus)); fi=int(1.5*SR); env[:fi]=np.linspace(0,1,fi); fo=int(3.0*SR); env[-fo:]=np.linspace(1,0,fo)
 # duck music under voice
 v=np.abs(voice[:L]).mean(1); win=int(0.3*SR); vs=np.convolve(v,np.ones(win)/win,'same')
-duck=np.where(vs>0.01,0.55,1.0); duck=np.convolve(duck,np.ones(int(0.4*SR))/int(0.4*SR),'same')
-mus=mus*(env*duck[:len(mus)]*0.22)[:,None]
+duck=np.where(vs>0.01,0.4,1.0); duck=np.convolve(duck,np.ones(int(0.4*SR))/int(0.4*SR),'same')
+mus=mus*(env*duck[:len(mus)]*0.14)[:,None]
 mix=np.zeros((L,2),np.float32); mix[:len(voice[:L])]+=voice[:L]*1.0; mix[:len(mus)]+=mus; mix+=sfx
 mix/=max(1.0,np.abs(mix).max()/0.97)
 mix.astype(np.float32).tofile("mix.f32")
