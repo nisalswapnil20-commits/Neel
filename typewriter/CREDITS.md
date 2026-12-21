@@ -68,3 +68,6 @@ Mixkit (Mixkit Free License): 33550, 45585, 50753, 48733, 31607, 48169, 40881. M
 
 ## AK Health Tip (6:30 rule)
 Mixkit (Mixkit Free License): 40531, 26085, 28897, 17469, 49226, 4420, 52079. Music synthesized. Photos supplied by user.
+
+## AK137 (Bachpan Ki Seekh)
+Mixkit (Mixkit Free License): 33784, 31411, 50753, 40881, 35954, 4344, 33550, 45585, 31607, 48733, 4420, 48169, 26716. Music synthesized. Photos supplied by user.
