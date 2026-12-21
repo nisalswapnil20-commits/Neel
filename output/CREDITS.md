@@ -185,3 +185,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 - Audio: RS_128.mp3 supplied by the user (Raj Shamani podcast clip).
 - Photos: the user's 8 Raj Shamani photos.
 - Music: generated in code (source/raj_shamani_papa_hain_na_reel/music.py), no third-party tracks.
+
+## Raj_Shamani_Mentally_Strong_Habits_Reel_9x16.mp4
+- Voice: audio supplied by the channel owner (RS_133, Raj Shamani podcast clip).
+- Photos: photos supplied by the channel owner (no extra web images used).
+- Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_mentally_strong_habits_reel/music.py`).
+- Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
