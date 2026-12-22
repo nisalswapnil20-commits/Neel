@@ -101,3 +101,9 @@
 - Voice: the audio file the user supplied. Photos: the user-supplied photos (q1–q6).
 - B-roll (Mixkit Free License): 41397, 4915, 14956, 50109, 4761, 18312, 12892, 46513, 17426, 23046, 42237, 21792, 26532, 21791, 47442.
 - Music: Mixkit "Piano Reflections" (#22), Mixkit Free License.
+
+## Twenty-first short — "रिजेक्शन को ऐसे लीजिए" (VD_139)
+- Voice: user-supplied clip VD_139.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1, q2, q3, q5, q6
+- B-roll (Mixkit Free License): 25586, 36523, 47442, 30251, 41397, 608, 4664, 6734
+- Music: Mixkit "Miss You" (Free License)
