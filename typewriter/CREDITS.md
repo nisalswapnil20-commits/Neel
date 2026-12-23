@@ -71,3 +71,6 @@ Mixkit (Mixkit Free License): 40531, 26085, 28897, 17469, 49226, 4420, 52079. Mu
 
 ## AK137 (Bachpan Ki Seekh)
 Mixkit (Mixkit Free License): 33784, 31411, 50753, 40881, 35954, 4344, 33550, 45585, 31607, 48733, 4420, 48169, 26716. Music synthesized. Photos supplied by user.
+
+## AK143 (No Pain No Gain)
+Mixkit (Mixkit Free License): 50753, 52079, 5601, 606, 609. Music synthesized. Photos supplied by user.
