@@ -191,3 +191,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 - Photos: photos supplied by the channel owner (no extra web images used).
 - Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_mentally_strong_habits_reel/music.py`).
 - Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
+
+## Raj_Shamani_Dont_Let_Confidence_Break_Reel_9x16.mp4
+- Voice: audio supplied by the channel owner (RS_145, Raj Shamani podcast clip, trimmed to 28.4s).
+- Photos: photos supplied by the channel owner (no extra web images used).
+- Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_dont_let_confidence_break_reel/music.py`).
+- Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
