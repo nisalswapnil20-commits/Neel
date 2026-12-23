@@ -74,3 +74,6 @@ Mixkit (Mixkit Free License): 33784, 31411, 50753, 40881, 35954, 4344, 33550, 45
 
 ## AK143 (No Pain No Gain)
 Mixkit (Mixkit Free License): 50753, 52079, 5601, 606, 609. Music synthesized. Photos supplied by user.
+
+## AK148 (Live Simple, Think Positive)
+Mixkit (Mixkit Free License): 46321, 18296, 4420, 26716, 5601. Music synthesized. Photos supplied by user.
