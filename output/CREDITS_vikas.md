@@ -107,3 +107,9 @@
 - Photos: user-supplied q1, q2, q3, q5, q6
 - B-roll (Mixkit Free License): 25586, 36523, 47442, 30251, 41397, 608, 4664, 6734
 - Music: Mixkit "Miss You" (Free License)
+
+## Twenty-second short — "असंतुष्ट रहना बेहतर है" (VD_144)
+- Voice: user-supplied clip VD_144.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1, q2, q3, q6
+- B-roll (Mixkit Free License): 46513, 32833, 4761, 18312, 21595, 50109, 41045
+- Music: Mixkit "Silent Descent" (Free License)
