@@ -1,0 +1,295 @@
+import json, math, subprocess, unicodedata, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+U='/root/.claude/uploads/e915a7f8-00da-58f8-b6c2-83cc5a049c65/'
+W,H,FPS=1080,1920,30; DUR=11.6; AUDIO_END=11.3
+F='fonts/'
+def font(n,s): return ImageFont.truetype(F+n,s,layout_engine=ImageFont.Layout.RAQM)
+GOLD=(255,200,61); WHITE=(255,255,255); RED=(235,60,60)
+words=json.load(open('ks142/words_final.json'))
+T=[(a,b) for a,b,_ in words]; TXT=[w for _,_,w in words]
+KEY={'ज़िंदगी','गाड़ी','जीतेगा','गियर','राजा','शौक','गुलाम','मेहनत','आखिरी','चाबी','ताला'}
+PAGE_START=['और','अगर','कभी-कभी']
+# page starts found in order
+starts=[];j=0
+for w in PAGE_START:
+    while TXT[j].rstrip(',.?!।…—!') != w: j+=1
+    starts.append(j); j+=1
+starts.append(len(TXT))
+pages=[(a,b-1) for a,b in zip(starts,starts[1:])]
+def wtext(i): return TXT[i]
+def clusters(s):
+    out=[]
+    for ch in s:
+        c=unicodedata.category(ch)
+        if out and (c in('Mn','Mc') or ch in '\u200d\u200c' or out[-1].endswith('\u094d')): out[-1]+=ch
+        else: out.append(ch)
+    return out
+PS=880; PX=(W-PS)//2; PY=250
+# top-slot timeline: (start, kind, arg)
+SEG=[(0.0,'photo',1),(1.84,'gear','टाइम पे गियर बदलो'),(4.04,'crown','राजा बनने का शौक'),(6.44,'photo',0),(8.5,'key','आखिरी चाबी भी काम की'),(99,'end',None)]
+srcs=[('8fc96cdb-image.png',(330,0,1271,941)),('78ab9db0-image.png',(0,240,941,1181)),('ecdb2d3d-image.png',(0,30,1122,1152)),
+      ('ce950b3e-image.png',(0,0,1254,1254)),('6749096f-image.png',(0,0,1254,1254))]
+photos=[];bgs=[]
+for f,box in srcs:
+    im=Image.open(U+f).convert('RGB').crop(box)
+    photos.append(im.resize((int(PS*1.25),int(PS*1.25)),Image.LANCZOS))
+    b=im.resize((W//4,W//4)).filter(ImageFilter.GaussianBlur(6)).resize((H,H),Image.BILINEAR).crop(((H-W)//2,0,(H-W)//2+W,H))
+    b=Image.blend(b,Image.new('RGB',(W,H),(8,10,18)),0.72); bgs.append(b)
+icon_bg_idx=1
+yy,xx=np.mgrid[0:H,0:W]; d=np.sqrt(((xx-W/2)/(W*0.75))**2+((yy-H/2)/(H*0.7))**2)
+vig=Image.fromarray((np.clip(1-d**2*0.9,0.25,1)*255).astype(np.uint8))
+mask=Image.new('L',(PS,PS),0); ImageDraw.Draw(mask).rounded_rectangle((0,0,PS-1,PS-1),46,fill=255)
+# icon card background (radial navy gradient + soft gold rays)
+cy,cx=np.mgrid[0:PS,0:PS]; rr=np.sqrt((cx-PS/2)**2+(cy-PS*0.45)**2)/(PS*0.75)
+g=np.clip(1-rr,0,1)[...,None]
+CARD=Image.fromarray((np.array([10,12,26])*(1-g)+np.array([46,40,70])*g).astype(np.uint8))
+# ---------- icon drawing (supersampled 2x) ----------
+S=2
+def pop(lt): # scale-in bounce
+    x=min(1,lt/0.35); return 1+0.15*math.sin(x*math.pi)*(1-x)+ (x-1)*0.0 if x<1 else 1.0
+def icon(kind,label,lt,dur):
+    im=Image.new('RGBA',(PS*S,PS*S),(0,0,0,0)); d=ImageDraw.Draw(im)
+    C=PS*S/2; CY=PS*S*0.42; sc=min(1,lt/0.3)*(1+0.12*math.sin(min(1,lt/0.3)*math.pi))
+    def P(x,y): return (C+x*S*sc, CY+y*S*sc)
+    def circ(x,y,r,**k): d.ellipse((*P(x-r,y-r),*P(x+r,y+r)),**k)
+    def rect(x0,y0,x1,y1,**k): d.rounded_rectangle((*P(x0,y0),*P(x1,y1)),**k)
+    def poly(pts,**k): d.polygon([P(x,y) for x,y in pts],**k)
+    def line(pts,w,**k): d.line([P(x,y) for x,y in pts],width=int(w*S*sc) or 1,**k)
+    def text(x,y,s,f,fill,anchor='mm',stroke=0): d.text(P(x,y),s,font=font(f[0],int(f[1]*S*max(sc,0.05))),fill=fill,anchor=anchor,stroke_width=int(stroke*S),stroke_fill=(0,0,0))
+    if kind=='clock':
+        circ(0,0,250,fill=(250,248,240),outline=GOLD,width=int(22*S))
+        for i in range(12):
+            a=i*math.pi/6; r0,r1=(200,232) if i%3 else (180,232)
+            line([(r0*math.sin(a),-r0*math.cos(a)),(r1*math.sin(a),-r1*math.cos(a))],10 if i%3==0 else 5,fill=(30,30,40))
+        am=lt*2*math.pi*0.9; ah=lt*2*math.pi*0.075+math.radians(240)
+        line([(0,0),(120*math.sin(ah),-120*math.cos(ah))],18,fill=(30,30,40))
+        line([(0,0),(190*math.sin(am),-190*math.cos(am))],10,fill=RED)
+        circ(0,0,18,fill=(30,30,40))
+        text(0,95,'8 HRS',('Anton.ttf',64),(30,30,40))
+    elif kind=='mansion':
+        rect(-300,-40,300,200,radius=8,fill=(245,235,210),outline=GOLD,width=int(8*S))
+        poly([(-340,-40),(0,-250),(340,-40)],fill=(200,150,40))
+        rect(-70,-160,70,-40,radius=4,fill=(245,235,210))
+        for x in (-230,-120,90,200):
+            rect(x-35,10,x+35,90,radius=4,fill=(255,215,90))
+        rect(-45,80,45,200,radius=6,fill=(120,70,30))
+        for k in range(7):
+            ph=lt*3+k*1.7; x=-330+k*110; y=-230+60*math.sin(k*2.1)
+            s_=18+12*abs(math.sin(ph))
+            poly([(x,y-s_),(x+s_*0.3,y-s_*0.3),(x+s_,y),(x+s_*0.3,y+s_*0.3),(x,y+s_),(x-s_*0.3,y+s_*0.3),(x-s_,y),(x-s_*0.3,y-s_*0.3)],fill=(255,240,160))
+        if lt>2.6:
+            q=min(1,(lt-2.6)/0.3)
+            line([(-260,-220),(-260+520*q,-220+460*q)],34,fill=RED)
+            if q>=1: line([(260,-220),(260-520*min(1,(lt-2.9)/0.3),-220+460*min(1,(lt-2.9)/0.3))],34,fill=RED)
+            label='8 घंटे में कभी नहीं!'
+    elif kind=='hours':
+        n=int(8+min(8,max(0,(lt-0.15)*10)))
+        circ(230,-210,70,fill=(250,240,200)); circ(265,-235,62,fill=(30,32,58))
+        for k,(x,y) in enumerate([(-260,-230),(-180,-150),(-300,-110),(160,-60),(300,-80)]):
+            r=5+3*math.sin(lt*4+k); circ(x,y,r,fill=(255,255,230))
+        text(0,10,str(n),('Anton.ttf',330),GOLD,stroke=0)
+        text(0,200,'घंटे रोज़',('Mukta-ExtraBold.ttf',80),WHITE)
+    elif kind=='bed':
+        rect(-320,40,320,120,radius=14,fill=(110,80,160))
+        rect(-340,-60,-300,190,radius=10,fill=(150,110,60)); rect(300,20,340,190,radius=10,fill=(150,110,60))
+        rect(-290,0,-150,50,radius=24,fill=(245,245,250))
+        circ(-190,-20,48,fill=(240,200,160))
+        rect(-150,10,300,70,radius=26,fill=(90,150,230))
+        for k in range(3):
+            ph=(lt*0.9+k*0.33)%1
+            text(-60+k*90+ph*60,-90-k*60-ph*120,'Z',('Anton.ttf',70+k*25),(200,220,255,int(255*(1-ph))))
+    elif kind=='father':
+        beat=1+0.08*abs(math.sin(lt*math.pi*1.6))
+        r=150*beat
+        circ(-r*0.52,-60,r*0.62,fill=(220,50,70)); circ(r*0.52,-60,r*0.62,fill=(220,50,70))
+        poly([(-r*1.08,-30),(r*1.08,-30),(0,r*1.25)],fill=(220,50,70))
+        text(0,0,'पापा',('Mukta-ExtraBold.ttf',96),WHITE)
+    elif kind=='tag':
+        sw=math.radians(8*math.sin(lt*3))
+        def rot(x,y): return (x*math.cos(sw)-y*math.sin(sw), x*math.sin(sw)+y*math.cos(sw)-60)
+        pts=[(-230,-130),(170,-130),(280,0),(170,130),(-230,130)]
+        poly([rot(x,y) for x,y in pts],fill=(255,200,61))
+        hx,hy=rot(150,0); circ(hx,hy,26,fill=(10,12,26))
+        x,y=rot(-40,0); text(x,y,'₹ ???',('Mukta-ExtraBold.ttf',130),(20,20,30))
+        line([rot(150,0),(150,-300)],6,fill=(230,230,230))
+    elif kind=='bag':
+        rect(-200,-80,200,230,radius=26,fill=(200,40,70))
+        line([(-100,-80),(-100,-150),(100,-150),(100,-80)],20,fill=(240,200,90))
+        rect(-200,-20,200,20,radius=0,fill=(255,200,61))
+        text(0,110,'पैक!',('Mukta-ExtraBold.ttf',110),WHITE)
+        for k in range(6):
+            a=k*math.pi/3+lt; rr_=300+20*math.sin(lt*5+k)
+            circ(rr_*math.cos(a),40+rr_*0.7*math.sin(a),10,fill=GOLD)
+    elif kind=='thermo':
+        lvl=min(1,lt/1.6)
+        rect(-50,-300,50,140,radius=50,fill=(240,240,245))
+        circ(0,170,95,fill=RED)
+        rect(-26,-260+300*(1-lvl)+0,26,150,radius=26,fill=RED)
+        for k in range(6): line([(60,-240+k*60),(100,-240+k*60)],6,fill=(230,230,230))
+        text(250,-120,f'{int(98+6*lvl)}°',('Anton.ttf',150),GOLD)
+    elif kind=='gear':
+        def gear(cx,cy,r,teeth,ang,col):
+            pts=[]
+            for k in range(teeth*2):
+                a=ang+k*math.pi/teeth; rr_=r if k%2==0 else r*0.8
+                a2=a+math.pi/teeth
+                pts+=[(cx+rr_*math.cos(a),cy+rr_*math.sin(a)),(cx+rr_*math.cos(a2-0.0001),cy+rr_*math.sin(a2-0.0001))]
+            poly(pts,fill=col); circ(cx,cy,r*0.35,fill=(30,32,58))
+        gear(-110,-20,190,12,lt*2.2,GOLD); gear(170,-170,120,8,-lt*2.2*190/120+0.2,(210,215,230))
+        # gear stick
+        rect(150,40,190,230,radius=18,fill=(70,70,90)); circ(170,30,55,fill=(230,60,60))
+        text(170,30,str(1+min(4,int(lt*2.5))),('Anton.ttf',60),WHITE)
+    elif kind=='crown':
+        bob=10*math.sin(lt*3)
+        poly([(-260,120+bob),(-280,-120+bob),(-140,10+bob),(0,-200+bob),(140,10+bob),(280,-120+bob),(260,120+bob)],fill=GOLD)
+        rect(-270,110+bob,270,180+bob,radius=12,fill=(230,170,40))
+        for x,c in [(-140,(220,50,70)),(0,(60,140,240)),(140,(60,200,120))]: circ(x,145+bob,22,fill=c)
+        for x,y in [(-280,-120),(0,-200),(280,-120)]: circ(x,y+bob,26,fill=(255,240,200))
+        for k in range(6):
+            ph=lt*3+k*1.3; x=-330+k*130; y=-270+40*math.sin(k*1.9); s_=14+10*abs(math.sin(ph))
+            poly([(x,y-s_),(x+s_*0.3,y-s_*0.3),(x+s_,y),(x+s_*0.3,y+s_*0.3),(x,y+s_),(x-s_*0.3,y+s_*0.3),(x-s_,y),(x-s_*0.3,y-s_*0.3)],fill=(255,240,160))
+    elif kind=='key':
+        opened=lt>1.6
+        # lock
+        sh=-60 if opened else 0
+        line([(70,-60+sh),(70,-170+sh),(250,-170+sh),(250,-60 if not opened else -110)],34,fill=(200,205,220))
+        rect(30,-60,290,170,radius=24,fill=GOLD)
+        circ(160,40,26,fill=(30,32,58)); rect(150,40,170,110,radius=6,fill=(30,32,58))
+        # key ring with several keys, last one highlighted moving into lock
+        circ(-200,-190,55,outline=(200,205,220),width=int(12*S))
+        for k,a in enumerate([1.75,2.15,2.55]):
+            x2,y2=-200+170*math.cos(a),-190+170*math.sin(a)
+            line([(-200+55*math.cos(a),-190+55*math.sin(a)),(x2,y2)],18,fill=(150,155,175))
+            circ(x2,y2,16,fill=(150,155,175))
+        q=min(1,lt/1.4); kx=-200+330*q; ky=40
+        circ(kx-140,ky,48,fill=(255,215,90)); circ(kx-140,ky,18,fill=(30,32,58))
+        line([(kx-95,ky),(kx,ky)],24,fill=(255,215,90)); line([(kx-30,ky),(kx-30,ky+34)],14,fill=(255,215,90)); line([(kx-60,ky),(kx-60,ky+28)],14,fill=(255,215,90))
+        if opened: text(0,-320,'खुल गया!',('Mukta-ExtraBold.ttf',90),(120,230,140))
+    elif kind=='plane':
+        # hospital badge
+        circ(-210,120,110,fill=(250,250,252)); rect(-235,45,-185,195,radius=6,fill=RED); rect(-285,95,-135,145,radius=6,fill=RED)
+        q=min(1,lt/2.8); px,py=-330+660*q,90-320*q
+        for k in range(14):
+            f_=k/14
+            if f_<q: circ(-330+660*f_,90-320*f_,6,fill=(255,255,255))
+        ang=math.atan2(-320,660)
+        def R(x,y): return (px+x*math.cos(ang)-y*math.sin(ang), py+x*math.sin(ang)+y*math.cos(ang))
+        poly([R(-120,-18),R(110,-18),R(150,0),R(110,18),R(-120,18)],fill=(235,240,250))
+        poly([R(-10,0),R(40,0),R(-40,-130),R(-70,-130)],fill=(200,210,230))
+        poly([R(-10,0),R(40,0),R(-40,130),R(-70,130)],fill=(200,210,230))
+        poly([R(-120,0),R(-95,0),R(-125,-60),R(-140,-60)],fill=(200,210,230))
+        text(170,-250,'USA',('Anton.ttf',90),GOLD)
+    im=im.resize((PS,PS),Image.LANCZOS)
+    card=CARD.copy().convert('RGBA'); card.alpha_composite(im)
+    cd=ImageDraw.Draw(card)
+    if label:
+        lf=font('Mukta-ExtraBold.ttf',70)
+        tw=cd.textlength(label,font=lf); a=min(1,max(0,(lt-0.15)/0.25))
+        y0=PS-150+int(30*(1-a))
+        cd.rounded_rectangle(((PS-tw)/2-36,y0-4,(PS+tw)/2+36,y0+100),52,fill=(255,200,61,int(255*a)))
+        cd.text((PS/2,y0+46),label,font=lf,fill=(15,15,20,int(255*a)),anchor='mm')
+    return card.convert('RGB')
+# ---------- header / text box ----------
+hdr=Image.new('RGBA',(W,H),(0,0,0,0)); hd=ImageDraw.Draw(hdr)
+f1=font('Anton.ttf',46); tx='KHAN SIR  •  MOTIVATION'
+tw=hd.textlength(tx,font=f1); hd.text(((W-tw)/2,60),tx,font=f1,fill=GOLD)
+hd.line((80,92,(W-tw)/2-24,92),fill=GOLD,width=3); hd.line(((W+tw)/2+24,92,W-80,92),fill=GOLD,width=3)
+f2=font('Mukta-ExtraBold.ttf',62); tx='जीतेगा वही, जो टाइम पे गियर बदले!'
+while hd.textlength(tx,font=f2)>960: f2=font('Mukta-ExtraBold.ttf',f2.size-2)
+tw=hd.textlength(tx,font=f2); hd.text(((W-tw)/2,128),tx,font=f2,fill=WHITE,stroke_width=3,stroke_fill=(0,0,0))
+BX0,BY0,BX1,BY1=60,PY+PS+40,W-60,1640
+box=Image.new('RGBA',(W,H),(0,0,0,0)); bd=ImageDraw.Draw(box)
+bd.rounded_rectangle((BX0,BY0,BX1,BY1),40,fill=(8,10,20,215),outline=GOLD,width=4)
+bd.rounded_rectangle((BX0+60,BY0-26,BX0+330,BY0+26),26,fill=GOLD)
+bd.text((BX0+92,BY0-22),'KHAN SIR',font=font('Anton.ttf',34),fill=(15,15,20))
+bd.ellipse((BX0+70,BY0-8,BX0+84,BY0+6),fill=(220,30,30))
+IX0,IX1,IY0,IY1=BX0+60,BX1-90,BY0+60,BY1-50
+def layout(pg):
+    a,b=pg; ws=[(wtext(i),i) for i in range(a,b+1)]
+    for size in range(92,40,-2):
+        fn=font('Mukta-ExtraBold.ttf',size); sp=fn.getlength(' '); lh=size*1.42
+        lines=[[]]; x=0
+        for w,i in ws:
+            wl=fn.getlength(w)
+            if x+wl>IX1-IX0 and lines[-1]: lines.append([]); x=0
+            lines[-1].append((w,i,wl)); x+=wl+sp
+        if len(lines)*lh<=IY1-IY0: break
+    th=len(lines)*lh; y0=IY0+(IY1-IY0-th)/2; pos=[]
+    for li,l in enumerate(lines):
+        x=IX0
+        for w,i,wl in l: pos.append((w,i,x,y0+li*lh)); x+=wl+sp
+    return fn,pos,size
+L=[layout(p) for p in pages]
+def ease(x): x=max(0,min(1,x)); return 1-(1-x)**3
+# typewriter click times (one per revealed cluster), for a soft click track
+clicks=[]
+for i,(a,b) in enumerate(T):
+    n=len(clusters(TXT[i])); ty=min(max(b-a,0.12),0.4)
+    clicks+= [a+ty*k/n for k in range(n)]
+json.dump(clicks,open('ks142/clicks.json','w'))
+if len(sys.argv)>1 and sys.argv[1]=='--clicks-only': sys.exit()
+CUTS=[s for s,_,_ in SEG[1:-1]]
+p=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
+  '-i',U+'7504d1bb-KS_142.mp3','-i','ks142/music.wav','-i','ks142/whoosh.wav','-i','ks142/clicks.wav',
+  '-filter_complex','[1:a]aresample=48000,volume=1.15,asplit=2[v][vs];[2:a]volume=0.22[m];[m][vs]sidechaincompress=threshold=0.05:ratio=4:attack=20:release=400[md];[v][md][3:a][4:a]amix=inputs=4:normalize=0,alimiter=limit=0.95[a]',
+  '-map','0:v','-map','[a]','-c:v','libx264','-preset','slow','-crf','17','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-t',str(DUR),'-movflags','+faststart',sys.argv[1]],stdin=subprocess.PIPE)
+rng=np.random.default_rng(1); parts=[(rng.uniform(0,W),rng.uniform(0,H),rng.uniform(2,6),rng.uniform(20,60),rng.uniform(0,6.28)) for _ in range(45)]
+N=int(DUR*FPS) if len(sys.argv)<3 else int(sys.argv[2])
+for fi in range(N):
+    t=fi/FPS if len(sys.argv)<4 else float(sys.argv[3])
+    k=max(j for j in range(len(SEG)-1) if SEG[j][0]<=t); st,kind,arg=SEG[k]; lt=t-st; dur=SEG[k+1][0]-st if SEG[k+1][0]<99 else DUR-st
+    pk=arg if kind=='photo' else icon_bg_idx
+    fr=bgs[pk].copy()
+    pl=Image.new('RGBA',(W,H),(0,0,0,0)); pd=ImageDraw.Draw(pl)
+    for x,y,r,sp,ph in parts:
+        yy_=(y-sp*t)%H; a=int(90+70*math.sin(t*1.5+ph)); pd.ellipse((x-r,yy_-r,x+r,yy_+r),fill=(255,210,110,a))
+    fr.paste(pl,(0,0),pl)
+    fr=Image.composite(fr,Image.new('RGB',(W,H),(0,0,0)),vig)
+    if kind=='photo':
+        big=photos[arg]
+        z=1.0+0.18*(lt/max(dur,1)) + 0.12*(1-ease(lt/0.45))
+        cs=int(big.width/z*0.8)
+        ox=(big.width-cs)/2+(12 if k%2 else -12)*lt; oy=(big.height-cs)/2-8*lt
+        ox=max(0,min(big.width-cs,ox)); oy=max(0,min(big.height-cs,oy))
+        slot=big.crop((int(ox),int(oy),int(ox)+cs,int(oy)+cs)).resize((PS,PS),Image.BICUBIC)
+    else:
+        slot=icon(kind,arg,lt,dur)
+    gl=Image.new('RGBA',(W,H),(0,0,0,0)); gd=ImageDraw.Draw(gl)
+    gd.rounded_rectangle((PX-10,PY-10,PX+PS+10,PY+PS+10),56,fill=(255,190,60,150))
+    gl=gl.filter(ImageFilter.GaussianBlur(22)); fr.paste(gl,(0,0),gl)
+    fr.paste(slot,(PX,PY),mask)
+    if lt<0.9:
+        sw=Image.new('L',(PS,PS),0); sd=ImageDraw.Draw(sw); cx=-300+(PS+600)*ease(lt/0.9)
+        sd.polygon([(cx,0),(cx+120,0),(cx-80,PS),(cx-200,PS)],fill=90); sw=sw.filter(ImageFilter.GaussianBlur(18))
+        sw=ImageChops.multiply(sw,mask); fr.paste((255,240,210),(PX,PY),sw)
+    if lt<0.12 and k>0:
+        fr=Image.blend(fr,Image.new('RGB',(W,H),(255,255,255)),0.45*(1-lt/0.12))
+    d=ImageDraw.Draw(fr)
+    d.rounded_rectangle((PX,PY,PX+PS,PY+PS),46,outline=GOLD,width=5)
+    d.rounded_rectangle((PX+30,PY+PS-26,PX+PS-30,PY+PS-18),4,fill=(255,255,255,90))
+    d.rounded_rectangle((PX+30,PY+PS-26,PX+30+(PS-60)*min(1,t/AUDIO_END),PY+PS-18),4,fill=GOLD)
+    fr.paste(hdr,(0,0),hdr); fr.paste(box,(0,0),box)
+    pi=max(j for j in range(len(pages)) if T[pages[j][0]][0]-0.05<=t or j==0)
+    fn,pos,size=L[pi]; d=ImageDraw.Draw(fr)
+    nxt=T[pages[pi+1][0]][0]-0.05 if pi+1<len(pages) else 99
+    alpha=1-ease((t-(nxt-0.15))/0.15) if t>nxt-0.15 else 1
+    lastxy=None
+    for w,i,x,y in pos:
+        a,b=T[i]; ty=min(max(b-a,0.12),0.4)
+        cl=clusters(w); n=len(cl) if t>=a+ty else int(len(cl)*max(0,(t-a))/ty)
+        if t<a: n=0
+        if n<=0: continue
+        s=''.join(cl[:n]); base=w.rstrip(',.?!।…—! ')
+        col=GOLD if base in KEY else WHITE
+        col=tuple(int(c*alpha+20*(1-alpha)) for c in col)
+        d.text((x+3,y+5),s,font=fn,fill=(0,0,0))
+        d.text((x,y),s,font=fn,fill=col,stroke_width=2,stroke_fill=(0,0,0))
+        lastxy=(x+fn.getlength(s),y)
+        if a<=t<b+0.1 and base in KEY:
+            d.rounded_rectangle((x,y+size*1.2,x+fn.getlength(s),y+size*1.2+6),3,fill=GOLD)
+    if lastxy and int(t*2.5)%2==0 and alpha>0.5:
+        x,y=lastxy; d.rectangle((x+6,y+size*0.28,x+12,y+size*1.18),fill=GOLD)
+    p.stdin.write(fr.tobytes())
+    if fi%150==0: print(fi,flush=True)
+p.stdin.close(); p.wait()
