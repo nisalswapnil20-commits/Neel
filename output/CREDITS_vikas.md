@@ -113,3 +113,9 @@
 - Photos: user-supplied q1, q2, q3, q6
 - B-roll (Mixkit Free License): 46513, 32833, 4761, 18312, 21595, 50109, 41045
 - Music: Mixkit "Silent Descent" (Free License)
+
+## Twenty-third short — "प्यार में आत्मसम्मान" (VD_151)
+- Voice: user-supplied clip VD_151.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1, q2, q3, q6
+- B-roll (Mixkit Free License): 4661, 47442, 608, 25586, 4664, 26532
+- Music: Mixkit "Piano Reflections" (Free License)
