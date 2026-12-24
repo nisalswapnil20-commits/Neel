@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Tiro;src:url(fonts/TiroDevanagariHindi-Regular.ttf)}
+@font-face{font-family:Elite;src:url(fonts/SpecialElite-Regular.ttf)}
+@font-face{font-family:Rozha;src:url(fonts/RozhaOne-Regular.ttf)}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/Mukta-ExtraBold.ttf)}
+html,body{margin:0;background:transparent}</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d'),END=137.8;
+const GOLD='#F5C66B',WHITE='#FFF8EC';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-a)),eOut=x=>1-Math.pow(1-x,3);
+const seg=new Intl.Segmenter('hi',{granularity:'grapheme'});
+// cards: [start,end,style,[[text,lineStart,lineEnd],...]]
+const CARDS=[
+[0.0,4.55,'n',[['So I want to tell you,',0.05,1.3],['कि अगर आपको *successful* बनना है,',2.02,3.5],['*कामयाब* बनना है,',3.52,4.5]]],
+[4.58,9.2,'n',[['तो ये दो-चार चीज़ें हैं',4.58,5.6],['जो आपको *नहीं करनी* हैं।',5.62,6.9],['एक तो — *खाना मत खाइएगा* प्लीज़।',7.18,8.8]]],
+[9.28,13.95,'n',[['खाने में परेशान हो जाना,',9.28,10.24],['खाना खाना है, *सोना* है,',10.26,11.9],['*आराम* करना है...',12.02,13.3]]],
+[14.0,15.85,'n',[['मैं *सच* बोल रहा हूँ।',14.02,15.6]]],
+[15.9,23.9,'n',[['तो जो-जो बातें',15.9,16.8],['*5-star होटल के spa* में',16.8,18.4],['आपको सिखाई जाती हैं —',18.4,19.8],['"*Relax*..."',20.22,21.5]]],
+[23.98,26.25,'n',[['"*Close your eyes*..."',23.98,25.6]]],
+[26.3,31.85,'n',[['ये सब *good living*,',26.3,28.0],['*healthy living*...',28.0,29.5],['सबको *त्यागना* पड़ेगा।',29.6,31.6]]],
+[31.9,39.75,'n',[['Healthy living, good living,',31.96,33.8],['*sleep, food*, आराम, *relaxation*,',33.8,36.8],['आँखों के ऊपर वो *cucumber* लगाके...',37.0,39.5]]],
+[39.8,42.95,'n',[['*खीरा-वीरा*...',39.8,40.6],['इससे कुछ नहीं होगा',40.6,41.6],['अगर आपको *successful* होना है।',41.6,42.9]]],
+[43.0,47.85,'n',[['आपको *परेशान* रहना है,',43.0,44.3],['*टेंस* रहना है,',44.32,45.3],['*ब्लड प्रेशर* होना पड़ेगा,',45.4,46.6],['*सोना नहीं* चाहिए,',46.7,47.8]]],
+[47.92,53.75,'n',[['खाने की बिल्कुल *फ़िक्र* नहीं होनी चाहिए।',47.92,49.7],['मैं तो कहता हूँ —',49.8,50.6],['मैं आजकल जो घूमता हूँ...',50.6,52.6]]],
+[53.8,59.15,'n',[['मैं *first class* plane में',53.8,55.0],['travel करता हूँ,',55.0,56.1],['वो जो *reclining seat* होती है,',56.16,57.8],['मैं उसको recline भी *नहीं* करता।',57.8,59.15]]],
+[59.22,67.0,'n',[['So you cannot be *restful*',59.22,60.9],['and *at peace*',60.94,61.8],['if you want to be *successful*.',61.8,63.2],['And it\'s the truth,',63.3,64.3],['it\'s *God\'s honest truth*.',64.38,65.6]]],
+[69.9,73.1,'n',[['मैं आपको दो-चार बातें',69.96,71.2],['बताना चाहता हूँ,',71.2,72.0],['जो *जवान लोग* हैं यहाँ पे —',72.0,73.1]]],
+[73.16,77.98,'n',[['ये सोना, आराम —',73.16,74.3],['*आराम हराम* है!',74.3,75.5],['कोई ज़रूरत नहीं है',75.6,76.2],['सोने-वोने की, खाने-पीने की।',76.24,77.9]]],
+[78.06,82.7,'n',[['*दूसरी बात* —',78.06,78.8],['अगर आपको *sacrifice* नहीं करना,',78.88,80.9],['तो आप बिल्कुल *कामयाब* नहीं होंगे।',81.06,82.5]]],
+[82.76,86.2,'n',[['जो आप इस वक़्त हैं,',82.76,83.8],['उसको *त्याग* कर,',83.82,84.6],['जो आप *बनना चाहते* हैं, वो बन सकें।',84.66,86.1]]],
+[86.24,90.1,'n',[['जैसे मैं बहुत *lazy* हूँ।',86.24,87.5],['I like to play *video games*,',87.64,88.6],['be with my *children*.',88.7,89.6]]],
+[90.18,94.75,'n',[['I don\'t like to *work*,',90.18,91.1],['I like to write *poems*,',91.18,92.0],['I want to read *books*,',92.38,93.0],['I want to *relax*.',93.56,94.36]]],
+[94.84,99.85,'n',[['But I sleep only for',94.84,95.8],['*four-five hours*.',95.8,96.6],['और सुबह उठ के काम पे चला जाता हूँ।',96.82,98.2],['*Six pack* बनाना है तो *workout* भी।',98.24,99.85]]],
+[99.9,103.0,'n',[['I *hate* it.',99.9,100.5],['But I *sacrifice* it all.',101.32,102.95]]],
+[103.06,109.2,'n',[['*Third* —',103.06,103.8],['आपको *दुख* पहुँचेगा,',103.92,104.9],['*दर्द* पहुँचेगा, *pain* पहुँचेगा।',105.04,106.6],['Pain चला जाएगा,',106.66,107.6],['*Success इंतज़ार नहीं* करेगा।',107.84,109.1]]],
+[109.26,115.32,'n',[['तो दर्द होता रहे,',109.26,110.2],['*बुख़ार* होता रहे,',110.68,111.5],['*ज़ुकाम* होता रहे,',111.82,112.6],['*परेशान* होते रहें,',112.76,113.6],['आपको *सब कुछ* करना पड़ेगा।',113.74,115.2]]],
+[115.38,123.38,'n',[['तो ये सब बातें *बेकार* हैं,',115.38,116.9],['और जो भी आपको बोले कि *आराम करो*,',117.3,119.2],['ज़िंदगी work से अलग है —',119.36,121.2],['it\'s good, if you *don\'t want*',121.48,122.5],['to be successful.',122.5,123.38]]],
+[123.42,128.25,'n',[['I feel *envy*,',123.42,124.6],['I feel envious of people',125.16,126.4],['who *relax* and *rest*.',126.4,127.7]]],
+[128.3,130.72,'n',[['I feel *jealous* of people',128.32,129.4],['who don\'t want to be successful,',129.4,130.7]]],
+[130.78,135.35,'h',[['because *success*',130.78,131.6],['will not come',131.6,133.0],['unless you are',133.28,134.0],['completely *restless*.',134.0,135.1]]],
+[135.4,END,'h',[['You have to be',135.4,135.9],['*like that*.',135.9,136.4]]],
+];
+// parse runs
+function parse(s){const out=[];let hl=false;for(const p of s.split('*')){if(p)out.push({t:p,hl});hl=!hl}return out}
+function graphs(s){return [...seg.segment(s)].map(x=>x.segment)}
+const lines=[];
+CARDS.forEach((c,ci)=>c[3].forEach(([tx,a,b],li)=>{
+  const runs=parse(tx),n=graphs(runs.map(r=>r.t).join('')).length;
+  const dur=Math.min((b-a)*0.82,Math.max(0.3,n*0.075));
+  lines.push({ci,li,runs,n,a,b:a+dur});
+}));
+// typing schedule (for SFX)
+window.schedule=()=>{const ts=[];lines.forEach(L=>{const g=graphs(L.runs.map(r=>r.t).join(''));
+  g.forEach((ch,i)=>{if(ch.trim())ts.push(+(L.a+(L.b-L.a)*i/L.n).toFixed(3))})});return ts};
+function fontFor(st,px){return st==='h'?`${px}px Rozha`:`${px}px Tiro`}
+function draw(L,t,st,px,y,alpha){
+  const g=graphs(L.runs.map(r=>r.t).join(''));const k=Math.floor(cl((t-L.a)/(L.b-L.a))*L.n+1e-6)+(t>=L.b?L.n:0);
+  const shown=Math.min(L.n,t<L.a?0:Math.max(1,k));if(!shown)return null;
+  X.font=fontFor(st,px);X.textBaseline='alphabetic';
+  const full=L.runs.map(r=>r.t).join(''),tw=X.measureText(full).width;let x=W/2-tw/2;
+  let left=shown;let lastX=x;
+  for(const r of L.runs){if(left<=0)break;const rg=graphs(r.t);const part=rg.slice(0,left).join('');left-=rg.length;
+    X.save();X.globalAlpha=alpha;X.shadowColor='rgba(0,0,0,0.85)';X.shadowBlur=18;X.shadowOffsetY=4;
+    X.fillStyle=r.hl?GOLD:WHITE;
+    if(r.hl&&st!=='n'){X.shadowColor='rgba(245,198,107,0.55)';X.shadowBlur=40;X.shadowOffsetY=0}
+    X.fillText(part,x,y);X.restore();
+    x+=X.measureText(r.t).width;lastX=x-X.measureText(r.t).width+X.measureText(part).width;}
+  return {x:lastX,done:shown>=L.n};
+}
+function render(t){
+  X.clearRect(0,0,W,H);
+  // gradients
+  let g=X.createLinearGradient(0,H*0.45,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(0.45,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0.88)');
+  X.fillStyle=g;X.fillRect(0,H*0.45,W,H*0.55);
+  g=X.createLinearGradient(0,0,0,360);g.addColorStop(0,'rgba(0,0,0,0.6)');g.addColorStop(1,'rgba(0,0,0,0)');X.fillStyle=g;X.fillRect(0,0,W,360);
+  // header (typed)
+  const hdr='SHAH RUKH KHAN',sub='ON SUCCESS & SACRIFICE';
+  X.save();X.font='46px Elite';X.textAlign='center';X.fillStyle=GOLD;X.shadowColor='rgba(0,0,0,.8)';X.shadowBlur=10;
+  X.letterSpacing='10px';
+  const hn=Math.floor(cl(lin(t,0.15,0.9))*hdr.length);X.fillText(hdr.slice(0,hn),W/2+5,175);
+  X.font='28px Elite';X.fillStyle='rgba(255,248,236,0.8)';X.letterSpacing='6px';
+  const sn=Math.floor(cl(lin(t,0.9,1.7))*sub.length);X.fillText(sub.slice(0,sn),W/2+3,228);
+  X.restore();
+  const lw=420*eOut(lin(t,0.2,1.2));X.fillStyle=GOLD;X.globalAlpha=0.8;X.fillRect(W/2-lw/2,255,lw,2);X.globalAlpha=1;
+  // progress bar
+  X.fillStyle='rgba(255,255,255,0.18)';X.fillRect(0,H-10,W,10);X.fillStyle=GOLD;X.fillRect(0,H-10,W*cl(t/END),10);
+  // active card
+  const ci=CARDS.findIndex(c=>t>=c[0]&&t<c[1]+0.25);if(ci<0)return;
+  const c=CARDS[ci],st=c[2];const out=lin(t,c[1],c[1]+0.22);const alpha=1-out;
+  const cl_=lines.filter(L=>L.ci===ci);
+  let px=st==='h'?118:(st==='s'?62:76);
+  X.font=fontFor(st,px);const mw=Math.max(...cl_.map(L=>X.measureText(L.runs.map(r=>r.t).join('')).width));
+  if(mw>940)px=Math.floor(px*940/mw);
+  const lh=px*1.42,blockH=lh*(cl_.length-1);
+  let y0=(st==='h'?980:1420)-blockH/2-out*30;
+  // hero flash & bar
+  if(st==='h'){const f=1-lin(t,c[0],c[0]+0.35);X.fillStyle=`rgba(255,240,210,${0.35*f})`;X.fillRect(0,0,W,H);
+    X.fillStyle=`rgba(0,0,0,${0.55*(1-out)})`;X.fillRect(0,0,W,H);}
+  // left accent bar for normal cards
+  if(st==='n'){const a=eOut(lin(t,c[0],c[0]+0.3))*(1-out);X.fillStyle=GOLD;X.globalAlpha=a*0.9;
+    X.fillRect(W/2-40,y0-px*1.25,80*a,4);X.globalAlpha=1;}
+  let cur=null;
+  cl_.forEach((L,i)=>{const r=draw(L,t,st,px,y0+i*lh,alpha);if(r&&t>=L.a)cur={x:r.x,y:y0+i*lh,done:r.done,L}});
+  if(cur&&alpha>0.5){const blink=(!cur.done||t<cur.L.b+0.05)?1:(Math.floor(t*2.4)%2?0:1);
+    if(blink){X.fillStyle=GOLD;X.globalAlpha=alpha;X.fillRect(cur.x+8,cur.y-px*0.72,Math.max(4,px*0.07),px*0.86);X.globalAlpha=1}}
+  // signature at the end
+  if(t>136.6){const a=eOut(lin(t,136.6,137.0));X.save();X.globalAlpha=a;X.font='40px Elite';X.textAlign='center';X.fillStyle=GOLD;X.letterSpacing='6px';
+    X.fillText('— SHAH RUKH KHAN',W/2,1500);X.restore();}
+}
+window.ready=document.fonts.load('76px Tiro').then(()=>document.fonts.load('40px Elite')).then(()=>document.fonts.load('120px Rozha')).then(()=>document.fonts.ready);
+</script></body></html>
