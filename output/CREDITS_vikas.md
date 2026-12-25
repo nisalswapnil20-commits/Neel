@@ -119,3 +119,9 @@
 - Photos: user-supplied q1, q2, q3, q6
 - B-roll (Mixkit Free License): 4661, 47442, 608, 25586, 4664, 26532
 - Music: Mixkit "Piano Reflections" (Free License)
+
+## Twenty-fourth short — "अपनी किस्मत ख़ुद लिखो" (VD_157)
+- Voice: user-supplied clip VD_157.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1, q2, q3, q6
+- B-roll (Mixkit Free License): 4132, 23450, 50109, 41045, 722
+- Music: Mixkit "Dreaming Big" (Free License)
