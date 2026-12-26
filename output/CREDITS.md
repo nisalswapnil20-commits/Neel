@@ -209,3 +209,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 - Photos: photos supplied by the channel owner (no extra web images used).
 - Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_t_shaped_knowledge_reel/music.py`).
 - Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
+
+## Raj_Shamani_Where_Do_I_Need_To_Reach_Reel_9x16.mp4
+- Voice: audio supplied by the channel owner (RS_162, Raj Shamani podcast clip).
+- Photos: photos supplied by the channel owner (no extra web images used).
+- Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_where_do_i_need_to_reach_reel/music.py`).
+- Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
