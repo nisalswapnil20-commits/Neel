@@ -125,3 +125,10 @@
 - Photos: user-supplied q1, q2, q3, q6
 - B-roll (Mixkit Free License): 4132, 23450, 50109, 41045, 722
 - Music: Mixkit "Dreaming Big" (Free License)
+
+## Twenty-fifth short — "यशोधरा: लेट गो की मिसाल" (VD_164)
+- Voice: user-supplied clip VD_164.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1–q6
+- B-roll (Mixkit Free License): 46513, 30251, 4132, 45977, 17426, 4661, 45730, 21791, 608, 47442, 18312, 25586, 50109, 6734, 6890, 26532, 41397, 22961, 17221, 42237, 4643
+- Music: Mixkit "Miss You" (Free License)
+- Quoted verse: Maithili Sharan Gupt, "Yashodhara" (public domain)

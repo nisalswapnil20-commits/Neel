@@ -1,0 +1,349 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Martel;font-weight:400;src:url(fonts/martel400.ttf)}
+@font-face{font-family:Martel;font-weight:800;src:url(fonts/martel800.ttf)}
+@font-face{font-family:Mukta;font-weight:500;src:url(fonts/mukta500.ttf)}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/mukta800.ttf)}
+@font-face{font-family:Rozha;src:url(fonts/rozha.ttf)}
+@font-face{font-family:Elite;src:url(fonts/elite.ttf)}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d');
+const GOLD='#F4C56A',CREAM='#FFF4E2';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lin=(t,a,b)=>cl((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eOut5=x=>1-Math.pow(1-x,5);
+function R(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const END=176.4;
+
+// ---------- scenes (shared with bg.py) ----------
+// [start,end,type,src,fx,fy,zoomFrom,zoomTo]
+const SC=[
+ [0.00,4.40,'p','q1',0.47,0.27,1.00,1.08],
+ [4.40,7.60,'v'],
+ [7.60,11.70,'p','q2',0.45,0.33,1.08,1.00],
+ [11.70,14.50,'v'],
+ [14.50,19.20,'v'],
+ [19.20,22.60,'v'],
+ [22.60,28.10,'p','q3',0.5,0.37,1.00,1.08],
+ [28.10,31.40,'v'],
+ [31.40,36.70,'v'],
+ [36.70,39.20,'v'],
+ [39.20,41.40,'v'],
+ [41.40,46.20,'p','q4',0.66,0.33,1.08,1.00],
+ [46.20,50.40,'v'],
+ [50.40,54.00,'v'],
+ [54.00,56.70,'p','q5',0.42,0.35,1.00,1.08],
+ [56.70,62.50,'v'],
+ [62.50,67.40,'p','q6',0.55,0.38,1.08,1.00],
+ [67.40,70.60,'v'],
+ [70.60,76.10,'v'],
+ [76.10,81.30,'v'],
+ [81.30,85.90,'p','q1',0.47,0.27,1.00,1.08],
+ [85.90,90.90,'v'],
+ [90.90,95.50,'v'],
+ [95.50,101.20,'p','q2',0.45,0.33,1.08,1.00],
+ [101.20,106.40,'v'],
+ [106.40,111.50,'v'],
+ [111.50,117.30,'p','q3',0.5,0.37,1.00,1.08],
+ [117.30,121.70,'v'],
+ [121.70,126.30,'v'],
+ [126.30,131.00,'p','q4',0.66,0.33,1.08,1.00],
+ [131.00,136.80,'v'],
+ [136.80,142.40,'p','q5',0.42,0.35,1.00,1.08],
+ [142.40,148.60,'v'],
+ [148.60,154.10,'p','q6',0.55,0.38,1.08,1.00],
+ [154.10,158.50,'v'],
+ [158.50,162.40,'v'],
+ [162.40,165.00,'v'],
+ [165.00,169.20,'p','q1',0.47,0.27,1.00,1.08],
+ [169.20,174.00,'v'],
+ [174.00,END,'p','q2',0.45,0.33,1.08,1.00]];
+const IMG={};
+const CARD={x:60,y:300,w:960,h:920,r:34};
+
+// ---------- captions ----------
+const KEY=new Set(['दर्द','मजबूरी','बुद्ध','यशोधरा','यशोधरा,','विरक्ति','भरोसा','गर्व','चोरी-चोरी','व्याघात।"','मलाल','लेट','गो','ज्ञान','आत्मसम्मान','"भिक्षाम्','महान','ईगो','अहंकार','विगलित','"Sorry,','बेचैन']);
+const RAW=[
+ 'और@0.82 जब@1.18 बहुत@1.34 दर्द@1.62 हो@1.94 ना…@2.08',
+ 'हमेशा@2.24 दूसरे@3.02 के@3.38 पर्सपेक्टिव@3.54 से@3.94 भी@4.04 सोच@4.14 के@4.30 देखिए…@4.42',
+ 'कि@4.60 उसको@4.78 ऐसा@4.96 क्यों@5.12 करना@5.32 पड़ा?@5.56',
+ 'क्या@5.78 पता@5.90 कोई@6.08 मजबूरी@6.18 हो।@6.44',
+ 'तो@6.68 कभी-कभी@7.06 होती@7.28 है।@7.40',
+ 'मैं@7.62 बुद्ध@8.72 की@8.94 मजबूरी@9.08 सोच@9.32 के…@9.50',
+ 'परेशान@9.66 होता@9.88 हूँ@10.04 कई@10.18 बार।@10.32',
+ 'और@10.50 फिर@11.18 मैं@11.30 सोचता@11.40 हूँ@11.66 कि…@11.72',
+ 'काश…@11.82 यशोधरा@12.82 जैसा@13.14',
+ 'व्यक्तित्व@13.52 सबका@14.06 होता।@14.30',
+ 'बुद्ध@14.60 बचपन@15.48 से@15.82 ही@16.04 थोड़े@16.16 से@16.36',
+ 'विरागी@16.60 किस्म@16.88 के@17.08 व्यक्ति@17.22 थे।@17.40',
+ 'उनकी@17.56 कुंडली@17.74 देख@18.04 के…@18.16',
+ 'एक@18.26 ज्योतिषी@18.36 ने@18.62 बताया@18.74 भी@18.98 था।@19.08',
+ 'माता-पिता@19.22 बहुत@19.92 परेशान@20.08 थे।@20.36',
+ 'शुद्धोधन@20.52 उनके@20.88 पिता@21.14 का@21.24 नाम@21.38 था।@21.54',
+ 'माता-पिता@22.66 ने@23.14 बहुत@23.28 कोशिश@23.58 की@23.88',
+ 'कि@24.06 इस@24.18 बच्चे@24.30 का@24.48 मन@24.62 विरक्त@24.80 न@25.26 हो।@25.44',
+ 'अच्छा@25.64 महल@26.10 बनवाया,@26.34 सारी@26.62 सुविधाएँ@27.00 दीं।@27.42',
+ 'जैसे@28.18 बुद्ध@28.68 थोड़े@28.96 से@29.30',
+ 'किशोरावस्था@29.46 में@29.98 आए,@30.20',
+ 'उस@30.34 समय@31.44 की@31.68 दुनिया@31.86 की@32.08 सबसे@32.18',
+ 'ख़ूबसूरत@32.44 महिला@32.94 से…@33.20 लड़की@33.38 से…@33.60',
+ 'यशोधरा@33.82 से@34.32 उनकी@34.58 शादी@34.80 करवाई।@35.04',
+ 'शादी@35.36 हुई,@36.58',
+ 'तो@36.82 बुद्ध@37.52 ठीक@37.98 थे,@38.12 रमे@38.32 रहे@38.60 उस@38.74 जीवन@38.86 में।@39.04',
+ 'बेटा@39.28 हुआ@40.44 उनका…@40.66 राहुल।@40.90',
+ 'अब@41.46 बुद्ध@42.12 की@42.32 विरक्ति@42.50 का@42.76 भाव@42.92',
+ 'बढ़ता@43.06 जा@43.30 रहा@43.46 था।@43.58',
+ 'और@43.78 एक@44.80 दिन@44.98 बुद्ध@45.10 ने@45.34 तय@45.54 किया…@45.90',
+ 'और@46.26 वो@46.92 आधी@47.08 रात@47.24 को@47.46',
+ 'पत्नी@47.72 और@48.24 बेटे@48.40 को@48.56 सोता@48.72 हुआ@48.96 छोड़@49.10 के@49.30 चले@49.48 गए।@49.80',
+ 'यशोधरा@50.66 बहुत@50.92 परेशान@51.18 है।@51.48',
+ 'पति@51.62 चला@52.06 गया@52.28 है,@52.46',
+ 'बच्चे@52.58 का@52.86 पिता@52.98 चला@53.12 गया@53.34 है…@53.44',
+ 'मज़ाक@53.48 थोड़े@53.68 है!@53.92',
+ 'राजा@54.04 परेशान@54.42 है@54.84 कि…@54.96',
+ 'उनका@55.08 उत्तराधिकारी@55.26 चला@55.76 गया@55.90 है।@56.02',
+ 'यशोधरा@57.16 इतनी@57.48 परेशान@57.66 है…@58.06',
+ 'बहुत@58.24 लंबे@58.76 समय@59.26 तक@59.48 छंद@59.60 आते@59.78 रहते@60.00 हैं@60.20',
+ 'कि@60.26 वो@60.34 कितनी@60.40 बेचैन@60.62 है,@60.86 कितनी@61.02 परेशान@61.18 है।@61.48',
+ 'लेकिन@62.66 यशोधरा@62.94 की@63.26 सबसे@63.42 बड़ी@63.60 परेशानी@63.76',
+ 'इस@64.10 बात@64.22 से@64.40 नहीं@64.48 है@64.60 कि@64.64 वो@64.68 चले@64.78 गए…@65.00',
+ 'इस@65.24 बात@65.66 से@65.84 है@66.02 कि…@66.10',
+ 'बिना@66.20 बताए@66.36 चले@66.68 गए!@66.84',
+ 'भरोसा@67.62 नहीं@68.48 किया।@68.72',
+ 'और@69.50 वो@69.68 अपनी@69.76 सहेली@69.84 से@70.12 कहती@70.30 है…@70.54',
+ '"सिद्धि@70.74 हेतु@72.10 स्वामी@72.42 गए,@72.78',
+ 'यह@73.02 गौरव@73.40 की@73.76 बात…"@73.96',
+ 'मुझे@74.10 गर्व@74.50 है@74.68 कि@74.78 मेरा@74.90 पति@75.06',
+ 'इतने@75.24 महान@75.36 काम@75.56 के@75.70 लिए@75.88 गया@76.00 है।@76.14',
+ '"पर@76.20 चोरी-चोरी@76.84 गए,@77.50',
+ 'यही@77.74 बड़ा@78.24 व्याघात।"@78.48',
+ '"सखि,@78.92 वे@80.32 मुझसे@80.48 कहकर@80.76 जाते…@81.18',
+ 'कह,@81.56 तो@82.34 क्या@82.54 वो@82.68 मुझको@82.86',
+ 'अपनी@83.16 पथ-बाधा@83.32 ही@83.94 पाते?"@84.04',
+ 'क्या@84.32 मैं@85.06 रास्ता@85.14 रोकती@85.40 हूँ@85.60 उनका?@85.74',
+ 'उसके@85.96 मन@87.30 में@87.48 ये@87.58 मलाल@87.66 है@87.96 कि…@88.10',
+ 'बिना@89.24 बताए@89.44 चले@89.66 गए।@89.84',
+ 'वो@91.10 इस@91.46 भाव@91.66 को@91.82',
+ 'लेट@92.04 गो@92.26 नहीं@92.46 कर@92.66 पा@92.80 रही@92.92 है,@93.08 परेशान@93.98 है।@94.34',
+ 'फिर@95.66 बुद्ध@96.02 को@96.18 ज्ञान@96.34 मिला।@96.52',
+ '6@96.68 साल@97.00 की@97.26 तपस्या@97.36 के@97.62 बाद,@97.74',
+ 'बोधि@98.94 वृक्ष@99.32 के@99.58 नीचे@99.66 ज्ञान@99.74 मिला।@99.98',
+ 'बात@100.22 फैल@100.88 गई।@101.10',
+ 'बुद्ध@101.30 का@101.98 ऐसा@102.14 प्रताप@102.32 था,@102.68',
+ 'कि@102.86 जो@102.94 उनके@103.12 पास@103.32 जाता,@103.44',
+ 'वो@103.82 बुद्ध@104.26 का@104.78 अनुयायी@104.86 हो@105.10 जाता,@105.20',
+ 'वापस@105.42 ही@106.00 नहीं@106.18 आता।@106.24',
+ 'तो@106.58 फिर@108.18 शुद्धोधन@108.32 ने@108.64',
+ 'बुद्ध@108.90 के@109.48 बचपन@109.64 के@109.86 एक@110.06 दोस्त@110.12 को…@110.38',
+ 'ये@110.60 कहा…@111.42 "भैया,@111.66',
+ 'मैं@112.10 जानता@113.02 हूँ@113.34 तुम@113.44 वापस@113.52 नहीं@113.74 आओगे,@113.88',
+ 'पर@114.08 प्रभावित@115.40 होने@115.78 से@116.00 पहले@116.12',
+ 'बोल@116.26 देना@116.42 कि@116.60 पापा@116.72 याद@116.90 कर@117.04 रहे@117.16 थे।"@117.28',
+ 'तो@117.44 उन्हें…@118.06 पिता@118.30 से@118.54 मिलने…@118.70',
+ 'पिता@118.92 से@119.40 मिले,@119.60 सबसे@119.70 मिले,@120.02',
+ 'भरी@120.28 सभा@121.32 में।@121.58',
+ 'लेकिन@121.76 यशोधरा@123.30 नहीं@123.58 है@123.72 मिलने@123.78 के@123.98 लिए।@124.16',
+ 'लेट@124.34 गो@125.50 नहीं@125.68 कर@125.82 पा@125.98 रही@126.10 थी,@126.20',
+ 'उसके@126.38 मन@127.88 में@128.06 दर्द@128.14 था…@128.40',
+ 'छुप@128.66 के@129.20 क्यों@129.54 गया?@129.74 बता@130.32 के@130.72 जाता!@130.88',
+ 'बुद्ध@131.08 ने@132.90 पूछा@133.08 पिता@133.34 से…@133.50',
+ 'कि@133.90 यशोधरा@134.22 कहाँ@134.46 है?@134.66',
+ 'तो@134.76 बोले@135.48 कि@135.66 वो@135.82 कह@136.00 रही@136.54 है…@136.70',
+ '"अगर@136.92 बुद्ध@137.10 मिलना@137.28 चाहेंगे,@137.58',
+ 'तो@137.86 ख़ुद@137.96 मिलने@138.06 आएँगे@138.34 मुझसे।@138.54',
+ 'मैं@138.84 क्यों@139.42 जाऊँ@139.56 भाई?@139.80',
+ 'आत्मसम्मान@140.00 भी@140.98 तो@141.10 कोई@141.16 चीज़@141.22 है!@141.38',
+ 'मैं@141.46 क्यों@141.98 मिलने@142.10 जाऊँ?"@142.30',
+ 'अब@142.46 आपके@143.04 मन@143.20 में…@143.38',
+ 'बुद्ध@143.64 वहाँ@143.82 जाके@143.94 बोलेंगे…@144.08',
+ '"Sorry,@144.36 मैंने@144.62 ग़लत@144.96 किया।@145.12',
+ 'I@145.96 hurt@146.32 you.@146.60',
+ 'I@146.78 really@147.40 feel@147.92 sorry."@148.14',
+ 'बुद्ध@148.90 हैं@149.26 वो…@149.40 बुद्ध@149.52 हैं!@149.78',
+ 'वहाँ@149.94 जाके@150.40 क्या@150.56 बोलते@150.70 हैं?@150.90',
+ '"भिक्षाम्@151.20 देहि…@152.10',
+ 'भिक्षा@152.36 दो।"@153.98',
+ 'और@154.16 यशोधरा@156.56 कितनी@156.98 महान@157.40 महिला@157.80 रही@158.10 होगी…@158.24',
+ 'उसने@158.58 अपने@159.42 बेटे@159.64 का@159.92 हाथ@160.08',
+ 'बाप@160.30 के@160.78 हाथ@160.88 में@160.98 दे@161.10 दिया।@161.18',
+ 'लेट@162.52 गो@162.92 का@163.10 इससे@163.26 महान@163.50 उदाहरण@163.70',
+ 'दुनिया@163.92 के@164.20 इतिहास@164.36 में@164.56 नहीं@164.74 है।@164.86',
+ 'कि@165.00 चलो…@165.64 आख़िर@165.90 तुमने@166.68 आके@166.92',
+ 'झुक@167.22 के@167.86 कुछ@168.06 माँगा@168.18 तो@168.44 सही!@168.58',
+ 'उसकी@169.32 जितनी@169.72 ईगो@170.04 थी,@170.36 अहंकार@170.52 था,@170.84',
+ 'सब@171.04 विगलित@171.36 हो@171.82 गया।@171.96',
+ 'और@172.16 जो@172.88 इतनी@173.06 परेशान@173.12 थी@173.54',
+ 'कि@173.70 मुझसे@173.80 बिना@173.98 बताए@174.14 गया…@174.38',
+ 'उसने@174.48 अपना@174.72 बेटा@174.92 दे@175.30 दिया।@175.42'];
+const seg=new Intl.Segmenter('hi',{granularity:'grapheme'});
+const LINES=RAW.map(s=>{let pend='';return s.split(' ').reduce((a,tok)=>{const i=tok.lastIndexOf('@');
+  if(i<0){pend+=tok+' ';return a} a.push({w:pend+tok.slice(0,i),t:+tok.slice(i+1)});pend='';return a},[])});
+// per word grapheme typing times
+const CLICKS=[];
+LINES.forEach((L,li)=>{L.forEach((w,i)=>{
+  const nx=i+1<L.length?L[i+1].t:(LINES[li+1]?LINES[li+1][0].t:w.t+0.6);
+  w.g=[...seg.segment(w.w)].map(s=>s.segment);
+  const dur=Math.min(nx-w.t,0.06*w.g.length+0.08,0.45);
+  w.gt=w.g.map((_,k)=>w.t+dur*k/w.g.length);
+  w.gt.forEach((tt,k)=>{if(w.g[k].trim()&&k%1===0)CLICKS.push(+tt.toFixed(3))});
+  w.key=KEY.has(w.w)||KEY.has(w.w.replace(/[,।—…]/g,''));
+})});
+const LS=LINES.map((L,i)=>({a:L[0].t,b:LINES[i+1]?LINES[i+1][0].t:END}));
+
+// layout lines into rows (wrap at maxW)
+const PANEL={x:60,y:1300,w:960,h:400};
+const FS=70, FONT=`800 ${FS}px Martel`, LH=FS*1.55, MAXW=PANEL.w-120;
+function layout(L){
+  X.font=FONT; const sp=X.measureText(' ').width; let rows=[[]],rw=[0];
+  for(const w of L){w.wd=X.measureText(w.w).width;
+    const r=rows.length-1; if(rw[r]>0&&rw[r]+sp+w.wd>MAXW){rows.push([]);rw.push(0)}
+    const rr=rows.length-1; w.x=rw[rr]?rw[rr]+sp:0; rw[rr]=w.x+w.wd; rows[rr].push(w); w.row=rr;}
+  L.rows=rows; L.rw=rw;
+}
+
+// ---------- helpers ----------
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
+const dust=[...Array(55)].map((_,i)=>({x:R(i)*W,y:R(i+99)*H,r:0.8+R(i+7)*2.4,vx:(R(i+3)-0.5)*12,vy:-5-R(i+5)*18,ph:R(i+11)*6}));
+function drawDust(t){X.save();X.globalCompositeOperation='lighter';
+  for(const d of dust){const x=((d.x+d.vx*t)%W+W)%W,y=((d.y+d.vy*t)%H+H)%H,a=0.14+0.14*Math.sin(t*2+d.ph);
+    const g=X.createRadialGradient(x,y,0,x,y,d.r*4);g.addColorStop(0,`rgba(255,228,185,${a})`);g.addColorStop(1,'rgba(255,228,185,0)');
+    X.fillStyle=g;X.beginPath();X.arc(x,y,d.r*4,0,7);X.fill()}X.restore()}
+
+function drawCard(s,t){
+  const [a,b,,src,fx,fy,z0,z1]=s, im=IMG[src], k=t-a;
+  const pin=eOut5(lin(k,0,0.55)), pout=lin(t,b-0.12,b);
+  const sc=(1.08-0.08*pin)*(1-0.03*pout), al=lin(k,0,0.18);
+  const {x,y,w,h,r}=CARD; const cx=x+w/2, cy=y+h/2;
+  X.save(); X.globalAlpha=al; X.translate(cx,cy+(1-pin)*40); X.scale(sc,sc); X.translate(-cx,-cy);
+  // shadow + glow
+  X.save();X.shadowColor='rgba(0,0,0,0.75)';X.shadowBlur=60;X.shadowOffsetY=24;rr(x,y,w,h,r);X.fillStyle='#000';X.fill();X.restore();
+  X.save(); rr(x,y,w,h,r); X.clip();
+  const z=z0+(z1-z0)*lin(t,a,b);
+  const base=Math.max(w/im.width,h/im.height)*z, iw=im.width*base, ih=im.height*base;
+  let ix=cx-iw*fx, iy=cy-ih*fy; ix=Math.min(x,Math.max(x+w-iw,ix)); iy=Math.min(y,Math.max(y+h-ih,iy));
+  X.imageSmoothingQuality='high'; X.drawImage(im,ix,iy,iw,ih);
+  // inner grade: bottom fade + warm top
+  let g=X.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0.25)');g.addColorStop(0.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.55)');
+  X.fillStyle=g;X.fillRect(x,y,w,h);
+  // sheen sweep on entry
+  const sp=lin(k,0.1,0.9); if(sp>0&&sp<1){X.globalCompositeOperation='lighter';const sx=x-300+(w+600)*eOut(sp);
+    const sg=X.createLinearGradient(sx-160,y,sx+160,y+h*0.25);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(0.5,'rgba(255,240,210,0.22)');sg.addColorStop(1,'rgba(255,255,255,0)');
+    X.fillStyle=sg;X.fillRect(x,y,w,h);X.globalCompositeOperation='source-over'}
+  X.restore();
+  // gold hairline border + corner ticks
+  rr(x,y,w,h,r);X.strokeStyle='rgba(244,197,106,0.75)';X.lineWidth=3;X.stroke();
+  X.restore();
+}
+
+function frameCorners(t,a){ // viewfinder corners for video scenes
+  const k=eOut5(lin(t-a,0,0.5)), m=60+(1-k)*30, L=70;
+  X.save();X.strokeStyle=`rgba(255,244,226,${0.7*k})`;X.lineWidth=4;X.lineCap='round';
+  const y0=300,y1=1220,x0=m,x1=W-m;
+  X.beginPath();
+  X.moveTo(x0,y0+L);X.lineTo(x0,y0);X.lineTo(x0+L,y0);
+  X.moveTo(x1-L,y0);X.lineTo(x1,y0);X.lineTo(x1,y0+L);
+  X.moveTo(x0,y1-L);X.lineTo(x0,y1);X.lineTo(x0+L,y1);
+  X.moveTo(x1-L,y1);X.lineTo(x1,y1);X.lineTo(x1,y1-L);X.stroke();
+  // REC dot
+  if(Math.floor(t*1.6)%2===0){X.fillStyle='rgba(235,64,52,0.95)';X.beginPath();X.arc(x0+40,y0+48,11,0,7);X.fill()}
+  X.font='34px Elite';X.fillStyle='rgba(255,244,226,0.85)';X.textBaseline='middle';X.fillText('REC',x0+62,y0+50);
+  X.restore();
+}
+
+function header(t){
+  const k=eOut5(lin(t,0.1,0.9));
+  X.save();X.globalAlpha=k;X.textAlign='center';X.textBaseline='alphabetic';
+  X.shadowColor='rgba(0,0,0,0.8)';X.shadowBlur=20;
+  X.font='86px Rozha';X.fillStyle='#FFFFFF';X.fillText('यशोधरा: लेट गो की मिसाल',540,175+(1-k)*-30);
+  X.font='800 50px Mukta';X.fillStyle=GOLD;X.fillText('जब बुद्ध बिना बताए चले गए…',540,250);
+  X.shadowBlur=0;
+  const L=170*k;X.strokeStyle='rgba(244,197,106,0.8)';X.lineWidth=2;
+  X.font='800 50px Mukta';const hw=X.measureText('जब बुद्ध बिना बताए चले गए…').width/2+18;const L2=Math.min(L,520-hw);X.beginPath();X.moveTo(540-hw-L2,232);X.lineTo(540-hw,232);X.moveTo(540+hw,232);X.lineTo(540+hw+L2,232);X.stroke();
+  X.restore();
+}
+
+function nameTag(t){ // typed lower-third over first card + reprise
+  for(const [a,b] of [[0.5,4.1],[174.0,176.2]]){
+    if(t<a||t>b+0.3) continue;
+    const s1='Dr. Vikas Divyakirti', s2='Educator · Drishti IAS';
+    const n1=Math.floor(cl((t-a)/0.9)*s1.length), n2=Math.floor(cl((t-a-0.9)/0.8)*s2.length);
+    const o=1-lin(t,b,b+0.3), bx=CARD.x+40, by=CARD.y+CARD.h-170;
+    X.save();X.globalAlpha=o;
+    const pw=eOut5(lin(t,a,a+0.4))*560;
+    X.fillStyle='rgba(12,10,8,0.78)';rr(bx,by,pw,124,16);X.fill();
+    X.fillStyle=GOLD;X.fillRect(bx,by,8,124*eOut5(lin(t,a,a+0.4)));
+    X.textBaseline='middle';X.font='46px Elite';X.fillStyle=CREAM;X.fillText(s1.slice(0,n1),bx+30,by+44);
+    X.font='30px Elite';X.fillStyle=GOLD;X.fillText(s2.slice(0,n2),bx+30,by+94);
+    if(Math.floor(t*3)%2===0){X.font='46px Elite';const cw=X.measureText(s1.slice(0,n1)).width;X.fillStyle=GOLD;X.fillRect(bx+34+cw,by+24,4,40)}
+    X.restore();
+  }
+}
+
+function caption(t){
+  const li=LS.findIndex(l=>t>=l.a-0.001&&t<l.b); if(li<0) return;
+  const L=LINES[li], {a,b}=LS[li]; if(!L.rows) layout(L);
+  const nrows=L.rows.length, boxH=nrows*LH+110;
+  const P={x:PANEL.x,y:PANEL.y,w:PANEL.w,h:boxH};
+  // panel
+  const pin=eOut5(lin(t,a,a+0.18));
+  X.save();
+  X.shadowColor='rgba(0,0,0,0.6)';X.shadowBlur=40;
+  X.fillStyle='rgba(14,12,10,0.80)';rr(P.x,P.y,P.w,P.h,26);X.fill();X.shadowBlur=0;
+  X.strokeStyle='rgba(244,197,106,0.35)';X.lineWidth=2;rr(P.x,P.y,P.w,P.h,26);X.stroke();
+  // paper-tape label
+  X.font='28px Elite';X.fillStyle=GOLD;X.textBaseline='middle';
+  X.fillText('— DR. VIKAS DIVYAKIRTI',P.x+44,P.y+40);
+  X.fillStyle='rgba(255,244,226,0.35)';X.textAlign='right';X.fillText(String(li+1).padStart(2,'0')+' / '+LINES.length,P.x+P.w-44,P.y+40);X.textAlign='left';
+  // text
+  X.font=FONT;X.textBaseline='alphabetic';
+  let cur=null;
+  for(const w of L){
+    const n=w.gt.filter(g=>t>=g).length; if(n===0) continue;
+    const rw=L.rw[w.row], ox=P.x+(P.w-rw)/2, oy=P.y+80+LH*(w.row+0.72);
+    const txt=w.g.slice(0,n).join('');
+    const tw=X.measureText(txt).width;
+    if(w.key){
+      X.save();X.shadowColor='rgba(244,170,60,0.75)';X.shadowBlur=26;X.fillStyle=GOLD;X.fillText(txt,ox+w.x,oy);X.restore();
+      const uk=eOut(lin(t,w.gt[w.gt.length-1],w.gt[w.gt.length-1]+0.3));
+      X.fillStyle='rgba(244,197,106,0.85)';X.fillRect(ox+w.x,oy+18,w.wd*uk,4);
+    } else {X.fillStyle=CREAM;X.fillText(txt,ox+w.x,oy);}
+    // strike-on ink pop for newest grapheme
+    cur={x:ox+w.x+tw,y:oy};
+  }
+  if(cur && (Math.floor(t*3.2)%2===0 || t-a<0.6)){X.fillStyle=GOLD;X.fillRect(cur.x+8,cur.y-FS*0.85,6,FS*1.0)}
+  X.restore();
+}
+
+function render(t){
+  X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);X.globalAlpha=1;X.filter='none';
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];
+  // global legibility gradient
+  let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,0.78)');g.addColorStop(0.17,'rgba(0,0,0,0.12)');
+  g.addColorStop(0.6,'rgba(0,0,0,0.05)');g.addColorStop(0.7,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0.9)');
+  X.fillStyle=g;X.fillRect(0,0,W,H);
+  drawDust(t);
+  if(s[2]==='p') drawCard(s,t); else frameCorners(t,s[0]);
+  header(t); nameTag(t); caption(t);
+  // cut flash
+  for(const c of SC){const k=t-c[0]; if(c[0]===0||k<0||k>0.2) continue;
+    X.save();X.globalCompositeOperation='lighter';X.fillStyle=`rgba(255,236,205,${0.42*(1-k/0.2)})`;X.fillRect(0,0,W,H);X.restore()}
+  // light leak
+  {const p=(t*0.11)%1;X.save();X.globalCompositeOperation='lighter';const lx=-400+p*1900,lg=X.createRadialGradient(lx,420,0,lx,420,760);
+   lg.addColorStop(0,'rgba(255,140,60,0.10)');lg.addColorStop(1,'rgba(255,140,60,0)');X.fillStyle=lg;X.fillRect(0,0,W,H);X.restore()}
+  // subscribe pill
+  if(t>END-3.2){const k=eOut5(lin(t,END-3.2,END-2.7)),o=1-lin(t,END-0.5,END);
+    X.save();X.globalAlpha=k*o;X.translate(540,1795);X.scale(0.6+0.4*k,0.6+0.4*k);
+    X.fillStyle='#E0322C';rr(-200,-44,400,88,44);X.fill();X.fillStyle='#fff';X.font='800 44px Mukta';X.textAlign='center';X.textBaseline='middle';X.fillText('▶  SUBSCRIBE',0,4);X.restore()}
+  // progress bar
+  X.fillStyle='rgba(255,255,255,0.18)';X.fillRect(0,H-10,W,10);X.fillStyle=GOLD;X.fillRect(0,H-10,W*cl(t/96.6),10);
+  // fades
+  if(t<0.3){X.fillStyle=`rgba(0,0,0,${1-t/0.3})`;X.fillRect(0,0,W,H)}
+  if(t>END-0.5){X.fillStyle=`rgba(0,0,0,${lin(t,END-0.5,END)})`;X.fillRect(0,0,W,H)}
+}
+window.render=render; window.CLICKS=CLICKS; window.SC=SC; window.LINES=LINES.map(L=>L.map(w=>w.w).join(' '));
+window.ready=Promise.all([...new Set(SC.filter(s=>s[2]==='p').map(s=>s[3]))].map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.src=n+'_hi.jpg'})))
+ .then(()=>Promise.all(['800 70px Martel','86px Rozha','800 50px Mukta','46px Elite'].map(f=>document.fonts.load(f,'अ a')))).then(()=>true);
+</script></body></html>
