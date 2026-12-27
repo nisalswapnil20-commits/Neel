@@ -132,3 +132,9 @@
 - B-roll (Mixkit Free License): 46513, 30251, 4132, 45977, 17426, 4661, 45730, 21791, 608, 47442, 18312, 25586, 50109, 6734, 6890, 26532, 41397, 22961, 17221, 42237, 4643
 - Music: Mixkit "Miss You" (Free License)
 - Quoted verse: Maithili Sharan Gupt, "Yashodhara" (public domain)
+
+## Twenty-sixth short — "बच्चा महँगा फ़ोन माँगे तो?" (VD_168)
+- Voice: user-supplied clip VD_168.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1–q6
+- B-roll (Mixkit Free License): 36523, 4915, 46513, 45977, 47016, 14956, 41638, 32833, 21791
+- Music: Mixkit "Piano Reflections" (Free License)
