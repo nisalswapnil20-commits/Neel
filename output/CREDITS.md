@@ -24,3 +24,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 
 ## KhanSir_Bill_Short.mp4 — B-roll (Pexels, free license)
 - RDNE Stock project — https://www.pexels.com/video/a-businessman-posing-while-looking-at-the-camera-8124070/
+
+## KhanSir_Izzat_Jawab_Short.mp4 — B-roll (Pexels, free license)
+- Tima Miroshnichenko — https://www.pexels.com/video/an-exhausted-man-at-work-6913257/
+- MART PRODUCTION — https://www.pexels.com/video/man-sitting-alone-in-a-room-and-feeling-anxious-8458634/
+- RDNE Stock project — https://www.pexels.com/video/a-businessman-posing-while-looking-at-the-camera-8124070/
+- Talha Kuğu — https://www.pexels.com/video/man-meditating-on-mountain-top-at-sunrise-41645067/
