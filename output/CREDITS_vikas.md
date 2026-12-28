@@ -138,3 +138,9 @@
 - Photos: user-supplied q1–q6
 - B-roll (Mixkit Free License): 36523, 4915, 46513, 45977, 47016, 14956, 41638, 32833, 21791
 - Music: Mixkit "Piano Reflections" (Free License)
+
+## Twenty-seventh short — "नसीब या मेहनत?" (VD_174)
+- Voice: user-supplied clip VD_174.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1, q2, q3, q5, q6
+- B-roll (Mixkit Free License): 26532, 46513, 47442, 4132, 6890, 608, 23450, 41045, 722
+- Music: Mixkit "Dreaming Big" (Free License)
