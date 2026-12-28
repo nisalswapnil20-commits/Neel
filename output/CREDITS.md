@@ -221,3 +221,9 @@ All typography, particles, ripples, and light effects are generated in code (`so
 - Photos: photos supplied by the channel owner (no extra web images used).
 - Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_one_minute_rule_reel/music.py`).
 - Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
+
+## Raj_Shamani_Uncomfortable_Truth_Reel_9x16.mp4
+- Voice: audio supplied by the channel owner (RS_175, Raj Shamani podcast clip).
+- Photos: photos supplied by the channel owner (no extra web images used).
+- Background music, typing clicks and impact sounds: generated in code (`source/raj_shamani_uncomfortable_truth_reel/music.py`).
+- Fonts (SIL OFL): Tiro Devanagari Hindi, Hind, Anton, Courier Prime.
