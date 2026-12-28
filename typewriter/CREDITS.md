@@ -86,3 +86,6 @@ Mixkit (Mixkit Free License): 28897, 52079, 606, 52112, 609, 40891, 4420, 16116.
 
 ## AK172 (9 Table / Social Media)
 Mixkit (Mixkit Free License): 4616, 50114, 22056, 24214, 14669, 4915. Music synthesized. Photos supplied by user.
+
+## AK178 (Mehnat Ki Kamai / Paisa Khuda)
+Mixkit (Mixkit Free License): 31372, 47218, 47416, 38406, 47011, 2862. Music synthesized. Photos supplied by user.
