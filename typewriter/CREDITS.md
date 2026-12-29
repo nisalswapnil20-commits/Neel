@@ -89,3 +89,6 @@ Mixkit (Mixkit Free License): 4616, 50114, 22056, 24214, 14669, 4915. Music synt
 
 ## AK178 (Mehnat Ki Kamai / Paisa Khuda)
 Mixkit (Mixkit Free License): 31372, 47218, 47416, 38406, 47011, 2862. Music synthesized. Photos supplied by user.
+
+## AK184 (No Party / Sunrise)
+Mixkit (Mixkit Free License): 48636, 14105, 48731, 28883, 21168, 46762. Music synthesized. Photos supplied by user.
