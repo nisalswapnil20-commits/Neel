@@ -144,3 +144,9 @@
 - Photos: user-supplied q1, q2, q3, q5, q6
 - B-roll (Mixkit Free License): 26532, 46513, 47442, 4132, 6890, 608, 23450, 41045, 722
 - Music: Mixkit "Dreaming Big" (Free License)
+
+## Twenty-eighth short — "मिच्छामि दुक्कड़म" (VD_181)
+- Voice: user-supplied clip VD_181.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1–q6
+- B-roll (Mixkit Free License): 23046, 46513, 8739, 47442, 25586, 36523, 26532, 4915, 43270, 41638, 45977, 42237, 21595, 17426, 4643, 4661, 4664, 18312, 41397, 6734
+- Music: Mixkit "Piano Reflections" (Free License)

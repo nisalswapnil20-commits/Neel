@@ -1,0 +1,291 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Martel;font-weight:400;src:url(fonts/martel400.ttf)}
+@font-face{font-family:Martel;font-weight:800;src:url(fonts/martel800.ttf)}
+@font-face{font-family:Mukta;font-weight:500;src:url(fonts/mukta500.ttf)}
+@font-face{font-family:Mukta;font-weight:800;src:url(fonts/mukta800.ttf)}
+@font-face{font-family:Rozha;src:url(fonts/rozha.ttf)}
+@font-face{font-family:Elite;src:url(fonts/elite.ttf)}
+html,body{margin:0;background:transparent}canvas{display:block}
+</style></head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,C=document.getElementById('c'),X=C.getContext('2d');
+const GOLD='#F4C56A',CREAM='#FFF4E2';
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lin=(t,a,b)=>cl((t-a)/(b-a));
+const eOut=x=>1-Math.pow(1-x,3), eOut5=x=>1-Math.pow(1-x,5);
+function R(s){let x=Math.sin(s*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+const END=132.9;
+
+// ---------- scenes (shared with bg.py) ----------
+// [start,end,type,src,fx,fy,zoomFrom,zoomTo]
+const SC=[
+ [0.00,3.50,'p','q1',0.47,0.27,1.00,1.08],
+ [3.50,7.50,'v'],
+ [7.50,11.00,'v'],
+ [11.00,15.70,'p','q2',0.45,0.33,1.08,1.00],
+ [15.70,21.50,'v'],
+ [21.50,24.90,'v'],
+ [24.90,29.00,'v'],
+ [29.00,33.40,'p','q3',0.5,0.37,1.00,1.08],
+ [33.40,37.40,'v'],
+ [37.40,43.60,'v'],
+ [43.60,47.90,'p','q4',0.66,0.33,1.08,1.00],
+ [47.90,52.00,'v'],
+ [52.00,56.00,'v'],
+ [56.00,60.00,'v'],
+ [60.00,66.40,'p','q5',0.42,0.35,1.00,1.08],
+ [66.40,70.50,'v'],
+ [70.50,76.00,'v'],
+ [76.00,83.60,'v'],
+ [83.60,90.20,'v'],
+ [90.20,97.00,'v'],
+ [97.00,99.60,'p','q6',0.55,0.38,1.08,1.00],
+ [99.60,104.00,'v'],
+ [104.00,106.40,'v'],
+ [106.40,110.50,'v'],
+ [110.50,115.90,'v'],
+ [115.90,120.60,'v'],
+ [120.60,123.20,'v'],
+ [123.20,126.00,'p','q1',0.47,0.27,1.00,1.08],
+ [126.00,129.60,'v'],
+ [129.60,END,'p','q3',0.5,0.37,1.08,1.00]];
+const IMG={};
+const CARD={x:60,y:300,w:960,h:920,r:34};
+
+// ---------- captions ----------
+const KEY=new Set(['बुरा','ग़लत','नाराज़','माफ़ी','आत्मसम्मान','गुरूर','मिच्छामि','दुक्कड़म','माफ़','त्योहार','विनम्र','हंबल','झगड़ा','धर्मों','देशों','पाकिस्तान','रिश्तों']);
+const RAW=[
+ 'हम@0.00 सब@0.50 इतने@0.92 व्यस्त@1.18 हैं@1.48 कि…@1.70',
+ 'हम@2.00 जिनसे@2.26 जुड़े@3.02 हैं,@3.26 जो@3.54 नज़दीकी@4.04 लोग@4.48 हैं,@4.70',
+ 'दोस्त@4.80 हैं,@5.18 रिश्तेदार@5.34 हैं…@5.78',
+ 'हमें@6.06 पता@7.54 भी@7.84 नहीं@7.92 चलता@8.02',
+ 'कब@8.30 हमारे@8.56 मुँह@8.82 से@9.00 कुछ@9.16 ऐसा@9.30 निकलता@9.52 है@9.90',
+ 'कि@10.04 उनको@10.16 बुरा@10.28 लग@10.54 जाता@10.66 है।@10.88',
+ 'ये@11.06 भी@12.54 हो@12.64 सकता@12.70 है@12.94 कि@13.04 हमारी@13.10 नीयत@13.32 ठीक@13.56 रही@13.92 हो,@14.10',
+ 'हमने@14.24 सोच-समझ@14.96 के@15.38 नहीं@15.54 बोला@15.78 हो…@16.04',
+ 'पर@16.24 किसी@17.22 ख़ास@17.46 कॉन्टेक्स्ट@17.84 में,@18.66',
+ 'किसी@18.94 ख़ास@19.14 व्यक्ति@19.48 ने@19.76',
+ 'मेरी@19.94 किस@20.08 बात@20.34 को@20.52 किस@20.70 रूप@20.88 में@21.08 लिया,@21.26',
+ 'ये@21.54 तो@22.14 मुझे@22.24 नहीं@22.40 पता।@22.54',
+ 'कई@22.84 बार@24.16 ऐसा@24.34 होता@24.52 है@24.78 कि…@24.92',
+ 'मैंने@25.06 अपनी@25.28 ओर@25.50 से@25.56 कुछ@25.70 ग़लत@25.82 नहीं@26.08 किया,@26.26',
+ 'पर@26.48 सामने@26.58 वाला@26.94 मुझसे@27.06 नाराज़@27.28 है।@27.64',
+ 'मुझे@27.84 पता@28.24 भी@28.36 नहीं@28.48 है।@28.70',
+ 'पता@31.54 हो@32.34 तो@32.44 मैं@32.56 उससे@32.64 माफ़ी@32.80 माँग@32.96 लूँ।@33.24',
+ 'मुझे@33.52 पता@34.26 ही@34.54 नहीं@34.62 है।@34.76',
+ 'वो@35.30 कहेगा@35.94 भी@36.32 नहीं…@36.44',
+ 'उसका@36.64 भी@36.98 ग़ुरूर@37.14 है,@37.46 सम्मान@37.62 है,@37.98 आत्मसम्मान@38.16 है।@38.70',
+ 'कैसे@38.86 कहे?@39.08',
+ 'कैसे@39.36 ख़ुद@40.58 याद@40.90 दिलाए@41.14 कि…@41.34',
+ '"तुमने@41.48 एक@41.70 बार@41.76 ऐसा@41.84 कह@42.02 दिया@42.20 था,@42.40 तो@42.58 मैं@42.70 नाराज़@42.78 हूँ।"@43.02',
+ 'तो@43.22 जब@43.66 मैंने@43.80 सुना@43.96 कि…@44.32',
+ 'मेरे@44.60 बहुत@45.34 सारे@45.68 दोस्त@45.84 जैन@46.10 परिवारों@46.30 से@46.72 आते@46.80 हैं।@46.90',
+ 'उनमें@47.72 से@47.90 एक@48.08 ने…@48.18 सालों@48.40 पहले,@48.68',
+ 'जो@48.92 मुझे@49.04 पहली@49.16 बार@49.48 व्हाट्सएप@49.68 पर@50.10 भेजा…@50.28',
+ '"मिच्छामि@50.48 दुक्कड़म।"@51.50',
+ 'तो@52.18 मुझे@53.70 लगा@53.90 पता@54.10 नहीं@54.32 क्या…@54.46',
+ 'स्पेलिंग@54.58 मिस्टेक@54.92 तो@55.22 नहीं@55.30 है?@55.42',
+ 'क्या@55.48 लिखा@55.66 है?@55.86',
+ 'और@56.06 उसके@57.18 आगे@57.40 लिखा@57.54 उसने@57.82 कि…@58.28',
+ '"यदि@58.90 पिछले@59.10 एक@59.46 साल@59.60 में@59.78 मुझसे@59.96 कोई@60.26 भूल@60.48 हुई@61.10 थोड़ी@61.32 भी,@61.90',
+ 'तो@62.10 मैं@62.30 उसके@62.40 लिए@62.60 माफ़ी@62.66 चाहता@62.80 हूँ।"@63.18',
+ 'कि@63.36 मुझे,@64.56 क्या@64.70 हो@65.20 गया@65.28 इसको?@65.42',
+ 'सब@66.44 तो@66.84 ठीक@66.94 ही@67.12 था!@67.26',
+ 'तो@67.40 क्योंकि@68.84 अपना@69.06 अच्छा@69.22 दोस्त@69.44 है,@69.72',
+ 'मैंने@69.82 कहा,@70.00 "जाओ,@70.12 माफ़@70.54 किया,@70.72 कोई@71.06 बात@73.10 नहीं।"@73.30',
+ 'फिर@73.52 मैंने@74.18 उससे@74.32 पूछा,@74.50 "मामला@75.34 क्या@75.64 है?"@75.88',
+ 'तब@76.02 उसने@76.72 बताया।@76.90',
+ 'मैंने@77.32 जैन@78.54 फ़िलॉसफ़ी@78.66 पढ़ी@79.02 थी,@79.28',
+ 'पर@79.48 ये@79.66 संयोग@79.84 से@80.20 फ़िलॉसफ़ी@80.28 के@80.68 हिस्से@80.84 में@81.08 नहीं@81.30 था,@81.68',
+ 'पर्व@81.76 के@82.24 दायरे@82.38 में@82.56 नहीं@82.68 था।@82.78',
+ 'तो@83.72 जब@84.20 मैंने@84.68 सुना@84.84 कि…@85.26',
+ 'साल@85.90 में@86.14 एक@86.34 ऐसा@86.42 दिन@86.62 है,@86.80',
+ 'जब@87.02 आपको@87.24 बिना@87.60 किसी@88.30 वजह@88.72 के@89.06 माफ़ी@89.34 माँग@89.54 लेनी@89.82 है…@90.00',
+ 'कि@90.18 शायद@91.30 तो@91.70 ग़लती@91.80 हुई@92.02 हो,@92.22',
+ 'नहीं@92.42 भी@94.06 हुई,@94.22 तो@94.38 हम@94.52 अज़्यूम@94.64 कर@95.10 लेते@95.32 हैं@95.52 कि@95.56 ग़लती@95.62 हुई@95.82 होगी…@96.00',
+ '"और@96.32 मुझे@97.20 माफ़@97.34 कर@97.54 दो,@97.74 भाई।"@97.84',
+ 'मुझे@99.00 लगा@99.40 कि…@99.68',
+ 'किसी@100.00 समाज@100.20 के@100.60 रिश्तों@100.78 को@101.12 इंटैक्ट@101.40 रखने@102.12 के@102.42 लिए,@102.60',
+ 'बनाए@102.70 रखने@103.50 के@103.76 लिए@103.96',
+ 'ये@104.08 कितना@104.22 सुंदर@104.48 त्योहार@104.80 है!@105.16',
+ 'उस@105.32 चीज़@106.94 की@107.18 माफ़ी…@107.38',
+ 'जो@107.72 शायद@108.84 मुझे@109.06 याद@109.22 भी@109.44 नहीं@109.52 है।@109.80',
+ 'और@110.54 अगर@110.98 सब@111.12 लोग@111.34 इतने@111.56 विनम्र@111.68 हो@112.06 जाएँ,@112.26',
+ 'इतने@112.46 हंबल@112.64 हो@112.88 जाएँ,@113.16',
+ 'तो@113.40 झगड़ा@114.30 किस@114.58 बात@114.72 का@114.88 है@115.02 फिर?@115.12',
+ 'और@115.92 अगर@116.36 यही@116.58 स्थिति@116.86 सारे@117.24 धर्मों@118.28 में@118.68 हो@118.76 जाए,@118.88',
+ 'सारे@118.98 देशों@119.28 में@119.56 हो@119.66 जाए…@119.76',
+ 'तो@120.66 फिर@121.18 क्यों@121.32 झगड़ा@121.48 है?@121.78',
+ 'अगर@123.22 एक@123.66 बार@124.10 पाकिस्तान@124.22 हमसे@124.64 "मिच्छामि@124.94 दुक्कड़म"@125.34 कह@125.60 दे…@125.80',
+ 'तो@130.32 दिक्क़त@130.76 ही@131.20 ख़त्म@131.26 हो@131.50 जाएगी।@131.58'];
+const seg=new Intl.Segmenter('hi',{granularity:'grapheme'});
+const LINES=RAW.map(s=>{let pend='';return s.split(' ').reduce((a,tok)=>{const i=tok.lastIndexOf('@');
+  if(i<0){pend+=tok+' ';return a} a.push({w:pend+tok.slice(0,i),t:+tok.slice(i+1)});pend='';return a},[])});
+// per word grapheme typing times
+const CLICKS=[];
+LINES.forEach((L,li)=>{L.forEach((w,i)=>{
+  const nx=i+1<L.length?L[i+1].t:(LINES[li+1]?LINES[li+1][0].t:w.t+0.6);
+  w.g=[...seg.segment(w.w)].map(s=>s.segment);
+  const dur=Math.min(nx-w.t,0.06*w.g.length+0.08,0.45);
+  w.gt=w.g.map((_,k)=>w.t+dur*k/w.g.length);
+  w.gt.forEach((tt,k)=>{if(w.g[k].trim()&&k%1===0)CLICKS.push(+tt.toFixed(3))});
+  w.key=KEY.has(w.w)||KEY.has(w.w.replace(/[,।—…]/g,''));
+})});
+const LS=LINES.map((L,i)=>({a:L[0].t,b:LINES[i+1]?LINES[i+1][0].t:END}));
+
+// layout lines into rows (wrap at maxW)
+const PANEL={x:60,y:1300,w:960,h:400};
+const FS=70, FONT=`800 ${FS}px Martel`, LH=FS*1.55, MAXW=PANEL.w-120;
+function layout(L){
+  X.font=FONT; const sp=X.measureText(' ').width; let rows=[[]],rw=[0];
+  for(const w of L){w.wd=X.measureText(w.w).width;
+    const r=rows.length-1; if(rw[r]>0&&rw[r]+sp+w.wd>MAXW){rows.push([]);rw.push(0)}
+    const rr=rows.length-1; w.x=rw[rr]?rw[rr]+sp:0; rw[rr]=w.x+w.wd; rows[rr].push(w); w.row=rr;}
+  L.rows=rows; L.rw=rw;
+}
+
+// ---------- helpers ----------
+function rr(x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath()}
+const dust=[...Array(55)].map((_,i)=>({x:R(i)*W,y:R(i+99)*H,r:0.8+R(i+7)*2.4,vx:(R(i+3)-0.5)*12,vy:-5-R(i+5)*18,ph:R(i+11)*6}));
+function drawDust(t){X.save();X.globalCompositeOperation='lighter';
+  for(const d of dust){const x=((d.x+d.vx*t)%W+W)%W,y=((d.y+d.vy*t)%H+H)%H,a=0.14+0.14*Math.sin(t*2+d.ph);
+    const g=X.createRadialGradient(x,y,0,x,y,d.r*4);g.addColorStop(0,`rgba(255,228,185,${a})`);g.addColorStop(1,'rgba(255,228,185,0)');
+    X.fillStyle=g;X.beginPath();X.arc(x,y,d.r*4,0,7);X.fill()}X.restore()}
+
+function drawCard(s,t){
+  const [a,b,,src,fx,fy,z0,z1]=s, im=IMG[src], k=t-a;
+  const pin=eOut5(lin(k,0,0.55)), pout=lin(t,b-0.12,b);
+  const sc=(1.08-0.08*pin)*(1-0.03*pout), al=lin(k,0,0.18);
+  const {x,y,w,h,r}=CARD; const cx=x+w/2, cy=y+h/2;
+  X.save(); X.globalAlpha=al; X.translate(cx,cy+(1-pin)*40); X.scale(sc,sc); X.translate(-cx,-cy);
+  // shadow + glow
+  X.save();X.shadowColor='rgba(0,0,0,0.75)';X.shadowBlur=60;X.shadowOffsetY=24;rr(x,y,w,h,r);X.fillStyle='#000';X.fill();X.restore();
+  X.save(); rr(x,y,w,h,r); X.clip();
+  const z=z0+(z1-z0)*lin(t,a,b);
+  const base=Math.max(w/im.width,h/im.height)*z, iw=im.width*base, ih=im.height*base;
+  let ix=cx-iw*fx, iy=cy-ih*fy; ix=Math.min(x,Math.max(x+w-iw,ix)); iy=Math.min(y,Math.max(y+h-ih,iy));
+  X.imageSmoothingQuality='high'; X.drawImage(im,ix,iy,iw,ih);
+  // inner grade: bottom fade + warm top
+  let g=X.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'rgba(0,0,0,0.25)');g.addColorStop(0.55,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,0.55)');
+  X.fillStyle=g;X.fillRect(x,y,w,h);
+  // sheen sweep on entry
+  const sp=lin(k,0.1,0.9); if(sp>0&&sp<1){X.globalCompositeOperation='lighter';const sx=x-300+(w+600)*eOut(sp);
+    const sg=X.createLinearGradient(sx-160,y,sx+160,y+h*0.25);sg.addColorStop(0,'rgba(255,255,255,0)');sg.addColorStop(0.5,'rgba(255,240,210,0.22)');sg.addColorStop(1,'rgba(255,255,255,0)');
+    X.fillStyle=sg;X.fillRect(x,y,w,h);X.globalCompositeOperation='source-over'}
+  X.restore();
+  // gold hairline border + corner ticks
+  rr(x,y,w,h,r);X.strokeStyle='rgba(244,197,106,0.75)';X.lineWidth=3;X.stroke();
+  X.restore();
+}
+
+function frameCorners(t,a){ // viewfinder corners for video scenes
+  const k=eOut5(lin(t-a,0,0.5)), m=60+(1-k)*30, L=70;
+  X.save();X.strokeStyle=`rgba(255,244,226,${0.7*k})`;X.lineWidth=4;X.lineCap='round';
+  const y0=300,y1=1220,x0=m,x1=W-m;
+  X.beginPath();
+  X.moveTo(x0,y0+L);X.lineTo(x0,y0);X.lineTo(x0+L,y0);
+  X.moveTo(x1-L,y0);X.lineTo(x1,y0);X.lineTo(x1,y0+L);
+  X.moveTo(x0,y1-L);X.lineTo(x0,y1);X.lineTo(x0+L,y1);
+  X.moveTo(x1-L,y1);X.lineTo(x1,y1);X.lineTo(x1,y1-L);X.stroke();
+  // REC dot
+  if(Math.floor(t*1.6)%2===0){X.fillStyle='rgba(235,64,52,0.95)';X.beginPath();X.arc(x0+40,y0+48,11,0,7);X.fill()}
+  X.font='34px Elite';X.fillStyle='rgba(255,244,226,0.85)';X.textBaseline='middle';X.fillText('REC',x0+62,y0+50);
+  X.restore();
+}
+
+function header(t){
+  const k=eOut5(lin(t,0.1,0.9));
+  X.save();X.globalAlpha=k;X.textAlign='center';X.textBaseline='alphabetic';
+  X.shadowColor='rgba(0,0,0,0.8)';X.shadowBlur=20;
+  X.font='86px Rozha';X.fillStyle='#FFFFFF';X.fillText('मिच्छामि दुक्कड़म',540,175+(1-k)*-30);
+  X.font='800 50px Mukta';X.fillStyle=GOLD;X.fillText('बिना वजह माफ़ी माँगने का त्योहार',540,250);
+  X.shadowBlur=0;
+  const L=170*k;X.strokeStyle='rgba(244,197,106,0.8)';X.lineWidth=2;
+  X.font='800 50px Mukta';const hw=X.measureText('बिना वजह माफ़ी माँगने का त्योहार').width/2+18;const L2=Math.min(L,520-hw);X.beginPath();X.moveTo(540-hw-L2,232);X.lineTo(540-hw,232);X.moveTo(540+hw,232);X.lineTo(540+hw+L2,232);X.stroke();
+  X.restore();
+}
+
+function nameTag(t){ // typed lower-third over first card + reprise
+  for(const [a,b] of [[0.5,3.3],[130.5,132.7]]){
+    if(t<a||t>b+0.3) continue;
+    const s1='Dr. Vikas Divyakirti', s2='Educator · Drishti IAS';
+    const n1=Math.floor(cl((t-a)/0.9)*s1.length), n2=Math.floor(cl((t-a-0.9)/0.8)*s2.length);
+    const o=1-lin(t,b,b+0.3), bx=CARD.x+40, by=CARD.y+CARD.h-170;
+    X.save();X.globalAlpha=o;
+    const pw=eOut5(lin(t,a,a+0.4))*560;
+    X.fillStyle='rgba(12,10,8,0.78)';rr(bx,by,pw,124,16);X.fill();
+    X.fillStyle=GOLD;X.fillRect(bx,by,8,124*eOut5(lin(t,a,a+0.4)));
+    X.textBaseline='middle';X.font='46px Elite';X.fillStyle=CREAM;X.fillText(s1.slice(0,n1),bx+30,by+44);
+    X.font='30px Elite';X.fillStyle=GOLD;X.fillText(s2.slice(0,n2),bx+30,by+94);
+    if(Math.floor(t*3)%2===0){X.font='46px Elite';const cw=X.measureText(s1.slice(0,n1)).width;X.fillStyle=GOLD;X.fillRect(bx+34+cw,by+24,4,40)}
+    X.restore();
+  }
+}
+
+function caption(t){
+  const li=LS.findIndex(l=>t>=l.a-0.001&&t<l.b); if(li<0) return;
+  const L=LINES[li], {a,b}=LS[li]; if(!L.rows) layout(L);
+  const nrows=L.rows.length, boxH=nrows*LH+110;
+  const P={x:PANEL.x,y:PANEL.y,w:PANEL.w,h:boxH};
+  // panel
+  const pin=eOut5(lin(t,a,a+0.18));
+  X.save();
+  X.shadowColor='rgba(0,0,0,0.6)';X.shadowBlur=40;
+  X.fillStyle='rgba(14,12,10,0.80)';rr(P.x,P.y,P.w,P.h,26);X.fill();X.shadowBlur=0;
+  X.strokeStyle='rgba(244,197,106,0.35)';X.lineWidth=2;rr(P.x,P.y,P.w,P.h,26);X.stroke();
+  // paper-tape label
+  X.font='28px Elite';X.fillStyle=GOLD;X.textBaseline='middle';
+  X.fillText('— DR. VIKAS DIVYAKIRTI',P.x+44,P.y+40);
+  X.fillStyle='rgba(255,244,226,0.35)';X.textAlign='right';X.fillText(String(li+1).padStart(2,'0')+' / '+LINES.length,P.x+P.w-44,P.y+40);X.textAlign='left';
+  // text
+  X.font=FONT;X.textBaseline='alphabetic';
+  let cur=null;
+  for(const w of L){
+    const n=w.gt.filter(g=>t>=g).length; if(n===0) continue;
+    const rw=L.rw[w.row], ox=P.x+(P.w-rw)/2, oy=P.y+80+LH*(w.row+0.72);
+    const txt=w.g.slice(0,n).join('');
+    const tw=X.measureText(txt).width;
+    if(w.key){
+      X.save();X.shadowColor='rgba(244,170,60,0.75)';X.shadowBlur=26;X.fillStyle=GOLD;X.fillText(txt,ox+w.x,oy);X.restore();
+      const uk=eOut(lin(t,w.gt[w.gt.length-1],w.gt[w.gt.length-1]+0.3));
+      X.fillStyle='rgba(244,197,106,0.85)';X.fillRect(ox+w.x,oy+18,w.wd*uk,4);
+    } else {X.fillStyle=CREAM;X.fillText(txt,ox+w.x,oy);}
+    // strike-on ink pop for newest grapheme
+    cur={x:ox+w.x+tw,y:oy};
+  }
+  if(cur && (Math.floor(t*3.2)%2===0 || t-a<0.6)){X.fillStyle=GOLD;X.fillRect(cur.x+8,cur.y-FS*0.85,6,FS*1.0)}
+  X.restore();
+}
+
+function render(t){
+  X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,W,H);X.globalAlpha=1;X.filter='none';
+  const s=SC.find(s=>t>=s[0]&&t<s[1])||SC[SC.length-1];
+  // global legibility gradient
+  let g=X.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(0,0,0,0.78)');g.addColorStop(0.17,'rgba(0,0,0,0.12)');
+  g.addColorStop(0.6,'rgba(0,0,0,0.05)');g.addColorStop(0.7,'rgba(0,0,0,0.55)');g.addColorStop(1,'rgba(0,0,0,0.9)');
+  X.fillStyle=g;X.fillRect(0,0,W,H);
+  drawDust(t);
+  if(s[2]==='p') drawCard(s,t); else frameCorners(t,s[0]);
+  header(t); nameTag(t); caption(t);
+  // cut flash
+  for(const c of SC){const k=t-c[0]; if(c[0]===0||k<0||k>0.2) continue;
+    X.save();X.globalCompositeOperation='lighter';X.fillStyle=`rgba(255,236,205,${0.42*(1-k/0.2)})`;X.fillRect(0,0,W,H);X.restore()}
+  // light leak
+  {const p=(t*0.11)%1;X.save();X.globalCompositeOperation='lighter';const lx=-400+p*1900,lg=X.createRadialGradient(lx,420,0,lx,420,760);
+   lg.addColorStop(0,'rgba(255,140,60,0.10)');lg.addColorStop(1,'rgba(255,140,60,0)');X.fillStyle=lg;X.fillRect(0,0,W,H);X.restore()}
+  // subscribe pill
+  if(t>END-3.2){const k=eOut5(lin(t,END-3.2,END-2.7)),o=1-lin(t,END-0.5,END);
+    X.save();X.globalAlpha=k*o;X.translate(540,1795);X.scale(0.6+0.4*k,0.6+0.4*k);
+    X.fillStyle='#E0322C';rr(-200,-44,400,88,44);X.fill();X.fillStyle='#fff';X.font='800 44px Mukta';X.textAlign='center';X.textBaseline='middle';X.fillText('▶  SUBSCRIBE',0,4);X.restore()}
+  // progress bar
+  X.fillStyle='rgba(255,255,255,0.18)';X.fillRect(0,H-10,W,10);X.fillStyle=GOLD;X.fillRect(0,H-10,W*cl(t/96.6),10);
+  // fades
+  if(t<0.3){X.fillStyle=`rgba(0,0,0,${1-t/0.3})`;X.fillRect(0,0,W,H)}
+  if(t>END-0.5){X.fillStyle=`rgba(0,0,0,${lin(t,END-0.5,END)})`;X.fillRect(0,0,W,H)}
+}
+window.render=render; window.CLICKS=CLICKS; window.SC=SC; window.LINES=LINES.map(L=>L.map(w=>w.w).join(' '));
+window.ready=Promise.all([...new Set(SC.filter(s=>s[2]==='p').map(s=>s[3]))].map(n=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[n]=i;r()};i.src=n+'_hi.jpg'})))
+ .then(()=>Promise.all(['800 70px Martel','86px Rozha','800 50px Mukta','46px Elite'].map(f=>document.fonts.load(f,'अ a')))).then(()=>true);
+</script></body></html>
