@@ -39,3 +39,7 @@ All typography, particles, ripples, and light effects are generated in code (`so
 ## KhanSir_Samay_Short.mp4 — B-roll (Pexels, free license)
 - Tima Miroshnichenko — https://www.pexels.com/video/a-man-researching-in-a-library-6549985/ , https://www.pexels.com/video/an-exhausted-man-at-work-6913257/
 - MART PRODUCTION — https://www.pexels.com/video/man-sitting-alone-in-a-room-and-feeling-anxious-8458634/
+
+## KhanSir_Hiran_Sher_Short.mp4
+- Emoji graphics: Noto Color Emoji (SIL Open Font License)
+- B-roll (Pexels, free license): Tima Miroshnichenko — https://www.pexels.com/video/a-man-researching-in-a-library-6549985/ ; Talha Kuğu — https://www.pexels.com/video/man-meditating-on-mountain-top-at-sunrise-41645067/
