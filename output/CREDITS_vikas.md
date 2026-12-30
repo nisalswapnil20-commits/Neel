@@ -150,3 +150,9 @@
 - Photos: user-supplied q1–q6
 - B-roll (Mixkit Free License): 23046, 46513, 8739, 47442, 25586, 36523, 26532, 4915, 43270, 41638, 45977, 42237, 21595, 17426, 4643, 4661, 4664, 18312, 41397, 6734
 - Music: Mixkit "Piano Reflections" (Free License)
+
+## Twenty-ninth short — "बच्चों पर अपने सपने मत थोपिए" (VD_186)
+- Voice: user-supplied clip VD_186.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1–q6
+- B-roll (Mixkit Free License): 22961, 32833, 35587, 8739, 46365, 4761, 25586, 47442, 608, 42237
+- Music: Mixkit "Miss You" (Free License)
