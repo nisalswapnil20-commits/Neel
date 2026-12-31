@@ -43,3 +43,7 @@ All typography, particles, ripples, and light effects are generated in code (`so
 ## KhanSir_Hiran_Sher_Short.mp4
 - Emoji graphics: Noto Color Emoji (SIL Open Font License)
 - B-roll (Pexels, free license): Tima Miroshnichenko — https://www.pexels.com/video/a-man-researching-in-a-library-6549985/ ; Talha Kuğu — https://www.pexels.com/video/man-meditating-on-mountain-top-at-sunrise-41645067/
+
+## KhanSir_Wait_For_End_Short.mp4
+- Emoji graphics: Noto Color Emoji (SIL Open Font License)
+- B-roll (Pexels, free license): Chalta Phirta — https://www.pexels.com/video/15787200/
