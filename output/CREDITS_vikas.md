@@ -156,3 +156,10 @@
 - Photos: user-supplied q1–q6
 - B-roll (Mixkit Free License): 22961, 32833, 35587, 8739, 46365, 4761, 25586, 47442, 608, 42237
 - Music: Mixkit "Miss You" (Free License)
+
+## Thirtieth short — "कोई छोड़कर जाए तो?" (VD_194)
+- Voice: user-supplied clip VD_194.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1–q6 (re-uploaded set, now kept in source/vikas/photos)
+- B-roll (Mixkit Free License): 46513, 4661, 4290, 23000, 4664, 26532, 41397, 4643, 4915, 6734
+- Music: Mixkit "Piano Reflections" (Free License)
+- Fonts: Martel, Mukta, Rozha One, Special Elite (Google Fonts, OFL)
