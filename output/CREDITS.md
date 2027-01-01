@@ -47,3 +47,6 @@ All typography, particles, ripples, and light effects are generated in code (`so
 ## KhanSir_Wait_For_End_Short.mp4
 - Emoji graphics: Noto Color Emoji (SIL Open Font License)
 - B-roll (Pexels, free license): Chalta Phirta — https://www.pexels.com/video/15787200/
+
+## KhanSir_Padhi_Likhi_Ladki_Short.mp4
+- Emoji graphics: Noto Color Emoji (SIL Open Font License); no stock footage
