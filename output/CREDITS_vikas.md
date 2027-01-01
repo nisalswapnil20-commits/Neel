@@ -163,3 +163,9 @@
 - B-roll (Mixkit Free License): 46513, 4661, 4290, 23000, 4664, 26532, 41397, 4643, 4915, 6734
 - Music: Mixkit "Piano Reflections" (Free License)
 - Fonts: Martel, Mukta, Rozha One, Special Elite (Google Fonts, OFL)
+
+## Thirty-first short — "ज़िंदगी बदलने का एक ही रास्ता" (VD_198)
+- Voice: user-supplied clip VD_198.mp3 (Dr. Vikas Divyakirti)
+- Photos: user-supplied q1–q6
+- B-roll (Mixkit Free License): 21595, 50109, 22961, 32833, 4761, 14956, 35954, 12892
+- Music: Mixkit "Dreaming Big" (Free License)
