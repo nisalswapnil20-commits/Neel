@@ -95,3 +95,6 @@ Mixkit (Mixkit Free License): 48636, 14105, 48731, 28883, 21168, 46762. Music sy
 
 ## AK190 (Film Flop / Kudrat)
 Mixkit (Mixkit Free License): 28418, 33312, 4701, 38501, 35426, 49326, 46762, 2213. Music synthesized. Photos supplied by user.
+
+## AK202 (Healthy Life Rules)
+Mixkit (Mixkit Free License): 45977, 28886, 6562, 47140, 48264, 5040, 43030, 26532, 42897, 34268, 23410, 4629. Music synthesized. Photos supplied by user.
